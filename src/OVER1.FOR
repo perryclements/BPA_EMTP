@@ -2164,7 +2164,7 @@ C     FOLLOWING ZERO DEFINITION IS REDUNDANT.                           M32. 809
       NBYTE(3) = 2                                                      M24. 437
       FLTINF = 1.D+20                                                   M24. 438
       FLZERO = 1.D-12                                                   M24. 439
-      EPSILN = 1.D-8                                                    M24. 440
+      EPSILN = 1.D-12                                                   M24. 440
       TWOPI = 6.28318530717958647692D+00                                M24. 441
       USERID = BLANK                                                    M24. 444
       IF ( NOUTPR  .EQ.  0 )                                            M28.1848
