@@ -1,4 +1,5 @@
       SUBROUTINE OVER55
+      use watch_mod, only: watch,print_elapsed_times
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
       INCLUDE  'BLKCOM.fd'                                           
@@ -204,6 +205,8 @@ C     SPECIAL TIMING CODE FOR SUPPORTING PROGRAMS.                      M39.3789
      1 WRITE (LUNIT6, 38010)  tcpu, D2, D3, D4
 38010 FORMAT ( 62x, 14HTotal cpuTime , F10.3, 7X, 7HTOTALS , 3F10.3, //,
      11X)
+      call watch("End of Program")
+      call print_elapsed_times()
       IF ( KOL132  .EQ.  80 )                                           M39.3865
      1 WRITE (LUNIT6, 6658)  D2, D3, D4                                 M39.3866
  6658 FORMAT (  29X,  27H-------------------------   ,/,                M39.3867

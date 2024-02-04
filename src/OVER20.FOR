@@ -1,4 +1,5 @@
       SUBROUTINE OVER20
+      use watch_mod, only: watch
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
       INCLUDE  'BLKCOM.fd'                                           
@@ -6,6 +7,7 @@
       EQUIVALENCE  (MONCAR(1),    KNT),   (MONCAR(2),  KBASE)           M37.6131
       EQUIVALENCE  (MONCAR(3), LTDELT),   (MONCAR(4),    ISW)           M37.6132
       EQUIVALENCE                         (MONCAR(10), MTAPE)           M37.6133
+      call watch("End Time-Step Loop")
       IF ( IPRSUP  .GE.  1 )                                            M32.6485
      1 WRITE ( LUNIT6, 4567 )                                           M32.6486
  4567 FORMAT ( 23H BEGIN MODULE "OVER20".  )                            M35.1656

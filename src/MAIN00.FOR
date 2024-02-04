@@ -1,10 +1,12 @@
       program main
+      use watch_mod, only: watch,print_elapsed_times
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
       INCLUDE  'BLKCOM.fd'                                           
       INCLUDE  'VOLT45.fd' 
       COMMON /INFILE/ filein                  
       CHARACTER*160 filein, filelog, fileout
+      integer :: start, finish, rate
 
 C)**********************************************************************M15. 203
 C)                                                                     *M15. 204
@@ -104,6 +106,9 @@ C     Check if file name has extension
          WRITE (filelog, '(A,A)') TRIM(filein), '.lis'
          WRITE (fileout, '(A,A)') TRIM(filein), '.adf'
       end if
+      call system_clock(count_rate = rate)
+      call system_clock(start)
+      call watch("init")
       
       OPEN (UNIT=LUNIT5, FILE=filein, action='read')
       OPEN (UNIT=LUNIT6, FILE=filelog, action='write')
