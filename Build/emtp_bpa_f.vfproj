@@ -16,8 +16,8 @@
 			<Tool Name="VFPostBuildEventTool"/>
 			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
 		</Configuration>
-		<Configuration Name="Debug|x64" UseCompiler="ifxCompiler">
-			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" MultiProcessorCompilation="true" Optimization="optimizeDisabled" AdditionalIncludeDirectories="..\src" Traceback="true" RuntimeLibrary="rtMultiThreadedDebugDLL"/>
+		<Configuration Name="Debug|x64" UseCompiler="ifortCompiler" WholeProgramOptimization="true">
+			<Tool Name="VFFortranCompilerTool" AdditionalOptions="/Qdiag-disable:10448 /static /Qopt-zmm-usage:high" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" MultiProcessorCompilation="true" UseProcessorExtensions="codeExclusivelyHost" Parallelization="true" AdditionalIncludeDirectories="..\src" FloatingPointModel="fast2" Traceback="true" RuntimeLibrary="rtMultiThreadedDLL"/>
 			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" SubSystem="subSystemConsole"/>
 			<Tool Name="VFResourceCompilerTool"/>
 			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
@@ -38,8 +38,8 @@
 			<Tool Name="VFPostBuildEventTool"/>
 			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
 		</Configuration>
-		<Configuration Name="Release|x64" UseCompiler="ifxCompiler">
-			<Tool Name="VFFortranCompilerTool" AdditionalOptions="/static /fp:fast" SuppressStartupBanner="true" MultiProcessorCompilation="true" Optimization="optimizeFull" AdditionalIncludeDirectories="..\src" RuntimeLibrary="rtMultiThreadedDLL"/>
+		<Configuration Name="Release|x64" UseCompiler="ifortCompiler" WholeProgramOptimization="true">
+			<Tool Name="VFFortranCompilerTool" AdditionalOptions="/Qdiag-disable:10448 /static /Qopt-zmm-usage:high" SuppressStartupBanner="true" MultiProcessorCompilation="true" UseProcessorExtensions="codeExclusivelyHost" Parallelization="true" AdditionalIncludeDirectories="..\src" FloatingPointModel="fast2" RuntimeLibrary="rtMultiThreadedDLL"/>
 			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" SubSystem="subSystemConsole"/>
 			<Tool Name="VFResourceCompilerTool"/>
 			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
@@ -138,6 +138,7 @@
 		<File RelativePath="..\src\TREAD.F"/>
 		<File RelativePath="..\src\USE1.F"/>
 		<File RelativePath="..\src\USE2.F"/>
+		<File RelativePath="..\src\watch_mod.f90"/>
 		<File RelativePath="..\src\XPR1.F"/>
 		<File RelativePath="..\src\XPR2.F"/>
 		<File RelativePath="..\src\XREF1.F"/>
