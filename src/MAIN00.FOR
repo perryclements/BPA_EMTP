@@ -338,7 +338,7 @@ C)                IN SECONDS.                                           M15. 270
 C)    IF TWO SUCH FIGURES ARE NOT AVAILABLE ON THE USER'S COMPUTER,     M15. 271
 C)    'D2'  SHOULD BE SET TO ZERO SO THAT CASE-SUMMARY STATISTICS       M15. 272
 C)    WILL NOT PRINT OUT GARBAGE VALUES.
-      real(kind=8), intent(inout) :: D1, D2
+      real(kind=8), intent(out) :: D1, D2
       real*8 now
       call CPU_TIME(now)
       D1=(now)                                 
