@@ -345,25 +345,6 @@ C)    WILL NOT PRINT OUT GARBAGE VALUES.
       D2=0.0                                                            M24.  92
       RETURN                                                            M40.  82
       END                                                               M40.  83
-      SUBROUTINE SETTYM                                                 M24. 105
-      IMPLICIT REAL*8 (A-H, O-Z) ,
-     1      INTEGER*4 (I-N)
-C       VAX-11  INSTALLATION-DEPENDENT EMTP MODULE.                     M37. 873
-C     CALLED ONLY BY VAX "RUNTYM";  DESTROY FOR OTHER COMPUTERS.        M37. 874
-C     INCLUDE  '[SCOTT]COMMUK.FOR' --- SHARE WITH "RUNTYM" IN-LINE:     M37. 875
-      COMMON /TIMERS/ CPUTIME                                           M37. 876
-      INTEGER*4 CPUTIME                                                 M37. 877
-      COMMON /TIMER2/ L4CPU,CPUTIME_CODE,CPUTIME_ADR,ZERO,ZEROFIN       M37. 878
-      INTEGER*2 L4CPU,CPUTIME_CODE                                      M37. 879
-      INTEGER*4 CPUTIME_ADR,ZERO,ZEROFIN,SYS$GETJPI,NOW_CPUTIME         M37. 880
-      !!DATA CPUTIME_CODE /1031/                                          M37. 881
-      !!DATA L4CPU /4/                                                    M37. 882
-      !!CPUTIME_ADR=%LOC(CPUTIME)                                         M24. 118
-      !!IF (.NOT.SYS$GETJPI(,,,L4CPU,,,)) THEN                            M24. 119
-      !!            WRITE(6,*) 'ERROR IN A PRIVATE PLACE'                 M24. 120
-      !!            ENDIF                                                 M24. 121
-      RETURN                                                            M24. 122
-      END                                                               M24. 123
       SUBROUTINE TIME44 ( A )                                           M40.  84
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)

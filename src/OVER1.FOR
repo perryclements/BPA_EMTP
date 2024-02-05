@@ -2096,7 +2096,6 @@ C               CONNECTION )                                            M24. 368
       OPEN ( UNIT=LUNT14, TYPE='SCRATCH', FORM='UNFORMATTED' )          M35. 618
       OPEN ( UNIT=LUNT15, TYPE='SCRATCH', FORM='UNFORMATTED' )          M35. 619
  1355 IF (LLBUFF .NE. -3333)  GO TO 1359                                M29.1152
-      CALL SETTYM                                                       M24. 379
       IPRSOV(38) = 0                                                    M39. 368
       LLBUFF = 1025                                                     M24. 381
       IF ( LTACST  .GE.  3000 )   GO TO 1359                            M37.1233
