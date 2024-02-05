@@ -329,8 +329,7 @@ C      CALL ENABLE_CTRL_C ( KWITER, IDUM(1) )  ! INITIALIZE CTRL-C       M38. 11
       RETURN                                                            M37. 153
       END                                                               M37. 154
       SUBROUTINE RUNTYM ( D1, D2 )                                      M40.  81
-      IMPLICIT REAL*8 (A-H, O-Z) ,
-     1      INTEGER*4 (I-N)
+      IMPLICIT NONE
 C)    THIS SUBROUTINE RETURNS WITH THE CURRENT JOB-EXECUTION TIME, AS   M15. 266
 C)    BROKEN DOWN INTO TWO CATEGORIES ....                              M15. 267
 C)           D1 = CENTRAL PROCESSOR JOB TIME, IN SECONDS                M15. 268
@@ -338,23 +337,9 @@ C)           D2 = PERIPHERAL PROCESSOR (OR INPUT/OUTPUT) JOB TIME,      M15. 269
 C)                IN SECONDS.                                           M15. 270
 C)    IF TWO SUCH FIGURES ARE NOT AVAILABLE ON THE USER'S COMPUTER,     M15. 271
 C)    'D2'  SHOULD BE SET TO ZERO SO THAT CASE-SUMMARY STATISTICS       M15. 272
-C)    WILL NOT PRINT OUT GARBAGE VALUES.   SUCH IS THE ONLY USE OF      M15. 273
-C)    THE VALUES GOTTEN BY CALLING THIS SUBROUTINE ---- FOR THE CASE-   M15. 274
-C)    SUMMARY PRINTOUT.   HENCE IF ONE WANTS TO CONVERT TIME INTO       M15. 275
-C)    DOLLARS, OR SOME OTHER MEASURE OF JOB EFFORT, IT IS EASILY DONE.  M15. 276
-C     INCLUDE  '[SCOTT]COMMUK.FOR' --- SHARE WITH "SETTYM" IN-LINE:     M37. 865
-      COMMON /TIMERS/ CPUTIME                                           M37. 866
-      INTEGER*4 CPUTIME                                                 M37. 867
-      COMMON /TIMER2/ L4CPU,CPUTIME_CODE,CPUTIME_ADR,ZERO,ZEROFIN       M37. 868
-      INTEGER*2 L4CPU,CPUTIME_CODE                                      M37. 869
-      INTEGER*4 CPUTIME_ADR,ZERO,ZEROFIN,SYS$GETJPI,NOW_CPUTIME         M37. 870
+C)    WILL NOT PRINT OUT GARBAGE VALUES.
+      real(kind=8), intent(inout) :: D1, D2
       real*8 now
-      !!DATA CPUTIME_CODE /1031/                                          M37. 871
-      !!DATA L4CPU /4/                                                    M37. 872
-      !!CPUTIME_ADR=%LOC(NOW_CPUTIME)                                     M24.  87
-      !!IF (.NOT.SYS$GETJPI(,,,L4CPU,,,)) THEN                            M24.  88
-      !!            WRITE(6,*) 'ERROR IN ANOTHER PRIVATE PLACE'           M24.  89
-      !!            ENDIF                                                 M24.  90
       call CPU_TIME(now)
       D1=(now)                                 
       D2=0.0                                                            M24.  92
