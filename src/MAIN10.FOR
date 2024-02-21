@@ -898,7 +898,7 @@ C     ------  OLD TACS PSEUDO-FORTRAN "VARIABLE"  ------                M28. 350
       GO TO 20                                                          M14. 305
    98 A = 0.0                                                           M14. 306
       GO TO 20                                                          M14. 307
-  111 B = SINZ( B)                                                      M18. 224
+  111 B = DSIN( B)                                                      M18. 224
       GO TO 100                                                         M14. 309
   112 B = DCOS( B)                                                      M18. 225
       GO TO 100                                                         M14. 311

@@ -2449,7 +2449,7 @@ C     ***  SET  INPUTS  ***                                             M13.2199
  3003 D1 = UD1( NDY5 + 1 )                                              M37.4434
       D2 = UD1( NDY5 + 2 )                                              M37.4435
       XAR(NDX3) = D1 * DCOS(D2)                                         M37.4436
-      XAR(NDX2) = D1 * SINZ(D2)                                         M39.2229
+      XAR(NDX2) = D1 * DSIN(D2)                                         M39.2229
  3030 IF ( IPRSUP  .GE.  1 )  WRITE ( LUNIT6, 13001 )                   M37.4438
      1   I, J, IDCTCS, NIU, XAR(NDX3), XAR(NDX2)                        M39.2230
 13001 FORMAT ( 1X, 4I8, 2E15.6 )                                        M39.2231
@@ -2537,7 +2537,7 @@ C     ***  BACKWARD ON XA  ***                                          M13.2221
 C     ***  HISTORIES  ***                                               M13.2263
       D1 = OMEGAR * DELTAT                                              M37.4444
       D2 = DCOS(D1)                                                     M18. 712
-      D3 =-SINZ(D1)                                                     M18. 713
+      D3 =-DSIN(D1)                                                     M18. 713
       D1 = D2 + 1.0                                                     M13.2268
       D4 = D1**2  +  D3**2                                              M13.2269
       D5 = D1/D4                                                        M13.2270
@@ -2629,7 +2629,7 @@ C     ***  HISTORIES  ***                                               M13.2263
       DO 7039 J=1, N                                                    M39.2332
       NDX1 = KPRSUP + M + N - J                                         M39.2333
       IF ( MK .EQ. 66 ) NDX1 = NN + N - J + 1                           M39.2334
- 7039 PARSUP(NDX1) = PARSUP(NDX1) + BR*DCOS(A*J) + BI*SINZ(A*J)         M39.2335
+ 7039 PARSUP(NDX1) = PARSUP(NDX1) + BR*DCOS(A*J) + BI*DSIN(A*J)         M39.2335
  7037 CONTINUE                                                          M39.2336
  8888 ITE = 0                                                           M39.2337
       MDY5 = KUD1 - 5                                                   M39.2338
@@ -2869,8 +2869,8 @@ C     ---  RELAYS AND LEVEL-TRIGGERS  ---                               M39.2540
 C     ---  VARIABLE TRANSPORT DELAY  ---                                M39.2548
   653 IF ( PARSUP(NN+3) .EQ. 0.0 ) GO TO 10                             M39.2549
       AA = OMEGAR * DELTAT * PARSUP(NN+2)                               M39.2550
-      A  = B  * DCOS(AA) + BI * SINZ(AA)                                M39.2551
-      AI = BI * DCOS(AA) - B  * SINZ(AA)                                M39.2552
+      A  = B  * DCOS(AA) + BI * DSIN(AA)                                M39.2551
+      AI = BI * DCOS(AA) - B  * DSIN(AA)                                M39.2552
       GO TO 11                                                          M39.2553
 C       --- SIMPLE DERIVATIVE ---                                       M39.2554
   659 IF ( PARSUP(NN+2) .NE. 1.0 ) GO TO 10                             M39.2555
@@ -3385,7 +3385,7 @@ C     STORE MECHANICAL VARIABLES FOR THE ITERATION LOOP *************** M38.2810
       IDT = IMECH + ISMDAT( I30+12 )                                    M37.4717
       CU( N07+19 ) = HISTQ( IDT ) * ELP( I26+25 )                               
       CU( N07+20 ) = DCOS( CU( N07+19 ) )                               M38.2812
-      CU( N07+21 ) = SINZ( CU( N07+19 ) )                               M38.2813
+      CU( N07+21 ) = DSIN( CU( N07+19 ) )                               M38.2813
       IMECH = IMECH + 6 * ISMDAT( I30+11 )                                      
 C     STORE ROTOR POSITION 1 AND 2 TIME-STEPS BACK IN TIME**************M37.4720
       CU( N07+22 ) = CU( N07+19 ) - OMDT                                        

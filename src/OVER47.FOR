@@ -542,11 +542,11 @@ C     OVERHEAD LINE DATA OUTPUTS & PRECAL.                              M24. 792
       J2 = 2 * J - 1                                                    M16.6537
       I1 = I + NCCT                                                     M16.6538
       IF (IN .EQ. 1)   GO TO 111                                        M16.6539
-      D0 = DR0(I,J)/SINZ(PAI/IN)                                        M35.9425
+      D0 = DR0(I,J)/DSIN(PAI/IN)                                        M35.9425
       USI(I,J) = RADI(I,J2)                                             M16.6541
       IN1 = IN - 1                                                      M16.6542
       DO 110  K=1, IN1                                                  M16.6543
-  110 USI(I,J)=USI(I,J)*D0*SINZ(PAI/IN*K)                               M18.1076
+  110 USI(I,J)=USI(I,J)*D0*DSIN(PAI/IN*K)                               M18.1076
       USI(I1,J)=USI(I,J)**(1./IN)                                       M16.6545
       GO TO 120                                                         M16.6546
   111 USI (I1, J) = RADI(I,J2)                                          M16.6547
@@ -1786,7 +1786,7 @@ C   ******************** TEMPORARY DIAGNOSTIC ************              VAX.4317
       DO 6004 I=1,NCONPW                                                VAX.4330
       DO 6004 J=1,NCONPW                                                VAX.4331
       U1= (PP1(I,J))*DCOS(PP2(I,J))                                     VAX.4332
-      U2= (PP1(I,J))*SINZ(PP2(I,J))                                     VAX.4333
+      U2= (PP1(I,J))*DSIN(PP2(I,J))                                     VAX.4333
       AI(J,I)=CMPLXZ(U1,U2)                                             VAX.4334
  6004 CONTINUE                                                          VAX.4335
       DO 6002 J=1,NCONPW                                                VAX.4336
@@ -3537,9 +3537,9 @@ CCCC  D2 = 50.                                                          VAX.4797
       T1=T*2.                                                           M16.7250
       T2=T*4.                                                           M16.7251
       CS1=DCOS((T2+2.)*TH)                                              M18.1216
-      SS1=SINZ((T2+2.)*TH)                                              M18.1217
+      SS1=DSIN((T2+2.)*TH)                                              M18.1217
       CS2=DCOS((T2+4.)*TH)                                              M18.1218
-      SS2=SINZ((T2+4.)*TH)                                              M18.1219
+      SS2=DSIN((T2+4.)*TH)                                              M18.1219
       CS3=DCOS((T2+1.)*TH)                                              M18.1220
       CS4=DCOS((T2+3.)*TH)                                              M18.1221
       IF (I.GT. 1)   GO TO 30                                           M16.7258

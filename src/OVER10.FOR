@@ -728,7 +728,7 @@ C     ASSIGN UNIT CURRENT SOURCES TO BEGIN THEVENIN CALCULATION:        M31.2482
       J = IABS(J)                                                       M32.3359
       J = NORDER(J)                                                             
       SOLR(J) = SOLR(J) + CREST(I) * DCOS(TIME1(I) )                            
-      SOLI(J) = SOLI(J) + CREST(I) * SINZ(TIME1(I) )                            
+      SOLI(J) = SOLI(J) + CREST(I) * DSIN(TIME1(I) )                            
       IF ( IPRSUP .GE. 5 )                                              M35.1225
      1 WRITE (LUNIT6, 1999) I,J,NODE(I),KODE(J),CREST(I),TIME1(I)       M35.1226
  1999 FORMAT( /,39H I,J,NODE(I),KODE(J),CREST(I),TIME1(I) ,             M35.1227
@@ -1235,7 +1235,7 @@ C     NEW VOLTAGE IS CALCULATED                                         M36.1277
       NEKN4 = KNDEX(MM)                                                         
       NEKN4 = NORDER(NEKN4)                                                     
       SOLRSV(NEKN4) = FXTEM5(MM) * DCOS (EKDGR)                                 
-      SOLISV(NEKN4) = FXTEM5(MM) * SINZ (EKDGR)                                 
+      SOLISV(NEKN4) = FXTEM5(MM) * DSIN (EKDGR)                                 
       NKODE = KODE(NEKN4)                                                       
  8585 IF (NKODE .EQ. NEKN4) GO TO 8787                                          
       SOLRSV(NKODE) = SOLRSV(NEKN4)                                             

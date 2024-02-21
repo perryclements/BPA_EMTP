@@ -1481,7 +1481,7 @@ C     FORWARD PERTURBATION FUNCTIONS  (F)                               M31.2889
 C     HISTORY OF PARTIAL EQUIVALENT CURRENT SOURCES  (B)                M31.2914
 81113 D9 = -OMEGS1 * CNVHST(N4)                                                 
       C2R = DCOS(D9)                                                            
-      C2I = SINZ(D9)                                                            
+      C2I = DSIN(D9)                                                            
       DO 81115  II = 1, NRA                                                     
       N2 = N1 + 2*NRZ + II                                                      
       N3 = N2 + NRA                                                             
@@ -1804,8 +1804,8 @@ C *** END OF TRANSFORMATION FOR INITIAL CONDITIONS                      M29.1836
       D4 = D2 * D4                                                         11585
       D8 = D8 - D6                                                         11586
       D10 = D10 - D6                                                       11587
-      STAILK(IFTAIL) = D7 * ( D4*DCOS(D8)  +  D3*SINZ(D8)  )            M18. 750
-      STAILM(IFTAIL) = D9 * (  D4*DCOS(D10)  +  D3*SINZ(D10)  )         M18. 751
+      STAILK(IFTAIL) = D7 * ( D4*DCOS(D8)  +  D3*DSIN(D8)  )            M18. 750
+      STAILM(IFTAIL) = D9 * (  D4*DCOS(D10)  +  D3*DSIN(D10)  )         M18. 751
       IF( IPRSUP .GE. 2 )                                                  11590
      1WRITE(LUNIT6, 20767)  IFDEP2, IFTAIL, K,          STAILK(IFTAIL), M17. 713
      1 STAILM(IFTAIL), D2, D3, D4, D5, D6, D7, D8, D9, D10                 11592
@@ -2480,7 +2480,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY OF AMETANI LUMPED ELEMENT.      M23.2803
       DO 14140 J=2, N6                                                  M23.2829
       D3 = (J - N6) * STEADY                                            M23.2830
       N8 = N7 + J                                                       M23.2831
-      XK(N8) = D1 * DCOS(D3) - D2 * SINZ(D3)                            M23.2832
+      XK(N8) = D1 * DCOS(D3) - D2 * DSIN(D3)                            M23.2832
 14140 CONTINUE                                                          M23.2833
       GO TO 14290                                                       M23.2834
 14150 NR(K) = - MXSTRT                                                  M23.2835
@@ -2500,7 +2500,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY OF AMETANI LUMPED ELEMENT.      M23.2803
       DO 14180 J=2, N6                                                  M23.2848
       D3 = (J - N6) * STEADY                                            M23.2849
       N8 = N7 + J                                                       M23.2850
-      XM(N8) = D1 * DCOS(D3) - D2 * SINZ(D3)                            M23.2851
+      XM(N8) = D1 * DCOS(D3) - D2 * DSIN(D3)                            M23.2851
 14180 CONTINUE                                                          M23.2852
       GO TO 14290                                                       M23.2853
 C  ALLOCATE AND INITIALIZE PAST HISTORY FOR PROPAGATION CONVOLUTIONS.   M23.2854
@@ -2534,7 +2534,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY FOR PROPAGATION CONVOLUTIONS.   M23.2854
       DO 14240 J=2, N6                                                  M23.2882
       D6 = (J - N6 - 1) * STEADY                                        M23.2883
       D5 = DCOS(D6)                                                     M23.2884
-      D6 = SINZ(D6)                                                     M23.2885
+      D6 = DSIN(D6)                                                     M23.2885
       N8 = N7 + J                                                       M23.2886
       XK(N8) = D1 * D5 - D2 * D6                                        M23.2887
       XM(N8) = D3 * D5 - D4 * D6                                        M23.2888
@@ -2566,7 +2566,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY FOR CHAR. ADMITTANCE CONVOLUTIONM23.2890
       DO 14280 J=2, N6                                                  M23.2913
       D6 = (J - N6) * STEADY                                            M23.2914
       D5 = DCOS(D6)                                                     M23.2915
-      D6 = SINZ(D6)                                                     M23.2916
+      D6 = DSIN(D6)                                                     M23.2916
       N8 = N7 + J                                                       M23.2917
       XK(N8) = D1 * D5 - D2 * D6                                        M23.2918
       XM(N8) = D3 * D5 - D4 * D6                                        M23.2919
@@ -2586,7 +2586,7 @@ C  INITIALIZE HISTORY TERM OF LUMPED ELEMENT PARALLEL CAPACITOR         M23.2923
       NDX1 = LSIZ26 + N2                                                M31.3043
       D2 = VOLTI(N2) - VIM(NDX1)                                        M31.3044
       D3 = DCOS(STEADY)                                                 M23.2934
-      D4 = - SINZ(STEADY)                                               M23.2935
+      D4 = - DSIN(STEADY)                                               M23.2935
       D5 = D1 * D3 - D2 * D4                                            M23.2936
       D6 = D1 * D4 + D2 * D3                                            M23.2937
       CNVHST(N4) = - SCONST(N3 + 1) * (D5 + WDTHAF * D6)                M23.2938
@@ -2804,7 +2804,7 @@ C  AMETANI PIECEWISE-LINEAR CONVOLUTION INITIALIZATION                  M23.3115
       IF (ITADD .LT. 0 .OR. INDHST(K) .GE. 0) GO TO 14730               M23.3125
       D8 = W * SCONST(J)                                                M23.3126
       D7 = DCOS ( D8 )                                                  M23.3127
-      D8 = SINZ ( D8 )                                                  M23.3128
+      D8 = DSIN ( D8 )                                                  M23.3128
       IF (J .EQ. N3) GO TO 14720                                        M23.3129
       D11 = D16 * (D1 * (D8 - D14) - D2 * (D7 - D13))                   M23.3130
       D3 = D3 + D11                                                     M23.3131
@@ -2827,7 +2827,7 @@ C  AMETANI PIECEWISE-LINEAR CONVOLUTION INITIALIZATION                  M23.3115
       GO TO 14750                                                       M23.3148
 14740 D8 = W * TMAX                                                     M23.3149
       D7 = DCOS ( D8 )                                                  M23.3150
-      D8 = SINZ ( D8 )                                                  M23.3151
+      D8 = DSIN ( D8 )                                                  M23.3151
       D11 = D16 * (D1 * (D8 - D14) - D2 * (D7 - D13))                   M23.3152
       D3 = D3 + D11                                                     M23.3153
       CNVHST(N4) = D9 + D11                                             M23.3154
@@ -2851,7 +2851,7 @@ C  SEMLYEN EXPONENTIAL CONVOLUTION INITIALIZATION                       M23.3162
       IF (ITADD .LT. 0 .OR. INDHST(K) .GE. 0) GO TO 14810               M23.3170
       D8 = W * EEETA                                                            
       D7 = DCOS ( D8 )                                                  M23.3172
-      D8 = - SINZ ( D8 )                                                M23.3173
+      D8 = - DSIN ( D8 )                                                M23.3173
       D9 = D1 * D7 - D2 * D8                                            M23.3174
       D2 = D1 * D8 + D2 * D7                                            M23.3175
       D1 = D9                                                           M23.3176
@@ -2948,7 +2948,7 @@ C                                                                       M44. 620
       SCONST(J + 2) = D15                                               M23.3247
       SCONST(J + 3) = D11 * DBLPR3 - D12 * DBLPR4                       M23.3248
       IF (STYPE .LE. 0.0) GO TO 14890                                   M28.4619
-      SCONST(N9 + 1) = - D13 * SINZ(D14)                                M23.3250
+      SCONST(N9 + 1) = - D13 * DSIN(D14)                                M23.3250
       SCONST(N9 + 2) = D16                                              M23.3251
       SCONST(N9 + 3) = D11 * DBLPR4 + D12 * DBLPR3                      M23.3252
       GO TO 14890                                                       M23.3253

@@ -4196,7 +4196,7 @@ C     STORE THE CALCULATED CURRENTS AND VOLTAGES   * * * * * * * * * * *M30. 622
       ISPDR = ISPDR + 1                                                 M30. 634
       DANG = ( HISTQ( KAG2 ) + DELTA2 * SPDN ) * CZ                     M37.5399
       ETOT = DCOS( DANG )                                               M36.1540
-      SUM = SINZ( DANG )                                                M36.1541
+      SUM = DSIN( DANG )                                                M36.1541
       IF( ISPDR .LE. IPRSOV(37) )  GO TO 200                            M39.2976
       IF( SPDD .GT. EPOMEG )  GO  TO  920                               M30. 636
       WRITE( LUNIT6, 4105 )   ILK, ISTEP, IPRSOV(37)                    VAX.2975
@@ -4476,7 +4476,7 @@ C     SF4 = SF4 - AC( IL ) * ACUR1       !NO D-AXIS CORRECTION TERM     M38.3333
       SF5 = SF5 - ELP( I75+52 ) * ACUR2                                 M38.3334
 C     PERFORM REMAINING OPERATIONS IN THE SYNCHRONOUS FRAME*************M36.1555
       A1 = CU( IKN+18 ) - DANG                                          M38.3335
-      A2 = SINZ( A1 )                                                   M36.1557
+      A2 = DSIN( A1 )                                                   M36.1557
       A1 = DCOS( A1 )                                                   M36.1558
       C1 = A1 * AC2 + A2 * AC1                                          M36.1559
       C2 = A2 * AC2 - A1 * AC1                                          M36.1560
@@ -4489,13 +4489,13 @@ C     PREDICT SPEED VOLTAGES******************************************* M36.1561
       CU( IKN+17 ) = C2                                                         
 C     CONVERT REMAINING VARIABLES TO SYNCHRONOUS FRAME******************M36.1566
       Q3 = DCOS( ALPHA )                                                M38.3342
-      Q4 = SINZ( ALPHA )                                                M38.3343
+      Q4 = DSIN( ALPHA )                                                M38.3343
       CU( IKN+18 ) = CU( IKN+18 ) + OMDT                                        
       CU( IKN+19 ) = Q3                                                 M38.3345
       CU( IKN+20 ) = Q4                                                 M38.3346
       A5 = CU( IKN+18 )                                                         
       C1 = DCOS( A5 )                                                   M38.3348
-      C2 = SINZ( A5 )                                                   M38.3349
+      C2 = DSIN( A5 )                                                   M38.3349
       A3 = C1 * Q3 + C2 * Q4                                                    
       A4 = C2 * Q3 - C1 * Q4                                                    
       Q3 = A3 * SF4 - A4 * SF5                                          M38.3350
@@ -6719,7 +6719,7 @@ C. PREDICTION FOR OMEGA-ITERATION:                                      M28.5879
 C.SET UP PARK TRANSFORMATION:                                           M28.5893
 12200 PTHETA(1,1) = 1.0                                                 M28.5894
       PTHETA(2,2) = DCOS(THETAE)                                        M28.5895
-      PTHETA(2,3) = - SINZ(THETAE)                                      M28.5896
+      PTHETA(2,3) = - DSIN(THETAE)                                      M28.5896
       PTHETA(3,2) = - PTHETA(2,3)                                       M28.5897
       PTHETA(3,3) = PTHETA(2,2)                                         M28.5898
       DO 12210 N1 = 2,3                                                 M28.5899
@@ -7586,7 +7586,7 @@ C      TRANSFORMATION TO ZERO-FREQ DOMAIN :                             M33.2046
       D10 = (TAU - THETAE) * (1.0-CON(1)-CON(4))                        M33.2047
       IF (INPU .EQ. 1) D10 = D10 * OMEGRF                               M33.2048
       D11 = DCOS(D10)                                                   M33.2049
-      D12 = SINZ(D10)                                                   M33.2050
+      D12 = DSIN(D10)                                                   M33.2050
       D15 = FLXD(JM)                                                    M33.2051
       D16 = FLXQ(JM)                                                    M33.2052
       FLXD(JM) = D11*D15 - D12*D16                                      M33.2053

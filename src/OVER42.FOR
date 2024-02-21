@@ -11,7 +11,7 @@ C     THE FOLLOWING LIMIT CHECKS OVERFLOW OF  CURR, FLUX                   15668
       PI = TWOPI / 2.0                                                  M05. 806
       PICON = PI / 180.                                                    15671
       DO 3  I=1, 90                                                        15672
-    3 SSS(I) = SINZ( I*PICON)                                           M18. 889
+    3 SSS(I) = DSIN( I*PICON)                                           M18. 889
       D1 = 2.0                                                          M10. 373
       SQ2 = SQRTZ(D1) * 1000.                                           M18. 890
 C     CHECK FOR "CONVERT ZNO" CONNECTION OF "REQUES" (OVERLAY 1):       M39.3405
@@ -224,7 +224,7 @@ C     READ INPUT CARD USING CIMAGE                                         15699
       M=0                                                                  15777
   215 M=M+1                                                                15778
       TEE=TEE+DLTAT                                                        15779
-      PSI=Y*SINZ(TEE)                                                   M18. 891
+      PSI=Y*DSIN(TEE)                                                   M18. 891
       IF( PSI .LE. CHECK )  GO TO 230                                      15781
       K=K+1                                                                15782
       OLDF=CHECK                                                           15783
@@ -249,7 +249,7 @@ C     READ INPUT CARD USING CIMAGE                                         15699
       IF( M .GE. 90 )  GO TO 400                                           15802
       TEE=TEE+DLTAT                                                        15803
       M=M+1                                                                15804
-      PSI=Y*SINZ(TEE)                                                   M18. 892
+      PSI=Y*DSIN(TEE)                                                   M18. 892
       GO TO 310                                                            15806
   400 A1=A1-VFACT/2.0 -90.0*CURRR(I)**2                                 M05. 808
       A2=A2-CFACT*RATIO / 2.0                                           M05. 809

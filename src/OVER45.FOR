@@ -525,7 +525,7 @@ C     (3 POINTS) IN THE FREQUENCY DOMAIN.                               M16.4901
 C     FACTOR FOR SURPRESSION OF THE GIBB'S PHENOMENON.                  M16.4908
 C     NOTE.  1./W FACTOR CONVERTS IMPULSE TO STEP RESPONSE.             M16.4909
       SIF = W*TWOPI/WM/2.                                               M16.4910
-      SIF = SINZ(SIF)/SIF/W                                             M18. 986
+      SIF = DSIN(SIF)/SIF/W                                             M18. 986
       IF (JM .NE. JXQ) GO TO 10653                                      M16.4915
       N1 = IOFL                                                         M16.4916
       IWORK = 640                                                       M16.4917
@@ -578,7 +578,7 @@ C     NOTE.  1./W FACTOR CONVERTS IMPULSE TO STEP RESPONSE.             M16.4909
       IF( TTCHK .GT. YMIN(I+1) ) YMIN(I+1) = TTCHK                      M35.9149
       VRESP(IX) = D1 * DCOS( D2 )                                       M20.5222
       N1 = IX + NFRPH                                                   M20.5223
-      VRESP(N1) = D1 * SINZ( D2 )                                       M20.5224
+      VRESP(N1) = D1 * DSIN( D2 )                                       M20.5224
       N1 = N1 + NFRPH                                                   M20.5225
       VRESP(N1) = YO(I)                                                 M20.5226
 10660 IX = IX + NFR1                                                    M16.4943
@@ -633,7 +633,7 @@ C     ACTERISTIC ADMITTANCE STEP REPONSE IN THE TIME DOMAIN             M20.5237
       DO 220 JM=2, NFR1                                                 M20.5238
       W = SI(JM)                                                        M20.5239
       SIF = ONEHAF * TWOPI * W / WM                                     M20.5240
-      SIF = SINZ(SIF) / SIF / W                                         M20.5241
+      SIF = DSIN(SIF) / SIF / W                                         M20.5241
       N1 = NFRPH + NFRPH + JM                                           M20.5242
       DO 210 I=1, NPH2, 2                                               M20.5243
       VRESP(N1) = SIF * (YO(I) - VRESP(N1))                             M20.5244
@@ -687,7 +687,7 @@ C     RESPONSE IN THE TIME DOMAIN.                                      M16.4971
       N2 = N1 + NFRPH                                                   M28.7259
       N3 = LIFT + J                                                     M28.7260
       SIF = TSTRT * SI(J+1)                                             M28.7261
-      VRESP(N3) = VRESP(N1) * DCOS(SIF) + VRESP(N2) * SINZ(SIF)         M28.7262
+      VRESP(N3) = VRESP(N1) * DCOS(SIF) + VRESP(N2) * DSIN(SIF)         M28.7262
       IF ( IPRSUP  .GE. 6 )                                             M28.7263
      1 WRITE (LUNIT6, 40002)  J, SIF, VRESP(N1), VRESP(N2),             M28.7264
      2                        VRESP(N3)                                 M28.7265
@@ -726,7 +726,7 @@ C     RESPONSE IN THE TIME DOMAIN.                                      M16.4971
       SHIFTI = EXPZ( - G60(I2 - 1) * SLL)                               M20.5314
       D1 = G60(I2) * SLL                                                M20.5315
       SHIFTR = SHIFTI * DCOS( D1 )                                      M20.5316
-      SHIFTI = SHIFTI * SINZ( D1 )                                      M20.5317
+      SHIFTI = SHIFTI * DSIN( D1 )                                      M20.5317
       CALL TDFIT( VRESP(I5), SI, FV, HHM, HHN, ZCOS( LCOSD ) )          M35.9157
       IF (KILL .GT. 0) GO TO 9200                                       M20.5319
       PBUF(I3 - 4) = D                                                  M20.5320
@@ -1739,7 +1739,7 @@ C     OUTPUT EIGENVECTORS, ATTENUATION, AND VELOCITY                    M16.6057
       D4 = SLL * D4                                                     M19.2497
       DX = EXPZ ( D3 )                                                  M18.1048
       D3 = DX * DCOS(D4 )                                               M18.1049
-      D4 = DX * SINZ(D4 )                                               M18.1050
+      D4 = DX * DSIN(D4 )                                               M18.1050
       DX = D3*D3 + D4*D4                                                M16.6175
       D1 = ( D3 - D3/DX ) / 2.0                                         M16.6176
       D2 = ( D4 + D4/DX ) / 2.0                                         M16.6177
@@ -1956,7 +1956,7 @@ C     BEING EQUAL TO T IS USED.                                         M20.5632
       XTMP = W * TIME                                                   M35.9205
       NW = XTMP / TWOPI                                                 M35.9206
       D7 = XTMP - NW * TWOPI                                            M35.9207
-    5 D7 = ( D5 * W + D6 ) * SINZ( D7 ) / W                             M35.9208
+    5 D7 = ( D5 * W + D6 ) * DSIN( D7 ) / W                             M35.9208
       D7 = ONEHAF * D7                                                  M20.5666
       XIFT = DELTAW * (XIFT + D7)                                       M20.5667
       D4 = (OMEGAS(3) - OMEGAS(2)) / NPAN                               M20.5668
@@ -1980,7 +1980,7 @@ C     BEING EQUAL TO T IS USED.                                         M20.5632
       XTMP = W * TIME                                                   M35.9210
       NW = XTMP / TWOPI                                                 M35.9211
       D7 = XTMP - NW * TWOPI                                            M35.9212
-   10 D7 = ( D5 * W + D6 ) * SINZ( D7 )                                 M35.9213
+   10 D7 = ( D5 * W + D6 ) * DSIN( D7 )                                 M35.9213
       D7 = ONEHAF * D7                                                  M20.5687
       XIFT = XIFT + D4 * (D3 + D7)                                      M20.5688
       IF (N1 .GT. 0) WRITE (LUNIT6, 200) I, W, DELTAW, OMEGAS(I),       M20.5689
@@ -2007,7 +2007,7 @@ C     BEING EQUAL TO T IS USED.                                         M20.5632
       XTMP = W * TIME                                                   M32, 576
       NW = XTMP / TWOPI                                                 M32, 577
       D7 = XTMP - NW * TWOPI                                            M35.9214
-      D7 = ( D5 * W + D6 ) * SINZ( D7 )                                 M35.9215
+      D7 = ( D5 * W + D6 ) * DSIN( D7 )                                 M35.9215
       GO TO 50                                                          M20.5711
    60 CONTINUE                                                          M20.5712
       XIFT = XIFT + DELTAW * (D3 - ONEHAF * D7)                         M20.5713
@@ -2431,7 +2431,7 @@ C     UPDATE VARIABLES 'X'                                              M20.6012
       X(1)=TT/X(1)                                                      M20.6021
       IF ( ICTRL .LT. 0 ) ICTRL = - ICTRL - 1                           M29.5553
       D1 = W * X(3)                                                     M29.5554
-      D2 = SINZ(D1)                                                     M29.5555
+      D2 = DSIN(D1)                                                     M29.5555
       D1 = DCOS(D1)                                                     M29.5556
       D3 = SHIFTR * D1 + SHIFTI * D2                                    M29.5557
       SHIFTI = SHIFTR * D2 - SHIFTI * D1                                M29.5558
