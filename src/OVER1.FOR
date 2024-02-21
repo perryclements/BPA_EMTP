@@ -23,6 +23,7 @@ C     TO AVOID "INSERT DECK TACSAR" HERE, USE SMALL PART OF IT:         M31. 190
       DIMENSION LSTACS(8)                                               M39. 310
       character*80  disk_file                                           M43.   8
       CHARACTER*132  ANSI132                                            M42.1048
+      character(len=3) :: c3
       COMMON  /COMLOCK/  LOCKER(2)                                              
 C     DEFAULT LIST SIZES FOR TACS PROPORTIONING OF EMTP LIST 19.        M22. 943
       DATA  TEXT2   /  6HNAME    /                                      M31. 193
@@ -44,6 +45,7 @@ C     DEFAULT LIST SIZES FOR TACS PROPORTIONING OF EMTP LIST 19.        M22. 943
       DATA LL60 / 60 /                                                  M39. 311
       DATA LL64 / 64 /                                                  M23. 306
       DATA LL80 / 80 /                                                  M23. 307
+      c3(1:3) = achar(32)
       IF ( IPRSUP  .GE.  1 )                                            M32. 649
      1 WRITE ( LUNIT6, 4567 )                                           M32. 650
  4567 FORMAT ( 23H  "BEGIN MODULE OVER1." )                             M32. 651
@@ -250,7 +252,7 @@ C                                                                       M43.  35
  6452 WRITE(LUNIT6, 83044)
 83044 FORMAT ( ' ASSOCIATED USER DOCUMENTATION IS THE 864-PAGE',        M35. 470
      1         ' EMTP RULE BOOK DATED  JUNE, 1984.',                    M35. 471
-     2    3X,  'VERSION M43.   SOURCE CODE DATE = JAN 2024.')
+     2    3X,  'VERSION M43.   SOURCE CODE DATE = FEB 2024.')
       WRITE (LUNIT6, 5241)  LTLABL, LBUS, LBRNCH, LDATA, LEXCT,         M32. 685
      1 LYMAT, LSWTCH, LSIZE7, LPAST, LNONL, LCHAR, LSMOUT, LSIZ12,      M38. 290
      2 LFDEP, LWT, LTAILS, LIMASS, LSYN, MAXPE, LTACST, LFSEM, LFD,     M39. 323
@@ -367,10 +369,10 @@ C     $$$$$    SPECIAL-REQUEST WORD NO. 15.   'START AGAIN'       $$$$$ M43.  37
       IF ( NUMBRN  .GT.  0 )                                            M43.  90
      1 READ (LUNT77)  ( KBUS(J), MBUS(J),  J=1, NUMBRN )                M43.  91
       write (*,*) ' After KBUS, MBUS.'                                  M43.  92
-      WRITE (LUNIT4)  DATE1, TCLOCK, NUMNAM, NUMNVO, NUMBCO,            M43.  93
+      WRITE (LUNIT4)  DATE1(1), c3, TCLOCK(1), NUMNAM, NUMNVO, NUMBCO,
      1               NUMBRN, ( BUS(J), J=1, N8),                        M43.  94
      2               ( TEXVEC(J), J=1, NUM888 )                         M43.  95
-      write (*, 3899)  DATE1, TCLOCK                                    M43.  96
+      write (*, 3899)  DATE1(1), TCLOCK(1) 
  3899 format ( ' over1, lunit4 date and time =', 2A4, 2x, 2a4 )         M43.  97
       IF ( NUMNVO  .GT.  0 )                                            M43.  98
      1 WRITE (LUNIT4)  ( IBSOUT(J), J=1, NUMNVO )                       M43.  99
@@ -2145,7 +2147,7 @@ C     Check if file name has extension
      1 WRITE (LUNIT6, 3672) filepl4                                      M36. 316
  3672 FORMAT ( /,  ' IN  #SYSDEP# , filepl4 =',  A)                     M36. 317
       OPEN (UNIT=LUNIT4, FILE=filepl4, status="replace"                 M36. 318
-     2    , FORM='UNFORMATTED')                                         M29.1156
+     2    , FORM='UNFORMATTED', ACCESS='STREAM')
       BLANK = BUSNM1                                                    M24. 427
       TRASH = BUSNM2                                                    M24. 428
       TERRA = BUSNM3                                                    M24. 429
@@ -2167,9 +2169,9 @@ C     FOLLOWING ZERO DEFINITION IS REDUNDANT.                           M32. 809
       TWOPI = 6.28318530717958647692D+00                                M24. 441
       USERID = BLANK                                                    M24. 444
       IF ( NOUTPR  .EQ.  0 )                                            M28.1848
-     1 WRITE (LUNIT6, 6305)  DATE1, TCLOCK, filein !!, (COL(J), J=6,18) M28.1849
- 6305 FORMAT (' DATE (MM/DD/YY) AND TIME OF DAY (HH.MM.SS.)=',          M28.1850
-     1    1X, 2A4, 2X, 2A4, 2X,'NAME OF FILE =',1X, 2A49)               M38. 307
+     1 WRITE (LUNIT6, 6305)  DATE1(1), TCLOCK(1), filein !!, (COL(J), J=6,18)
+ 6305 FORMAT (' DATE (DD-MM-YY) AND TIME OF DAY (HH.MM.SS.)=',          M28.1850
+     1    1X, 1A8, 2X, 1A8, 2X,'NAME OF FILE =',1X, 2A49)               M38. 307
       WRITE (LUNIT6, *) "COMPILER VERSION"
       WRITE (LUNIT6, 6306)   compiler_version()
       WRITE (LUNIT6, *) "COMPILER OPTIONS"
@@ -3918,9 +3920,12 @@ C     READ INPUT CARD USING CIMAGE                                      M22.2102
       INCLUDE  'BLKCOM.fd'                                           
       INCLUDE  'LABCOM.fd'                                           
       INCLUDE  'TACSAR.fd'                                           
+      character(len=3) :: c3
       DIMENSION  DUMJ(13)                                               M38. 610
       REAL*8        DUMJ, DELAY                                         M38. 611
       DATA  DELAY   / 6HDELAY  /                                        M38. 612
+      c3(1:3) = achar(32)
+      write(*,*) "c3=",c3,"got it?"
       IF ( IPRSUP  .GE.  1 )                                            M32. 977
      1 WRITE ( LUNIT6, 4567 )                                           M32. 978
  4567 FORMAT ( 24H  "BEGIN MODULE TACS1B." )                            M32. 979
@@ -4648,8 +4653,8 @@ C                             ******   INITIAL CONDITION   **********   M38.1078
   196 FORMAT (34H  USER-DEFINED INITIAL CONDITION  , A6, E20.8)         M37.2204
   231 IF ( IPLOT  .LT.  0 )   GO TO 9000                                M38.1091
       N1 = 0                                                            M13. 978
-      WRITE (LUNIT4) DATE1, TCLOCK, MAXBUS, IOUTCS, N1, N1,             M38.1092
-     1 ( TEXVEC(I), I = 1, MAXBUS )                                     M38.1093
+      WRITE (LUNIT4) DATE1(1), c3, TCLOCK(1), MAXBUS, IOUTCS, N1, N1,
+     1 ( TEXVEC(I), I = 1, MAXBUS )
       N2 = KCOLCS + 1                                                   M38.1094
       N3 = KCOLCS + IOUTCS                                              M38.1095
       DO 2378 I = N2, N3                                                M38.1096
@@ -4763,10 +4768,10 @@ C     NUMERICAL VALUES.                                                 M24. 592
       N5 = N1 - 10*N4                                                   M24. 597
       N6 = N2 / 10                                                      M24. 598
       N7 = N2 - 10*N6                                                   M24. 599
-      ENCODE (4, 1386, A(1) )   N4, N5, N6                              M24. 600
- 1386 FORMAT ( 2I1,  1H/,  1I1  )                                       M24. 601
-      ENCODE (4, 1394, A(2) )   N7, N3                                  M24. 602
- 1394 FORMAT ( I1,  1H/,  I2  )                                         M24. 603
+      ENCODE (8, 1386, A(1) )   N6, N7, N4, N5, N3
+ 1386 FORMAT ( 2I1,  1H-,  2I1, 1H-, 1I2  )
+      ENCODE (8, 1394, A(2) )
+ 1394 FORMAT ( ""  )
       RETURN                                                            M40. 524
       END                                                               M40. 525
       SUBROUTINE PFATCH                                                 M40. 526

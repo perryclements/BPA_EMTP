@@ -10,7 +10,7 @@
       COMMON / LINEMODEL / CHAR80, CHLMFS(18)
       CHARACTER*6 CHLMFS     ! 9-PHASE AS LIMIT FOR LMFS TEST
       CHARACTER*80 CHAR80
-
+      character(len=3) :: c3
       CHARACTER*6  CHHOLD
       DIMENSION  FSHOLD(30000)
       DIMENSION  VIM(1),  JCH2(1)                                       M35.1234
@@ -29,6 +29,7 @@ C      AS SUCH, THERE MUST BE NO FREQ-DEPEND SOURCES PRESENT.           M35.1237
       DATA  NFSOUT  /  0  /
       LOCATN(I,J)=(J*J-J)/2+I                                              10150
       LL2 = 2                                                           M35.1238
+      c3(1:3) = achar(32)
       IF ( IPRSUP  .GE.  1 )                                            M32.3416
      1 WRITE ( LUNIT6, 4567 )                                           M32.3417
  4567 FORMAT ( 24H  "BEGIN MODULE OVER11." )                            M32.3418
@@ -785,10 +786,10 @@ C     READ INPUT CARD USING CIMAGE.                                        10437
       BEGMAX(1) = 0.0                                                   M31.2675
       REWIND LUNIT4                                                     M29.1667
       IF ( KEXACT .NE.  88333 )
-     1 WRITE (LUNIT4)  DATE1, TCLOCK, N7, N6, N5, N85,
+     1 WRITE (LUNIT4)  DATE1, c3, TCLOCK(1), N7, N6, N5, N85,
      1 ( BUS(I), I=1, NTOT), TEXT1, TEXT2, TEXT3, TEXT4                 M30. 190
       IF ( KEXACT .EQ.  88333 )
-     1 WRITE (LUNIT4)  DATE1, TCLOCK, N7, N6, N5+N71, N85+N71,
+     1 WRITE (LUNIT4)  DATE1, c3, TCLOCK(1), N7, N6, N5+N71, N85+N71,
      1 ( BUS(I), I=1, NTOT), TEXT1, TEXT2, TEXT3, TEXT4 ,TEXT5, TEXT6
       N8 = NTOT + 1                                                     M20.2347
       N9 = NTOT + 2                                                     M20.2348

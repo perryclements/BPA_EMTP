@@ -364,10 +364,11 @@ C)    RATHER THAN COLONS, AND OF COURSE WE REQUIRE  2A4  FORMAT.        M24.  97
       REAL*8        A(2)                                                M24.  98
       LOGICAL*1   CHAR(8)                                               M24.  99
       CALL TIME ( CHAR(1) )                                             M24. 100
-      ENCODE (4, 2741, A(1) )   CHAR(1), CHAR(2), CHAR(4)               M24. 101
- 2741 FORMAT ( 2A1,  1H.,  A1 )                                         M24. 102
-      ENCODE (4, 2754, A(2) )   CHAR(5), CHAR(7), CHAR(8)               M24. 103
- 2754 FORMAT ( A1,  1H.,  2A1 )                                         M24. 104
+      ENCODE (8, 2741, A(1) )   CHAR(1), CHAR(2), CHAR(4), CHAR(5),
+     1CHAR(7), CHAR(8)
+ 2741 FORMAT ( 2A1,  1H.,  2A1, 1H., 2A1 ) 
+      ENCODE (8, 2754, A(2) )
+ 2754 FORMAT ( "" )
       RETURN                                                            M40.  85
       END                                                               M40.  86
       SUBROUTINE CIMAGE                                                 M27.  33

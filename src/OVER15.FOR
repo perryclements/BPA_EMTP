@@ -18,6 +18,7 @@
       REAL*8           TEXT4, TEXT5, TEXT6, TEXT7                       M35.1411
       REAL*8           TEXT8, TEXT9, TEXT10, TEXT11, TEXT12             M37.4954
       CHARACTER*132  OUTLIN                                             M42.6640
+      character(len=3) :: c3
       DIMENSION AUPPER(13), ALOWER(13)                                     12052
       DIMENSION  NSUBKM(1)                                              M42.6641
       EQUIVALENCE  ( KKNONL(1), NSUBKM(1) )                             M42.6642
@@ -31,6 +32,7 @@
       DATA  TEXT10  / 6HMINIMU /                                        M35.1419
       DATA  TEXT11  / 6HM      /                                        M35.1420
       DATA  TEXT12  / 6HCHAN01 /                                                
+      c3(1:3) = achar(32)
 C     TRANSFER TO  "TOP15"  FOR FRONT END OF OVERLAY 15.                M28.4664
       IF ( IPRSUP  .GE.  1 )                                            M32.4697
      1 WRITE ( LUNIT6, 4567 )                                           M32.4698
@@ -547,14 +549,16 @@ C     PARTITIONS OF SIZE  LIST 12:  (XMAX TMAX XMIN TMIN) .             M27.1322
       IF (IPLOT .LT. 0 .AND.  KBASE .EQ. 0 ) GO TO 7802                 M32.4817
       IF ( IPLOT .LT. 0 )  GO TO 3106                                   M32.4818
       REWIND LUNIT4                                                     M29.2001
-      WRITE (LUNIT4)  DATE1, TCLOCK,                                    M29.2002
+      write(*,*) "N18=",N18,"NUMNVO=", NUMNVO,"NUMBCO=",NUMBCO,"NC=",NC
+     1 ,"NTOT=",NTOT,"MAXBUS=",MAXBUS,"N16=",N16
+      WRITE (LUNIT4)  DATE1(1), c3, TCLOCK(1),
      1        N18, NUMNVO, NUMBCO, NC,  ( BUS(I), I=1, NTOT),           M27.1332
      2                   ( TEXVEC(I), I = 1, MAXBUS ),                  M38.2970
      3                   ( BUSUM(I), I=1, N16 )                         M38.2971
       
        write (LUNIT8, 
-     + "('//', 2A4, ' ', 2A4, 4(',', I4))",  advance="no") 
-     + DATE1, TCLOCK, N18, NUMNVO, NUMBCO, NC
+     + "('//', 1A8, ' ', 1A8, 4(',', I4))",  advance="no") 
+     + DATE1(1), TCLOCK(1), N18, NUMNVO, NUMBCO, NC
       !do I=1, NTOT
       !  if (I .ne. 1) write (LUNIT8, "(',')", advance="no")
       !  write (LUNIT8, "(A)", advance="no") BUS(I) 
@@ -609,9 +613,9 @@ C     PARTITIONS OF SIZE  LIST 12:  (XMAX TMAX XMIN TMIN) .             M27.1322
         end do
       endif
       write (LUNIT8,"()",advance="yes")
- 3106 IF ( KBASE .NE. 1  .AND.  KBASE .NE. INTINF )  GO TO 7802         M32.4819
-      WRITE (LUNIT9)  DATE1, TCLOCK, IVOLT, MAXBUS, NDX1, NDX2, N16,    M38.2974
-     1     NSMOUT, IOUTCS, NUMOUT, N18, NUMNVO, NUMBCO, NC, KSWTCH      M32.4821
+ 3106 IF ( KBASE .NE. 1  .AND.  KBASE .NE. INTINF )  GO TO 7802
+      WRITE (LUNIT9)  DATE1(1),TCLOCK(1),IVOLT, MAXBUS, NDX1, NDX2, N16,
+     1     NSMOUT, IOUTCS, NUMOUT, N18, NUMNVO, NUMBCO, NC, KSWTCH
       WRITE (LUNIT9)  (BUS(I), I=1, NTOT),                              M32.4822
      1       ( TEXVEC( I ), I = 1, MAXBUS ),                            M38.2975
      3       ( BUSUM(I), I=1, N16 )                                     M38.2976

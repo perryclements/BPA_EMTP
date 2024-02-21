@@ -1284,7 +1284,7 @@ C     REGENERATE HEADER OF PLOT FILE ATTACHED TO UNIT LUNIT4:           M35.2435
       IF ( NUMBRN  .GT.  0 )                                            M35.2453
      1 READ (LUNIT4)  ( KBUS(J), MBUS(J), J=1, NUMBRN )                 M35.2454
       REWIND LUNIT4                                                     M35.2455
-      WRITE (LUNIT4)  DATE1, TCLOCK, NUMNAM, NUMNVO, NUMBCO,            M35.2456
+      WRITE (LUNIT4)  DATE1(1), TCLOCK(1), c3, NUMNAM, NUMNVO, NUMBCO,  M35.2456
      1                NUMBRN, ( BUS(J), J=1, NUMNAM )                   M35.2457
       IF ( NUMNVO  .GT.  0 )                                            M35.2458
      1 WRITE (LUNIT4)  ( IBSOUT(J), J=1, NUMNVO )                       M35.2459
