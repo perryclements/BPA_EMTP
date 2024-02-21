@@ -1838,7 +1838,7 @@ C     PLOT FILE THAT IS CONNECTED TO UNIT "LUNIT2" .                    M28.4467
   501 XTCS(NDXI) = UD1(NDY5+1)                                          M37.4257
       IF ( N1 .EQ. 11 )  GO TO 500                                      M39.2060
       IF ( N1 .NE. 14 )  GO TO 511                                      M39.2061
-      XTCS(NDXI) = XTCS(NDXI) * COSZ(TWOPI * UD1(NDY5+3) * T  +         M37.4258
+      XTCS(NDXI) = XTCS(NDXI) * DCOS(TWOPI * UD1(NDY5+3) * T  +         M37.4258
      1     UD1(NDY5+2)  )                                               M37.4259
   511 IF ( T .EQ. 0.0 )  GO TO 500                                      M28.4484
       IF ( N1 .NE. 23 )  GO TO 512                                      M39.2062
@@ -2448,7 +2448,7 @@ C     ***  SET  INPUTS  ***                                             M13.2199
       GO TO 3030                                                        M37.4433
  3003 D1 = UD1( NDY5 + 1 )                                              M37.4434
       D2 = UD1( NDY5 + 2 )                                              M37.4435
-      XAR(NDX3) = D1 * COSZ(D2)                                         M37.4436
+      XAR(NDX3) = D1 * DCOS(D2)                                         M37.4436
       XAR(NDX2) = D1 * SINZ(D2)                                         M39.2229
  3030 IF ( IPRSUP  .GE.  1 )  WRITE ( LUNIT6, 13001 )                   M37.4438
      1   I, J, IDCTCS, NIU, XAR(NDX3), XAR(NDX2)                        M39.2230
@@ -2536,7 +2536,7 @@ C     ***  BACKWARD ON XA  ***                                          M13.2221
  5599 XTCS(NDX2) = XTCS(NDX2) + XAR( KXAR + I )                         M39.2289
 C     ***  HISTORIES  ***                                               M13.2263
       D1 = OMEGAR * DELTAT                                              M37.4444
-      D2 = COSZ(D1)                                                     M18. 712
+      D2 = DCOS(D1)                                                     M18. 712
       D3 =-SINZ(D1)                                                     M18. 713
       D1 = D2 + 1.0                                                     M13.2268
       D4 = D1**2  +  D3**2                                              M13.2269
@@ -2629,7 +2629,7 @@ C     ***  HISTORIES  ***                                               M13.2263
       DO 7039 J=1, N                                                    M39.2332
       NDX1 = KPRSUP + M + N - J                                         M39.2333
       IF ( MK .EQ. 66 ) NDX1 = NN + N - J + 1                           M39.2334
- 7039 PARSUP(NDX1) = PARSUP(NDX1) + BR*COSZ(A*J) + BI*SINZ(A*J)         M39.2335
+ 7039 PARSUP(NDX1) = PARSUP(NDX1) + BR*DCOS(A*J) + BI*SINZ(A*J)         M39.2335
  7037 CONTINUE                                                          M39.2336
  8888 ITE = 0                                                           M39.2337
       MDY5 = KUD1 - 5                                                   M39.2338
@@ -2869,8 +2869,8 @@ C     ---  RELAYS AND LEVEL-TRIGGERS  ---                               M39.2540
 C     ---  VARIABLE TRANSPORT DELAY  ---                                M39.2548
   653 IF ( PARSUP(NN+3) .EQ. 0.0 ) GO TO 10                             M39.2549
       AA = OMEGAR * DELTAT * PARSUP(NN+2)                               M39.2550
-      A  = B  * COSZ(AA) + BI * SINZ(AA)                                M39.2551
-      AI = BI * COSZ(AA) - B  * SINZ(AA)                                M39.2552
+      A  = B  * DCOS(AA) + BI * SINZ(AA)                                M39.2551
+      AI = BI * DCOS(AA) - B  * SINZ(AA)                                M39.2552
       GO TO 11                                                          M39.2553
 C       --- SIMPLE DERIVATIVE ---                                       M39.2554
   659 IF ( PARSUP(NN+2) .NE. 1.0 ) GO TO 10                             M39.2555
@@ -3384,7 +3384,7 @@ C     STORE FLUX LINKAGES FOR SYNCHRONOUS FRAME*************************M36.1418
 C     STORE MECHANICAL VARIABLES FOR THE ITERATION LOOP *************** M38.2810
       IDT = IMECH + ISMDAT( I30+12 )                                    M37.4717
       CU( N07+19 ) = HISTQ( IDT ) * ELP( I26+25 )                               
-      CU( N07+20 ) = COSZ( CU( N07+19 ) )                               M38.2812
+      CU( N07+20 ) = DCOS( CU( N07+19 ) )                               M38.2812
       CU( N07+21 ) = SINZ( CU( N07+19 ) )                               M38.2813
       IMECH = IMECH + 6 * ISMDAT( I30+11 )                                      
 C     STORE ROTOR POSITION 1 AND 2 TIME-STEPS BACK IN TIME**************M37.4720

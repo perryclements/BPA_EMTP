@@ -1785,7 +1785,7 @@ C   ******************** TEMPORARY DIAGNOSTIC ************              VAX.4317
  7702 continue                                                          VAX.4329
       DO 6004 I=1,NCONPW                                                VAX.4330
       DO 6004 J=1,NCONPW                                                VAX.4331
-      U1= (PP1(I,J))*COSZ(PP2(I,J))                                     VAX.4332
+      U1= (PP1(I,J))*DCOS(PP2(I,J))                                     VAX.4332
       U2= (PP1(I,J))*SINZ(PP2(I,J))                                     VAX.4333
       AI(J,I)=CMPLXZ(U1,U2)                                             VAX.4334
  6004 CONTINUE                                                          VAX.4335
@@ -2974,7 +2974,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       IF(I-J) 10,20,50                                                  M20.6727
    10 TH0(I,J)=(THC(J)-THC(I))*PAI/180.                                 M20.6728
       IF(TH0(I,J).GT.P2) TH0(I,J)=TH0(I,J)-P2                           M20.6729
-      DKL = SQRTZ(DCI(I)**2+DCI(J)**2-2.*DCI(I)*DCI(J)*COSZ(TH0(I,J)))  M20.6730
+      DKL = SQRTZ(DCI(I)**2+DCI(J)**2-2.*DCI(I)*DCI(J)*DCOS(TH0(I,J)))  M20.6730
       AL0(I,J) = ALOGZ(RADP(1)/DKL)                                     M20.6731
       TH0(J,I)=TH0(I,J)                                                 M20.6732
       AL0(J,I)=AL0(I,J)                                                 M20.6733
@@ -2992,7 +2992,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       IF (DCI(I) * DCI(J) .LT. 1.0E-6)   GO TO 65                       M20.6746
       DO 60   K=1, N                                                    M20.6747
       AK = K                                                            M20.6748
-      CN = DR0(I,J) **K * COSZ(AK * TH0(I,J)) / AK + CN                 M20.6749
+      CN = DR0(I,J) **K * DCOS(AK * TH0(I,J)) / AK + CN                 M20.6749
    60 CONTINUE                                                          M20.6750
    65 AL0(I,J) = AL0(I,J) - CN                                          M20.6751
       AL0(J,I) = AL0(I,J)                                               M20.6752
@@ -3082,7 +3082,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       DO 20 K=1,NBESS                                                   M20.6780
       K1=K+1                                                            M20.6781
       AK=K                                                              M20.6782
-      CK=DR0(I,J)**K*COSZ(AK*TH0(I,J))                                  M20.6783
+      CK=DR0(I,J)**K*DCOS(AK*TH0(I,J))                                  M20.6783
       C1 = CMPLXZ(CK, FZERO)                                            M22.7072
       C9 = AK * (USP + 1.)                                              M22.7073
       C2 = CMPLXZ(C9, FZERO)                                            M22.7074
@@ -3536,12 +3536,12 @@ CCCC  D2 = 50.                                                          VAX.4797
       T=I-1                                                             M16.7249
       T1=T*2.                                                           M16.7250
       T2=T*4.                                                           M16.7251
-      CS1=COSZ((T2+2.)*TH)                                              M18.1216
+      CS1=DCOS((T2+2.)*TH)                                              M18.1216
       SS1=SINZ((T2+2.)*TH)                                              M18.1217
-      CS2=COSZ((T2+4.)*TH)                                              M18.1218
+      CS2=DCOS((T2+4.)*TH)                                              M18.1218
       SS2=SINZ((T2+4.)*TH)                                              M18.1219
-      CS3=COSZ((T2+1.)*TH)                                              M18.1220
-      CS4=COSZ((T2+3.)*TH)                                              M18.1221
+      CS3=DCOS((T2+1.)*TH)                                              M18.1220
+      CS4=DCOS((T2+3.)*TH)                                              M18.1221
       IF (I.GT. 1)   GO TO 30                                           M16.7258
       A1 = SN * CS1                                                     M16.7259
       A2=SN*SS1                                                         M16.7260
@@ -3582,10 +3582,10 @@ CCCC  D2 = 50.                                                          VAX.4797
       P1=PAI*(1.-A3)/4.+A1*ALOGZ(EUC/E) + TH*A2 + B2 + SQ2*(B3-B1)      M22.7130
       Q1=0.5+(1.-A3)*ALOGZ(EUC/E)-TH*A4-PAI*A1/4.-B4+SQ2*(B1+B3)        M22.7131
       GO TO 70                                                          M16.7291
-   60 CS1=SQ2*COSZ(TH)                                                  M18.1224
-      CS2=COSZ(2.*TH)*2.                                                M18.1225
-      CS3=SQ2*COSZ(3.*TH)                                               M18.1226
-      CS4=3.*SQ2*COSZ(5.*TH)                                            M18.1227
+   60 CS1=SQ2*DCOS(TH)                                                  M18.1224
+      CS2=DCOS(2.*TH)*2.                                                M18.1225
+      CS3=SQ2*DCOS(3.*TH)                                               M18.1226
+      CS4=3.*SQ2*DCOS(5.*TH)                                            M18.1227
       P1=(CS1+(CS4/E**3+CS3/E-CS2)/E)/E                                 M16.7296
       Q1=(CS1+(CS4/E**2-CS3)/E**2)/E                                    M16.7297
    70 XE = CMPLXZ(W,FZERO) * C1 * (CMPLXZ(P1,FZERO) + CJ *              M22.7132
@@ -3802,7 +3802,7 @@ C     NON-64-BIT COMPLEX MATH REDEFINES TOLERANCE IN "SYSDEP":          M35.9708
       D9 = -2. * DEP1                                                   M22.7173
       C8 = CMPLXZ(D9, FZERO)                                            M22.7174
       BBB = CEXPZ(S5 * C8)                                              M22.7175
-      D10 = EXPZ(-H1PH2 * RAM) * COSZ(E * RAM)                          M22.7176
+      D10 = EXPZ(-H1PH2 * RAM) * DCOS(E * RAM)                          M22.7176
       CONTWO = 2.0                                                      M22.7177
       Z=CMPLXZ(FZERO,CONTWO )*(SP12*SP23+SM12*SM23+BBB*(SM12*SP23+SP12  M22.7178
      1 * SM23)) *                                                       M22.7179
@@ -3881,7 +3881,7 @@ C     NON-64-BIT COMPLEX MATH REDEFINES TOLERANCE IN "SYSDEP":          M35.9708
       D9 = -2. * DEP1                                                   M22.7209
       C8 = CMPLXZ(D9, FZERO)                                            M22.7210
       BBB = CEXPZ(S5 * C8)                                              M22.7211
-      D10 = EXPZ(-H1PH2 * RAM) * COSZ(E * RAM)                          M22.7212
+      D10 = EXPZ(-H1PH2 * RAM) * DCOS(E * RAM)                          M22.7212
       Z=CMPLXZ(FZERO,CONTWO)*(SP12*SP23+SM12*SM23+BBB*(SM12*SP23+SP12*  M22.7213
      1 SM23))*                                                          M22.7214
      1 CMPLXZ(D10, FZERO)/((CMPLXZ(RAM, FZERO) +S8) *(SP12*SP23+SM12*   M22.7215

@@ -576,7 +576,7 @@ C     NOTE.  1./W FACTOR CONVERTS IMPULSE TO STEP RESPONSE.             M16.4909
       D2 = G(I + 1) * SLL                                               M20.5221
       TTCHK = D2 / W                                                    M35.9148
       IF( TTCHK .GT. YMIN(I+1) ) YMIN(I+1) = TTCHK                      M35.9149
-      VRESP(IX) = D1 * COSZ( D2 )                                       M20.5222
+      VRESP(IX) = D1 * DCOS( D2 )                                       M20.5222
       N1 = IX + NFRPH                                                   M20.5223
       VRESP(N1) = D1 * SINZ( D2 )                                       M20.5224
       N1 = N1 + NFRPH                                                   M20.5225
@@ -687,7 +687,7 @@ C     RESPONSE IN THE TIME DOMAIN.                                      M16.4971
       N2 = N1 + NFRPH                                                   M28.7259
       N3 = LIFT + J                                                     M28.7260
       SIF = TSTRT * SI(J+1)                                             M28.7261
-      VRESP(N3) = VRESP(N1) * COSZ(SIF) + VRESP(N2) * SINZ(SIF)         M28.7262
+      VRESP(N3) = VRESP(N1) * DCOS(SIF) + VRESP(N2) * SINZ(SIF)         M28.7262
       IF ( IPRSUP  .GE. 6 )                                             M28.7263
      1 WRITE (LUNIT6, 40002)  J, SIF, VRESP(N1), VRESP(N2),             M28.7264
      2                        VRESP(N3)                                 M28.7265
@@ -725,7 +725,7 @@ C     RESPONSE IN THE TIME DOMAIN.                                      M16.4971
 40040 I5 = LIFT                                                         M28.7280
       SHIFTI = EXPZ( - G60(I2 - 1) * SLL)                               M20.5314
       D1 = G60(I2) * SLL                                                M20.5315
-      SHIFTR = SHIFTI * COSZ( D1 )                                      M20.5316
+      SHIFTR = SHIFTI * DCOS( D1 )                                      M20.5316
       SHIFTI = SHIFTI * SINZ( D1 )                                      M20.5317
       CALL TDFIT( VRESP(I5), SI, FV, HHM, HHN, ZCOS( LCOSD ) )          M35.9157
       IF (KILL .GT. 0) GO TO 9200                                       M20.5319
@@ -1738,7 +1738,7 @@ C     OUTPUT EIGENVECTORS, ATTENUATION, AND VELOCITY                    M16.6057
   203 D3 = SLL * D3                                                     M19.2496
       D4 = SLL * D4                                                     M19.2497
       DX = EXPZ ( D3 )                                                  M18.1048
-      D3 = DX * COSZ(D4 )                                               M18.1049
+      D3 = DX * DCOS(D4 )                                               M18.1049
       D4 = DX * SINZ(D4 )                                               M18.1050
       DX = D3*D3 + D4*D4                                                M16.6175
       D1 = ( D3 - D3/DX ) / 2.0                                         M16.6176
@@ -2432,7 +2432,7 @@ C     UPDATE VARIABLES 'X'                                              M20.6012
       IF ( ICTRL .LT. 0 ) ICTRL = - ICTRL - 1                           M29.5553
       D1 = W * X(3)                                                     M29.5554
       D2 = SINZ(D1)                                                     M29.5555
-      D1 = COSZ(D1)                                                     M29.5556
+      D1 = DCOS(D1)                                                     M29.5556
       D3 = SHIFTR * D1 + SHIFTI * D2                                    M29.5557
       SHIFTI = SHIFTR * D2 - SHIFTI * D1                                M29.5558
       SHIFTR = D3                                                       M29.5559

@@ -2136,7 +2136,7 @@ C                                       $$$  UPDATE  INPUT  SOURCES  $$$M13.2618
   501 XTCS(NDX1) = UD1(NDY5+1)                                          M37.5222
       IF ( N1  .EQ.  11 )  GO TO 500                                    M39.2855
       IF ( N1  .NE.  14 )  GO TO 511                                    M39.2856
-      XTCS(NDX1) = XTCS(NDX1) * COSZ(TWOPI * UD1(NDY5+3)  * T  +        M37.5223
+      XTCS(NDX1) = XTCS(NDX1) * DCOS(TWOPI * UD1(NDY5+3)  * T  +        M37.5223
      1     UD1(NDY5+2)  )                                               M37.5224
   511 IF ( N1 .NE. 23 )  GO TO 512                                      M39.2857
       IF ( T .LT. UD1(NDY5+4) + UD1(NDY5+2) - FLZERO * 10. )            M37.5225
@@ -4195,7 +4195,7 @@ C     STORE THE CALCULATED CURRENTS AND VOLTAGES   * * * * * * * * * * *M30. 622
  206  DSPED = SPDN                                                      M30. 633
       ISPDR = ISPDR + 1                                                 M30. 634
       DANG = ( HISTQ( KAG2 ) + DELTA2 * SPDN ) * CZ                     M37.5399
-      ETOT = COSZ( DANG )                                               M36.1540
+      ETOT = DCOS( DANG )                                               M36.1540
       SUM = SINZ( DANG )                                                M36.1541
       IF( ISPDR .LE. IPRSOV(37) )  GO TO 200                            M39.2976
       IF( SPDD .GT. EPOMEG )  GO  TO  920                               M30. 636
@@ -4477,7 +4477,7 @@ C     SF4 = SF4 - AC( IL ) * ACUR1       !NO D-AXIS CORRECTION TERM     M38.3333
 C     PERFORM REMAINING OPERATIONS IN THE SYNCHRONOUS FRAME*************M36.1555
       A1 = CU( IKN+18 ) - DANG                                          M38.3335
       A2 = SINZ( A1 )                                                   M36.1557
-      A1 = COSZ( A1 )                                                   M36.1558
+      A1 = DCOS( A1 )                                                   M36.1558
       C1 = A1 * AC2 + A2 * AC1                                          M36.1559
       C2 = A2 * AC2 - A1 * AC1                                          M36.1560
 C     PREDICT SPEED VOLTAGES******************************************* M36.1561
@@ -4488,13 +4488,13 @@ C     PREDICT SPEED VOLTAGES******************************************* M36.1561
       CU( IKN+16 ) = CU( IKN+17 )                                               
       CU( IKN+17 ) = C2                                                         
 C     CONVERT REMAINING VARIABLES TO SYNCHRONOUS FRAME******************M36.1566
-      Q3 = COSZ( ALPHA )                                                M38.3342
+      Q3 = DCOS( ALPHA )                                                M38.3342
       Q4 = SINZ( ALPHA )                                                M38.3343
       CU( IKN+18 ) = CU( IKN+18 ) + OMDT                                        
       CU( IKN+19 ) = Q3                                                 M38.3345
       CU( IKN+20 ) = Q4                                                 M38.3346
       A5 = CU( IKN+18 )                                                         
-      C1 = COSZ( A5 )                                                   M38.3348
+      C1 = DCOS( A5 )                                                   M38.3348
       C2 = SINZ( A5 )                                                   M38.3349
       A3 = C1 * Q3 + C2 * Q4                                                    
       A4 = C2 * Q3 - C1 * Q4                                                    
@@ -5143,7 +5143,7 @@ C     FOLLOWING CODE IS FOR IDEAL TRANSFORMER AND SOURCE:               M32.6205
  1260 IF(N3.LT.0)  YX=YX+E(N2)                                             13761
       E(N2)=YX                                                             13762
       GO TO 1249                                                           13763
- 1270 YX = CREST(I) * COSZ(SFREQ(I) * TS + TIME1(I))                    M18. 824
+ 1270 YX = CREST(I) * DCOS(SFREQ(I) * TS + TIME1(I))                    M18. 824
       IF( IPRSUP .LT. 3 )  GO TO 1250                                      13765
       WRITE(LUNIT6, 1273)  I, KCONST, N1, N2, N3, NODE(I), IFORM(I),    M17. 908
      1 T, TSTART(I), TSTOP(I), CREST(I), SFREQ(I), TS,                     13767
@@ -6718,7 +6718,7 @@ C. PREDICTION FOR OMEGA-ITERATION:                                      M28.5879
       OMEGE = RPPAIR * OMEGMP                                           M32.6441
 C.SET UP PARK TRANSFORMATION:                                           M28.5893
 12200 PTHETA(1,1) = 1.0                                                 M28.5894
-      PTHETA(2,2) = COSZ(THETAE)                                        M28.5895
+      PTHETA(2,2) = DCOS(THETAE)                                        M28.5895
       PTHETA(2,3) = - SINZ(THETAE)                                      M28.5896
       PTHETA(3,2) = - PTHETA(2,3)                                       M28.5897
       PTHETA(3,3) = PTHETA(2,2)                                         M28.5898
@@ -7585,7 +7585,7 @@ C      UMCURP(3NUMUM:6NUMUM) TO STORE VPI/RP FOR NEXT TIME-STEP.        M33.2039
 C      TRANSFORMATION TO ZERO-FREQ DOMAIN :                             M33.2046
       D10 = (TAU - THETAE) * (1.0-CON(1)-CON(4))                        M33.2047
       IF (INPU .EQ. 1) D10 = D10 * OMEGRF                               M33.2048
-      D11 = COSZ(D10)                                                   M33.2049
+      D11 = DCOS(D10)                                                   M33.2049
       D12 = SINZ(D10)                                                   M33.2050
       D15 = FLXD(JM)                                                    M33.2051
       D16 = FLXQ(JM)                                                    M33.2052

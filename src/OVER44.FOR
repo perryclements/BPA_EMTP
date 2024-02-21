@@ -439,10 +439,10 @@ C     READ INPUT CARD USING CIMAGE                                      M14.2919
       YY = TBY(I)                                                       M14.2984
       ANGL = (PI - TWOPI  / I3) / 2.0                                   M14.2985
       DANGL = TWOPI  / I3                                               M14.2986
-      RADIUS = D8 / (24.0 * COSZ(ANGL))                                 M18. 928
+      RADIUS = D8 / (24.0 * DCOS(ANGL))                                 M18. 928
       IF( METRIK .EQ. 1 ) RADIUS = RADIUS * .12D0                       M32, 300
       D9R = D9 / PICON                                                  M14.2988
-  703 TBX(I) = XX +RADIUS * COSZ(D9R -DANGL * I4)                       M18. 929
+  703 TBX(I) = XX +RADIUS * DCOS(D9R -DANGL * I4)                       M18. 929
       TBY(I) = YY +RADIUS * SINZ(D9R -DANGL * I4)                       M18. 930
       IF (I4 .EQ. I3)   GO TO 706                                       M14.2991
       I4 = I4 +1                                                        M14.2992
@@ -1219,8 +1219,8 @@ C     INVERSE SUSCEPTANCE MATRIX.                                       M14.3506
       ZSODRG=ZOANG*PICON - 45.                                          M14.3521
       ZS1DRG=Z1ANG*PICON - 45.                                          M14.3522
       D2 = TWOPI / 8.0                                                  M14.3523
-      ALPHAO=PROPO*COSZ(ZOANG+ D2)                                      M18. 956
-      ALPHA1=PROP1*COSZ(Z1ANG+ D2)                                      M18. 957
+      ALPHAO=PROPO*DCOS(ZOANG+ D2)                                      M18. 956
+      ALPHA1=PROP1*DCOS(Z1ANG+ D2)                                      M18. 957
       BETO  =PROPO*SINZ(ZOANG+ D2 )                                     M18. 958
       BET1=  PROP1*SINZ(Z1ANG+ D2 )                                     M18. 959
       GO TO 2254                                                        M43.3417
@@ -1294,10 +1294,10 @@ CCCC  D1I = Z(LL5)                                                      M35.9083
       THETA2(I) = ( YMANG - ZMANG ) / 2.                                        
       D1 = SQRTZ ( ZMMAG * YMMAG )                                              
       D2 = ( ZMANG + YMANG ) / 2.                                               
-      ER(I) = D1 * COSZ(D2) * FMIPKM                                            
+      ER(I) = D1 * DCOS(D2) * FMIPKM                                            
       EI(I) = D1 * SINZ(D2) * FMIPKM  
       IF ( KEXACT .NE. 88333 )  GO TO 5053
-      ER(I) = D1 * COSZ(D2) * DISTSV
+      ER(I) = D1 * DCOS(D2) * DISTSV
       EI(I) = D1 * SINZ(D2) * DISTSV
  5053 CONTINUE                                                          M43.3478
       DO  5060   I = 1, KCIRCT                                          M43.3479
@@ -1396,10 +1396,10 @@ CCCC      write (*,*) ' Average of off-diag,  ROFF, XOFF =',  ROFF, XOFFM43.3528
       THETA2(I) = ( YMANG - ZMANG ) / 2.                                        
       D1 = SQRTZ ( ZMMAG * YMMAG )                                              
       D2 = ( ZMANG + YMANG ) / 2.                                               
-      ER(I) = D1 * COSZ(D2) * FMIPKM                                            
+      ER(I) = D1 * DCOS(D2) * FMIPKM                                            
       EI(I) = D1 * SINZ(D2) * FMIPKM  
       IF ( KEXACT .NE. 88333 )  GO TO 5093
-      ER(I) = D1 * COSZ(D2) * DISTSV
+      ER(I) = D1 * DCOS(D2) * DISTSV
       EI(I) = D1 * SINZ(D2) * DISTSV
  5093 CONTINUE                                                          M43.3566
       DO  5094  I = 1, KCIRCT                                           M43.3567
@@ -1847,9 +1847,9 @@ C     READ INPUT CARD USING CIMAGE                                      M14.3663
       YY = TBY(I)                                                       M14.3720
       ANGL = (PI - TWOPI  / I3) / 2.0                                   M14.3721
       DANGL = TWOPI / I3                                                M14.3722
-      RADIUS = D8 / (24.0 * COSZ(ANGL))                                 M18. 960
+      RADIUS = D8 / (24.0 * DCOS(ANGL))                                 M18. 960
       D9R = D9 / PICON                                                  M14.3724
-  713 TBX(I) = XX +RADIUS * COSZ(D9R -DANGL * I4)                       M18. 961
+  713 TBX(I) = XX +RADIUS * DCOS(D9R -DANGL * I4)                       M18. 961
       TBY(I) = YY +RADIUS * SINZ(D9R -DANGL * I4)                       M18. 962
       IF (I4 .EQ. I3)   GO TO 716                                       M14.3727
       I4 = I4 +1                                                        M14.3728
@@ -2195,7 +2195,7 @@ C      write(*,*)(EI(i), i=1,m)                                         M43.3687
       P(I) = SQRTZ(EM)                                                          
       Z(I) = EA /2 
       IF ( KEXACT .EQ. 88333 )  GO TO 5600                                                             
-      CC=SQRTZ(EM)*COSZ(EA/2.)                                          M43.3698
+      CC=SQRTZ(EM)*DCOS(EA/2.)                                          M43.3698
       D14=SQRTZ(EM)*SINZ(EA/2.)                                         M43.3699
       VMODE=D13/D14                                                     M43.3700
 C $$$$  PUT DATA IN PING VECTOR  $$$$                                   M43.3701
@@ -2296,7 +2296,7 @@ C     *** to keep angles within principal value region                  M43.3787
 CC    ** fix the error of using  TI as TV  **                           M43.3795
       DO 6001 I=1,M                                                     M43.3796
       DO 6001 J=1,M                                                     M43.3797
-      TIR(I,J)=(PP1(I,J))*COSZ(PP2(I,J))                                M43.3798
+      TIR(I,J)=(PP1(I,J))*DCOS(PP2(I,J))                                M43.3798
       TII(I,J)=(PP1(I,J))*SINZ(PP2(I,J))                                M43.3799
  6001 CONTINUE                                                          M43.3800
  7120 IF ( IPRSUP .GE. 1 )                                              M43.3801
@@ -2342,7 +2342,7 @@ CC   $$$$ skip the rotation and normalization  for freq-dep [T] ??      M43.3806
  466  CONTINUE                                                          M32, 374
       CR = -2.0 * CR                                                    M32, 375
       THETA = ATAN2Z( CR, FNORM) / 2.                                   M32, 376
-      CR = COSZ( THETA )                                                M32, 377
+      CR = DCOS( THETA )                                                M32, 377
       CL = SINZ( THETA )                                                M32, 378
       DO 467 I = 1, M                                                   M32, 379
       TIR(I,J) = TIR(I,J) * CR - TII(I,J) * CL                          M32, 380
@@ -2451,7 +2451,7 @@ C     Comment the following two lines if Ych is to be fitted            M43.3854
 C      YCHARM = 1./YCHARM    !  Zch = 1 / Ych                           M43.3855
 C      YCHARA = - YCHARA                                                M43.3856
 C   ********************************                                    M43.3857
-      ALPHA = GAMMA * COSZ(EA)                                          M43.3858
+      ALPHA = GAMMA * DCOS(EA)                                          M43.3858
       BETA = GAMMA * SINZ(EA)                                           M43.3859
       IF ( KEXACT .NE. 88333 )  GO TO 7033
       IF ( METRIK .EQ. 1 )  DIST = DIST * FMIPKM
@@ -2503,12 +2503,12 @@ C     N = MAX0Z(J,L)                                                    M36.3622
       THETA=ATAN2Z(-G,B)*ONEHAF                                         M29.4369
       ZCHARR=SQRTZ(CC/DUMM1)                                            M29.4370
       ZCHARI=ZCHARR*SINZ(THETA)                                         M29.4371
-      ZCHARR=ZCHARR*COSZ(THETA)                                         M29.4372
+      ZCHARR=ZCHARR*DCOS(THETA)                                         M29.4372
       THETA=THETA+PI*ONEHAF                                             M29.4373
       CC=SQRTZ(CC*DUMM1)                                                M29.4374
       D9 = CC * SINZ(THETA)                                             M30.1330
       VMODE = D13 / D9                                                  M31.6493
-      CC=CC*COSZ(THETA)                                                 M29.4376
+      CC=CC*DCOS(THETA)                                                 M29.4376
       IF (METRIK .EQ. 0)  GO TO 137                                     M30.1332
       G = G * FMIPKM                                                    M30.1333
       B = B * FMIPKM                                                    M30.1334
@@ -2566,7 +2566,7 @@ C     N = MAX0Z(J,L)                                                    M36.3622
   240 FORMAT (11H$VINTAGE, 0)                                           M29.4384
       IF ( NFREQ .NE. 1  .AND.  LASTOV .EQ. 39 )  GO TO 9900            M43.3887
       DO 37 I=1,M                                                       M29.4385
-      C=COSZ(THETA2(I))                                                 M29.4386
+      C=DCOS(THETA2(I))                                                 M29.4386
       D1=SINZ(THETA2(I))                                                M31.6503
       DO 37 J=1,M                                                       M43.3888
       CC=TIR(J,I)                                                       M29.4389
@@ -3245,7 +3245,7 @@ C     :::::::::: FORM SHIFT ::::::::::                                  M29.4930
       D3 = SQRTZ( D1 ** 2 + D2 ** 2 )                                   M31.6629
       D3 = SQRTZ( D3 )                                                  M31.6630
       D4 = ONEHAF * ATAN2Z(D2,D1)                                       M31.6631
-      ZZR = D3 * COSZ (D4)                                              M31.6632
+      ZZR = D3 * DCOS (D4)                                              M31.6632
       ZZI = D3 * SINZ (D4)                                              M31.6633
       IF (YR * ZZR + YI * ZZI .GE. 0.0) GO TO 310                       M29.4944
       ZZR = -ZZR                                                        M29.4945
@@ -3507,7 +3507,7 @@ CCCCC     IF (ITS .EQ. 10 .OR. ITS .EQ. 20) GO TO 320                   M29.5179
       D3 = SQRTZ( D1 ** 2 + D2 ** 2 )                                   M31.6653
       D3 = SQRTZ( D3 )                                                  M31.6654
       D4 = ONEHAF * ATAN2Z(D2,D1)                                       M31.6655
-      ZZR = D3 * COSZ (D4)                                              M31.6656
+      ZZR = D3 * DCOS (D4)                                              M31.6656
       ZZI = D3 * SINZ (D4)                                              M31.6657
       IF (YR * ZZR + YI * ZZI .GE. 0.0) GO TO 310                       M29.5193
       ZZR = -ZZR                                                        M29.5194
@@ -4059,17 +4059,17 @@ C      CALCULATIONS OF KELVIN-FUNCTIONS FOR ARGUMENT.GT.8.              M14.4104
       Z = SQRTZ(X)                                                      M18. 969
       X2 =  VALU12 / Z                                                  M14.4141
       Z = VALU13 / Z* EXPZ(THETAR)                                      M18. 970
-      FR = Z* COSZ(THETAI)                                              M18. 971
+      FR = Z* DCOS(THETAI)                                              M18. 971
       FI = Z* SINZ(THETAI)                                              M18. 972
       X2=X2* EXPZ(BER)                                                  M18. 973
-      THETAR=X2* COSZ(BEI)                                              M18. 974
+      THETAR=X2* DCOS(BEI)                                              M18. 974
       THETAI=X2* SINZ(BEI)                                              M18. 975
       Z = -FR*GERD+FI*GEID                                              M14.4148
       GEID = -FR*GEID-FI*GERD                                           M14.4149
       GERD = Z                                                          M14.4150
       Z = AAA2 * EXPZ(-QREMB)                                           M21. 427
       GR = Z*SINZ(QREMB)                                                M21. 428
-      GI = Z*COSZ(QREMB)                                                M21. 429
+      GI = Z*DCOS(QREMB)                                                M21. 429
       BERD = THETAR*GER - THETAI*GEI + GERD*GR - GEID*GI                M21. 430
       BEID = THETAR*GEI + THETAI*GER + GERD*GI + GEID*GR                M21. 431
       GER = FR                                                          M14.4153

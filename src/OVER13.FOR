@@ -972,10 +972,10 @@ C     LJ = IADRSDT  !keep parallel pointer as tranformation matrix for VM44.1142
       DO 104 LQV=1,NTEQ                                                         
       PHF = ATAN2Z( W1(IOFF6+LQV),W1(IOFF5+LQV) )                       M44.1148
       HF = SQRTZ( W1(IOFF5+LQV)**2 + W1(IOFF6+LQV)**2 )                 M44.1149
-      XM(LJ) = HF * COSZ( WDT + PHF )                                           
+      XM(LJ) = HF * DCOS( WDT + PHF )                                           
       PHF = ATAN2Z( W1(IOFF4+LQV),W1(IOFF3+LQV) )                       M44.1151
       HF = SQRTZ( W1(IOFF3+LQV)**2 + W1(IOFF4+LQV)**2 )                 M44.1152
-      XM(LJ1) = HF * COSZ( WDT + PHF )                                          
+      XM(LJ1) = HF * DCOS( WDT + PHF )                                          
       IF ( IPRSUP .GE. 1 )                                              
      1 WRITE(LUNIT6,9733)  LJ,  LJ1,  NTEQ,   XM(LJ),    XM(LJ1)             
 9733  FORMAT( 2X,I8, 2X,I8, 2X,I4, 2E14.3 )                          
@@ -989,10 +989,10 @@ C     LJ = IADRSDT  !keep parallel pointer as tranformation matrix for VM44.1142
 103   CONTINUE                                                          M44.1165
       PHF = ATAN2Z( CNVHST(N4+6) ,CNVHST(N4+5) )                        M44.1166
       HF = SQRTZ( CNVHST(N4+5)**2 + CNVHST(N4+6)**2 )                   M44.1167
-      WK1( KOFF1 + KVD ) = HF * COSZ( WDT + PHF )                               
+      WK1( KOFF1 + KVD ) = HF * DCOS( WDT + PHF )                               
       PHF = ATAN2Z( CNVHST(N4+8) ,CNVHST(N4+7) )                        M44.1169
       HF = SQRTZ( CNVHST(N4+7)**2 + CNVHST(N4+8)**2 )                   M44.1170
-      WK1( KOFF2 + KVD ) = HF * COSZ( WDT + PHF )                               
+      WK1( KOFF2 + KVD ) = HF * DCOS( WDT + PHF )                               
 C      write(*,*) 'vm5dt(kvd), vk5dt(kvd) =,',                          M44.1172
 C     1            WK1(KOFF1+KVD), WK1(KOFF2+KVD)                       M44.1173
       KVD = KVD + 1                                                     M44.1174
@@ -1469,8 +1469,8 @@ C     FORWARD PERTURBATION FUNCTIONS  (F)                               M31.2889
       GO TO 9000                                                        M32.4316
  8109 DO 81110  II = 1, NRF                                                     
       IX = NR(K) + II - 1                                                       
-      XK(IX) = ABSFK * COSZ( (-NRF+II)*OMEGS1*DELTAT+PHFK )             M31.2905
-      XM(IX) = ABSFM * COSZ( (-NRF+II)*OMEGS1*DELTAT+PHFM )             M31.2906
+      XK(IX) = ABSFK * DCOS( (-NRF+II)*OMEGS1*DELTAT+PHFK )             M31.2905
+      XM(IX) = ABSFM * DCOS( (-NRF+II)*OMEGS1*DELTAT+PHFM )             M31.2906
 81110 CONTINUE                                                                  
       IF ( IPRSUP .LT. 1)  GO TO 81113                                  M31.2908
       J1 = IX - NRF + 1                                                         
@@ -1480,7 +1480,7 @@ C     FORWARD PERTURBATION FUNCTIONS  (F)                               M31.2889
       WRITE (LUNIT6, 81107) (XK(II), II=J1,IX), (XM(II),II=J1,IX)       M31.2913
 C     HISTORY OF PARTIAL EQUIVALENT CURRENT SOURCES  (B)                M31.2914
 81113 D9 = -OMEGS1 * CNVHST(N4)                                                 
-      C2R = COSZ(D9)                                                            
+      C2R = DCOS(D9)                                                            
       C2I = SINZ(D9)                                                            
       DO 81115  II = 1, NRA                                                     
       N2 = N1 + 2*NRZ + II                                                      
@@ -1757,8 +1757,8 @@ C *** END OF TRANSFORMATION FOR INITIAL CONDITIONS                      M29.1836
       GUS1 = GUS1 * STEADY                                                      
       GUS4=GUS1+(1.0-CIK(K))*STEADY                                             
       DO 582 N1=II,N2                                                           
-      A=H1*COSZ(GUS1+CI1)                                                       
-      D2=H2*COSZ(GUS1+CK1)                                                      
+      A=H1*DCOS(GUS1+CI1)                                                       
+      D2=H2*DCOS(GUS1+CK1)                                                      
       GUS1=GUS1+STEADY                                                          
       XK(N1)=A                                                                  
   582 XM(N1)=D2                                                                 
@@ -1775,8 +1775,8 @@ C *** END OF TRANSFORMATION FOR INITIAL CONDITIONS                      M29.1836
      1 14X,  2HH2,  13X,  3HCI1,  13X,  3HCK1,  10X,  6HSTEADY  ,/,     M22.4514
      2 24X,  5E16.7  )                                                  M22.4515
       IF (CK(K).LT.0) GO TO 20750                                               
-      A=H1*COSZ(GUS4+CI1)                                               M18. 748
-      D2=H2*COSZ(GUS4+CK1)                                              M18. 749
+      A=H1*DCOS(GUS4+CI1)                                               M18. 748
+      D2=H2*DCOS(GUS4+CK1)                                              M18. 749
       IF(CI(K).LT.0.) GO TO 584                                            11561
       CI1=(CK(K)+1.0) / 2.0                                             M05. 588
       CK1=1.0-CI1                                                          11563
@@ -1804,8 +1804,8 @@ C *** END OF TRANSFORMATION FOR INITIAL CONDITIONS                      M29.1836
       D4 = D2 * D4                                                         11585
       D8 = D8 - D6                                                         11586
       D10 = D10 - D6                                                       11587
-      STAILK(IFTAIL) = D7 * ( D4*COSZ(D8)  +  D3*SINZ(D8)  )            M18. 750
-      STAILM(IFTAIL) = D9 * (  D4*COSZ(D10)  +  D3*SINZ(D10)  )         M18. 751
+      STAILK(IFTAIL) = D7 * ( D4*DCOS(D8)  +  D3*SINZ(D8)  )            M18. 750
+      STAILM(IFTAIL) = D9 * (  D4*DCOS(D10)  +  D3*SINZ(D10)  )         M18. 751
       IF( IPRSUP .GE. 2 )                                                  11590
      1WRITE(LUNIT6, 20767)  IFDEP2, IFTAIL, K,          STAILK(IFTAIL), M17. 713
      1 STAILM(IFTAIL), D2, D3, D4, D5, D6, D7, D8, D9, D10                 11592
@@ -2480,7 +2480,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY OF AMETANI LUMPED ELEMENT.      M23.2803
       DO 14140 J=2, N6                                                  M23.2829
       D3 = (J - N6) * STEADY                                            M23.2830
       N8 = N7 + J                                                       M23.2831
-      XK(N8) = D1 * COSZ(D3) - D2 * SINZ(D3)                            M23.2832
+      XK(N8) = D1 * DCOS(D3) - D2 * SINZ(D3)                            M23.2832
 14140 CONTINUE                                                          M23.2833
       GO TO 14290                                                       M23.2834
 14150 NR(K) = - MXSTRT                                                  M23.2835
@@ -2500,7 +2500,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY OF AMETANI LUMPED ELEMENT.      M23.2803
       DO 14180 J=2, N6                                                  M23.2848
       D3 = (J - N6) * STEADY                                            M23.2849
       N8 = N7 + J                                                       M23.2850
-      XM(N8) = D1 * COSZ(D3) - D2 * SINZ(D3)                            M23.2851
+      XM(N8) = D1 * DCOS(D3) - D2 * SINZ(D3)                            M23.2851
 14180 CONTINUE                                                          M23.2852
       GO TO 14290                                                       M23.2853
 C  ALLOCATE AND INITIALIZE PAST HISTORY FOR PROPAGATION CONVOLUTIONS.   M23.2854
@@ -2533,7 +2533,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY FOR PROPAGATION CONVOLUTIONS.   M23.2854
       D4 = SEMAUX(N8)                                                   M23.2881
       DO 14240 J=2, N6                                                  M23.2882
       D6 = (J - N6 - 1) * STEADY                                        M23.2883
-      D5 = COSZ(D6)                                                     M23.2884
+      D5 = DCOS(D6)                                                     M23.2884
       D6 = SINZ(D6)                                                     M23.2885
       N8 = N7 + J                                                       M23.2886
       XK(N8) = D1 * D5 - D2 * D6                                        M23.2887
@@ -2565,7 +2565,7 @@ C  ALLOCATE AND INITIALIZE PAST HISTORY FOR CHAR. ADMITTANCE CONVOLUTIONM23.2890
       D4 = VIM(NDX1) - 2.0 * SEMAUX(N8)                                 M31.3042
       DO 14280 J=2, N6                                                  M23.2913
       D6 = (J - N6) * STEADY                                            M23.2914
-      D5 = COSZ(D6)                                                     M23.2915
+      D5 = DCOS(D6)                                                     M23.2915
       D6 = SINZ(D6)                                                     M23.2916
       N8 = N7 + J                                                       M23.2917
       XK(N8) = D1 * D5 - D2 * D6                                        M23.2918
@@ -2585,7 +2585,7 @@ C  INITIALIZE HISTORY TERM OF LUMPED ELEMENT PARALLEL CAPACITOR         M23.2923
 14300 D1 = VOLT(N2) - VOLTK(N2)                                         M23.2932
       NDX1 = LSIZ26 + N2                                                M31.3043
       D2 = VOLTI(N2) - VIM(NDX1)                                        M31.3044
-      D3 = COSZ(STEADY)                                                 M23.2934
+      D3 = DCOS(STEADY)                                                 M23.2934
       D4 = - SINZ(STEADY)                                               M23.2935
       D5 = D1 * D3 - D2 * D4                                            M23.2936
       D6 = D1 * D4 + D2 * D3                                            M23.2937
@@ -2803,7 +2803,7 @@ C  AMETANI PIECEWISE-LINEAR CONVOLUTION INITIALIZATION                  M23.3115
       IF (KODEBR(K) .GT. 0) SCONST(J + 1) = D15                         M23.3124
       IF (ITADD .LT. 0 .OR. INDHST(K) .GE. 0) GO TO 14730               M23.3125
       D8 = W * SCONST(J)                                                M23.3126
-      D7 = COSZ ( D8 )                                                  M23.3127
+      D7 = DCOS ( D8 )                                                  M23.3127
       D8 = SINZ ( D8 )                                                  M23.3128
       IF (J .EQ. N3) GO TO 14720                                        M23.3129
       D11 = D16 * (D1 * (D8 - D14) - D2 * (D7 - D13))                   M23.3130
@@ -2826,7 +2826,7 @@ C  AMETANI PIECEWISE-LINEAR CONVOLUTION INITIALIZATION                  M23.3115
       N4 = N4 + 1                                                       M23.3147
       GO TO 14750                                                       M23.3148
 14740 D8 = W * TMAX                                                     M23.3149
-      D7 = COSZ ( D8 )                                                  M23.3150
+      D7 = DCOS ( D8 )                                                  M23.3150
       D8 = SINZ ( D8 )                                                  M23.3151
       D11 = D16 * (D1 * (D8 - D14) - D2 * (D7 - D13))                   M23.3152
       D3 = D3 + D11                                                     M23.3153
@@ -2850,7 +2850,7 @@ C  SEMLYEN EXPONENTIAL CONVOLUTION INITIALIZATION                       M23.3162
       N10 = 5                                                           M23.3169
       IF (ITADD .LT. 0 .OR. INDHST(K) .GE. 0) GO TO 14810               M23.3170
       D8 = W * EEETA                                                            
-      D7 = COSZ ( D8 )                                                  M23.3172
+      D7 = DCOS ( D8 )                                                  M23.3172
       D8 = - SINZ ( D8 )                                                M23.3173
       D9 = D1 * D7 - D2 * D8                                            M23.3174
       D2 = D1 * D8 + D2 * D7                                            M23.3175
@@ -2944,7 +2944,7 @@ C                                                                       M44. 620
       D16 = D11 * DBLPR2 + D12 * DBLPR1                                 M23.3243
       IF (KODEBR(K) .LT. 0) GO TO 14890                                 M23.3244
       D13 = EXPZ( - D13 )                                               M23.3245
-      SCONST(J + 1) = D13 * COSZ(D14)                                   M23.3246
+      SCONST(J + 1) = D13 * DCOS(D14)                                   M23.3246
       SCONST(J + 2) = D15                                               M23.3247
       SCONST(J + 3) = D11 * DBLPR3 - D12 * DBLPR4                       M23.3248
       IF (STYPE .LE. 0.0) GO TO 14890                                   M28.4619

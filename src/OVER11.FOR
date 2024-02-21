@@ -358,7 +358,7 @@ C              MULTIPLE  PI  SECTION  CALCULATIONS                         10268
       IF (IABS(IFORM(I)) .NE. 14) GO TO 6009                            M32.3451
       KT=IABS(NODE(I))                                                  M32.3452
       K = NORDER(KT)                                                    M32.3453
-      E(K)=E(K)-CREST(I)*COSZ(TIME1(I))                                 M32.3454
+      E(K)=E(K)-CREST(I)*DCOS(TIME1(I))                                 M32.3454
       F(K)=F(K)-CREST(I)*SINZ(TIME1(I))                                 M32.3455
  6009 CONTINUE                                                          M32.3456
       CALL MOVE0(NEXTSW(1), KSWTCH)                                     M32.3457
@@ -424,7 +424,7 @@ C              MULTIPLE  PI  SECTION  CALCULATIONS                         10268
       IF ( MK .LE. 0.0 ) GO TO 8657                                     M39.1591
       NUM = KSSFRQ(KT)                                                  M39.1592
       ANG = TWOPI * SFREQ(NUM) * DELTAT                                 M39.1593
-      A8SW(MK+6) = TCLOSE(I) * COSZ(ANG) - ENERGY(I) * SINZ(ANG)        M39.1594
+      A8SW(MK+6) = TCLOSE(I) * DCOS(ANG) - ENERGY(I) * SINZ(ANG)        M39.1594
       GO TO 8657                                                        M32.3515
  4544 IF (N13 .EQ. M) GO TO 8657                                        M32.3516
       N13 = M                                                           M32.3517
@@ -1105,15 +1105,15 @@ C     CALCULATE POSITIVE SEQUENCE TERMINAL VOLTAGE ******************** M39.1639
       KSM=KCONST+3*(K-NUMSM) - 2                                        M20.2680
       VAMAG = CREST (KSM )                                              M20.2681
       VAANG = TIME1 ( KSM )                                             M20.2682
-      VAR = VAMAG * COSZ( VAANG )                                       M32.3624
+      VAR = VAMAG * DCOS( VAANG )                                       M32.3624
       VAI = VAMAG * SINZ( VAANG )                                       M32.3625
       VAMAG = CREST( KSM+1 )                                            M32.3626
       VAANG = TIME1( KSM+1 )                                            M32.3627
-      VBR = VAMAG * COSZ( VAANG )                                       M32.3628
+      VBR = VAMAG * DCOS( VAANG )                                       M32.3628
       VBI = VAMAG * SINZ( VAANG )                                       M32.3629
       VAMAG = CREST( KSM+2 )                                            M32.3630
       VAANG = TIME1( KSM+2 )                                            M32.3631
-      VCR = VAMAG * COSZ( VAANG )                                       M32.3632
+      VCR = VAMAG * DCOS( VAANG )                                       M32.3632
       VCI = VAMAG * SINZ( VAANG )                                       M32.3633
       IF( IDELTA .EQ. 0 )    GO  TO  427                                        
       A = VAR                                                           M39.1641
@@ -1158,14 +1158,14 @@ C     CALCULATE LOAD ANGLES FOR MULTIPLE GENERATORS ********************M20.2695
       LSTAT( 19 )  =  300                                               M20.2707
       RETURN                                                            M20.2708
  351  D2  =  VAANG  -  CAANG                                            M20.2709
-      PT = CAMAG * COSZ( D2 ) / D1                                      M20.2710
+      PT = CAMAG * DCOS( D2 ) / D1                                      M20.2710
       QT = CAMAG * SINZ( D2 ) / Q1                                      M20.2711
 C     CALCULATE NEGATIVE AND ZERO SEQUENCE CURRENT SPLIT COEFFICIENTS***M23.1903
       SCN  =  VAANG - CANEG                                             M22.3388
-      PTN  =  CMNEG * COSZ( SCN ) / D1                                  M22.3389
+      PTN  =  CMNEG * DCOS( SCN ) / D1                                  M22.3389
       QTN  =  CMNEG * SINZ( SCN ) / Q1                                  M22.3390
       SCN  =  VAANG - CAZER                                             M22.3391
-      PT0  =  CMZER * COSZ( SCN ) / D1                                  M22.3392
+      PT0  =  CMZER * DCOS( SCN ) / D1                                  M22.3392
       QT0  =  CMZER * SINZ( SCN ) / Q1                                  M22.3393
  11   IK = N10 + 1                                                      M39.1658
       K14 = 4 * IK                                                      M37.3829
@@ -1192,14 +1192,14 @@ C     SPLIT THE NEGATIVE AND ZERO SEQUENCE CURRENTS ********************M23.1904
       GO TO 13                                                          M20.2721
  12   CAMAG1 = CAMAG                                                    M39.1669
       CAANG1 = CAANG                                                    M20.2723
- 13   CCR = CAMAG1 * COSZ ( CAANG1 )                                    M39.1670
+ 13   CCR = CAMAG1 * DCOS ( CAANG1 )                                    M39.1670
       CCI = CAMAG1 * SINZ ( CAANG1 )                                    M20.2725
       WRITE( LUNIT6, 6256 )  CMNEG, CANEG, CMZER, CAZER                 M39.1671
  6256 FORMAT( 2X, 42HTABULATION OF NEG. AND ZERO SEQU. CURRENTS, /,     M39.1672
      1 2X, 9HNEG. SEQ.,2E20.7,/,2X,9HZER. SEQ., 2E20.7)                 M39.1673
 C     CALCULATE ELECTRICAL POSITION OF THE D-AXIS   ********************M20.2726
       CAI = VAMAG * SINZ( VAANG )                                       M38.2243
-      CAR = VAMAG * COSZ( VAANG )                                       M38.2244
+      CAR = VAMAG * DCOS( VAANG )                                       M38.2244
       N1 = N10 + 1                                                      M23.1905
       I26 = 101 * N1 - 100                                                      
       I75 = I26 + 26                                                            
@@ -1226,12 +1226,12 @@ C     CALCULATE PARK'S CURRENTS AND VOLTAGES   *************************M20.2737
       Q1 = CAMAG1 * THTW                                                M39.1674
       D2 = CAANG1 - D1                                                  M39.1675
       CID = Q1 * SINZ( D2 )                                             M39.1676
-      CIQ = Q1 * COSZ( D2 )                                             M39.1677
+      CIQ = Q1 * DCOS( D2 )                                             M39.1677
       D2 = VAANG - D1                                                   M32.3643
-      VQ = VAMAG1 * COSZ( D2 )                                          M32.3644
+      VQ = VAMAG1 * DCOS( D2 )                                          M32.3644
       CIF = ( VQ + BS * CIQ - ES * CID ) / DS                           M32.3645
 C     ADD NEGATIVE SEQUENCE CORRECTIONS, IF NEEDED *   *   *   *   *   *M32.3646
-      ADELD = CMNEG * COSZ( CANEG ) / CAMAG1                            M32.3647
+      ADELD = CMNEG * DCOS( CANEG ) / CAMAG1                            M32.3647
       INEG = 0                                                          M32.3648
       IF( ABSZ( ADELD ) .GT. (10. * EPSILN ) )  INEG = 2                M32.3649
       CAMNEG = CMNEG * THTW                                             M32.3650
@@ -1240,7 +1240,7 @@ C     ADD NEGATIVE SEQUENCE CORRECTIONS, IF NEEDED *   *   *   *   *   *M32.3646
       CAN = -CANEG - D1                                                 M32.3653
       IF( INEG .LT. 1 )  GO  TO  300                                    M32.3654
       X1( 1 ) = CAMNEG * SINZ( CAN )                                    M37.3856
-      X1( 2 ) = CAMNEG * COSZ( CAN )                                    M37.3857
+      X1( 2 ) = CAMNEG * DCOS( CAN )                                    M37.3857
       X1( 3 ) = 1.                                                      M37.3858
       X1( 4 ) = 1.                                                      M37.3859
       X1( 5 ) = AKM                                                     M37.3860
@@ -1289,14 +1289,14 @@ C     CALCULATE THE TOTAL FLUX IN THE AIR-GAP      *   *   *   *   *   *M32.3665
       D1 = ATAN2Z(B2,B1)                                                M32.3702
       D2 = CAANG1  - D1                                                 M32.3703
       CID = Q1 * SINZ( D2 )                                             M32.3704
-      CIQ = Q1 * COSZ( D2 )                                             M32.3705
+      CIQ = Q1 * DCOS( D2 )                                             M32.3705
       D2 = VAANG - D1                                                   M32.3706
-      VQ = VAMAG1 * COSZ( D2 )                                          M32.3707
+      VQ = VAMAG1 * DCOS( D2 )                                          M32.3707
       CIF = ( VQ + BS * CIQ - ES * CID ) / DS                           M32.3708
       CAN = -CANEG - D1                                                 M32.3709
       IF( INEG .EQ. 0 )  GO  TO  303                                    M32.3710
       X1( 1 ) = CAMNEG * SINZ( CAN )                                    M37.3877
-      X1( 2 ) = CAMNEG * COSZ( CAN )                                    M37.3878
+      X1( 2 ) = CAMNEG * DCOS( CAN )                                    M37.3878
       X1( 3 ) = ACEE                                                    M37.3879
       X1( 4 ) = ACEF                                                    M37.3880
       X1( 5 ) = AKM                                                     M37.3881
@@ -1336,9 +1336,9 @@ C     TIME STEP EVEN FOR AN UNSATURATED MACHINE  ***********************M23.1971
       CU( N33+1 ) = CID                                                         
       CIQ = CIQ + X1( 2 )                                               M37.3894
       CU( N33+9 ) = CIQ                                                 M37.3895
-      IF( INEG .EQ. 2 )  CU( N33+9 ) = CIQ1 + CAMNEG * COSZ( CAN )      M37.3896
+      IF( INEG .EQ. 2 )  CU( N33+9 ) = CIQ1 + CAMNEG * DCOS( CAN )      M37.3896
       CU( N33+2 ) = CIQ                                                         
-      CI0  =  CMZER * COSZ( CAZER ) * SQRT3                             M22.3411
+      CI0  =  CMZER * DCOS( CAZER ) * SQRT3                             M22.3411
       CU( N33+3 )  =  CI0                                                       
       CU( N33+11 ) = VF                                                         
       CIF = CIF + X1( 3 )                                               M37.3900
@@ -1352,7 +1352,7 @@ C     TIME STEP EVEN FOR AN UNSATURATED MACHINE  ***********************M23.1971
 C     CONVERT PARK'S CURRENTS TO PHASE QUANTITIES **********************M23.1986
       D1 = D1 + TWOPI / 4.0                                             M39.1685
       CI0 = CI0 * ASQRT3                                                M33. 923
-      CA1 = COSZ( D1 )                                                  M38.2253
+      CA1 = DCOS( D1 )                                                  M38.2253
       SA1 = SINZ( D1 )                                                  M38.2254
       TSC1 = -CA1 * ONEHAF                                              M38.2255
       TSD1 = SA1 * SQRT32                                               M33. 924

@@ -1739,7 +1739,7 @@ C     SEGMENTED, 1, VAX E/T CAN SKIP TRANSLATION OF REWIND:             M29.2707
       IF ( NFOUR  .GT.  M )   NFOUR = M                                 M28.6950
       D12 = 1.0 / AN                                                    M28.6951
       D7 = PI * D12                                                     M28.6952
-      C1 = COSZ ( D7 )                                                  M28.6953
+      C1 = DCOS ( D7 )                                                  M28.6953
       S1 = SINZ ( D7 )                                                  M28.6954
       CP = 1.0                                                          M28.6955
       SP = 0.0                                                          M28.6956
