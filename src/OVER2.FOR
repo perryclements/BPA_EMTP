@@ -1135,8 +1135,8 @@ C     READ INPUT CARD USING CIMAGE.                                     M28.2859
  8346 CONTINUE                                                          M28.2871
       GO TO 163                                                         M28.2872
  8352 IF( ITYPE .NE. 3 )  GO TO 47634                                   M28.2873
-      D3 = ABSZ( TR(IT) )   +   ABSZ( TX(IT) )   +   ABSZ( TR(IT+1) )  +M18. 292
-     1 ABSZ( TX(IT+1) )   +   ABSZ( TR(IT+2) )   +   ABSZ( TX(IT+2) )   M18. 293
+      D3 = DABS( TR(IT) )   +   DABS( TX(IT) )   +   DABS( TR(IT+1) )  +M18. 292
+     1 DABS( TX(IT+1) )   +   DABS( TR(IT+2) )   +   DABS( TX(IT+2) )   M18. 293
       IF( D3 .GT. 0.0 )  GO TO 47634                                    M42.1978
       D3 = TR(IT-3)                                                     M42.1979
       D4 = TR(IT-2)                                                     M42.1980
@@ -1249,7 +1249,7 @@ C     SERIES R-L-C  ****************************************************M42.2044
  8371 IF ( NOUTPR  .EQ.  0 )                                            M28.2877
      1 WRITE (KUNIT6, 54107)  TR(IT), TX(IT), C(IT)                     M35. 726
 54107 FORMAT ( 14H+SERIES R-L-C.  , 2X, 3E11.3  )                       M42.2047
- 8383 D1 = ABSZ(TR(IT))  +  ABSZ(TX(IT))  +  ABSZ(C(IT))                M28.2878
+ 8383 D1 = DABS(TR(IT))  +  DABS(TX(IT))  +  DABS(C(IT))                M28.2878
       IF( D1 .NE. 0.0 )  GO TO 4220                                     M42.2048
       KILL = 4                                                          M42.2049
       LSTAT(19) = 5411                                                  M17. 245
@@ -1969,8 +1969,8 @@ C     PROCESS INPUT DATA (CALCULATE SLOPE + CONSTANT, EXTEND DATA       M37.2382
 C     POINTS TO INFINITY , DETERMINE VREFERENCE************************ M37.2383
       ICHR = NONLAD( INONL )                                                    
       IF( ITYPE  .EQ. 91 )   GO TO 74                                           
-      D5 = ABSZ( VCHAR( ICHR ) )                                                
-      D3 = ABSZ( VCHAR( ICHAR ) )                                               
+      D5 = DABS( VCHAR( ICHR ) )                                                
+      D3 = DABS( VCHAR( ICHAR ) )                                               
       IF( D5 .GT. D3 )   D3 = D5                                                
       ANONL( INONL ) = D3                                                       
 C     DETERMINE WHETHER ONLY UPPER HALF OF DATA SPECIFIED ************* M37.2390
@@ -2197,9 +2197,9 @@ C     MAJOR HYSTERESIS LOOP.                                            M28.3189
       N16 = N14 +1                                                      M28.3195
  5373 N17 = N16 + N13 + 1                                               M28.3196
       D9 = -CCHAR(N17)                                                  M28.3197
- 5380 D9 = ABSZ(D9)                                                     M28.3198
+ 5380 D9 = DABS(D9)                                                     M28.3198
       D12 = VECNL1(INONL)                                               M28.3199
-      D12 = ABSZ(D12)                                                   M28.3200
+      D12 = DABS(D12)                                                   M28.3200
       IF ( D12  .LE.  D9+FLZERO )   GO TO 4758                          M28.3201
       KILL = 205                                                        M28.3202
       LSTAT(19) = 5380                                                  M28.3203
@@ -2397,7 +2397,7 @@ C     IF ( TEXT1  .EQ.  BLANK )   GO TO 3265                            M28.3344
       DECODE (80, 3256, ABUFF(1))  H1, AA, H3, XLONG, ILINE, IPUNCH     M28.3345
  3256 FORMAT ( 26X,  4E12.0,  2I2 )                                             
       IF (XLONG .GT. 0.) GO TO 21633                                            
-      XLONG = ABSZ(XLONG)                                                       
+      XLONG = DABS(XLONG)                                                       
       DECODE (80, 3257, ABUFF(1) )  TEXT1                                       
  3257 FORMAT ( 78X, A1 )                                                        
       IF ( TEXT1 .EQ. TEXT6  )   N13 = 10                                       
@@ -4255,9 +4255,9 @@ C     READ INPUT CARD USING CIMAGE.                                     M42.2299
       DO 76461 I=1,NPHCAS                                               M42.2538
       NPOS=LOCATN(NPOS2+I-1,NPOS2+I-1)                                  M42.2539
       NNPOS=LOCATN(NPOS2+I,NPOS2+I)                                     M42.2540
-      YMAG2=ABSZ(CASLNR(NNPOS))+ABSZ(CASLNX(NNPOS))                     M18. 325
+      YMAG2=DABS(CASLNR(NNPOS))+DABS(CASLNX(NNPOS))                     M18. 325
       IF(YMAG2.EQ.0.0)GO TO 76461                                       M42.2541
-      YMAG2=ABSZ(CASLNR(NPOS))+ABSZ(CASLNX(NPOS))                       M18. 326
+      YMAG2=DABS(CASLNR(NPOS))+DABS(CASLNX(NPOS))                       M18. 326
       IF ( YMAG2  .NE.  0.0 )  GO TO 6470                               M18. 327
       LSTAT(19) = 6470                                                  M18. 328
       KILL= 60                                                          M42.2542
@@ -4519,7 +4519,7 @@ C     FREQUENCY DEPENDENT LINE. ********************************        M29.1338
       CK(IBR) = -CK(IBR)                                                M42.2733
       D1 = -TENM3 / 100.                                                M05. 339
       IF( CK(IBR)  .GT.  D1 )   CK(IBR) = D1                            M05. 340
-      CI(IBR) = ABSZ( CI(IBR) )                                         M18. 330
+      CI(IBR) = DABS( CI(IBR) )                                         M18. 330
 C     READ INPUT CARD USING CIMAGE.                                     M42.2734
       CALL CIMAGE                                                       M42.2735
       DECODE(80, 6105, ABUFF)  NTIME1, NTIME2, LOCMAX, LOCMIN,          M42.2736
@@ -4759,7 +4759,7 @@ C     WHICH HAS (WE SUSPECT) LEAD TO INSTABILITY FOR AL'S CASES.        M24. 606
      3  1X,  6E20.11,  I10 )                                            M29.1366
       TCOR = ATHEO - ADITN                                              M29.1367
 C     START NEWTON RAPHSON ITERATIONS ON TAILQ * * * * * * * * * * * * *M29.1368
-      BCT = ABSZ ( TCOR / AAMP )                                        M29.1369
+      BCT = DABS ( TCOR / AAMP )                                        M29.1369
       BCT = ALOGZ ( BCT )                                               M29.1370
       D18 = 0.0                                                         M29.1371
       IK = 0                                                            M29.1372
@@ -4767,7 +4767,7 @@ C     START NEWTON RAPHSON ITERATIONS ON TAILQ * * * * * * * * * * * * *M29.1368
       IF ( IK .GT. NII )  GO TO 7904                                    M29.1374
       D12 = D1 + D18                                                    M29.1375
       IF ( IK .EQ. 1 )  GO TO 7910                                      M29.1376
-      D17 = ABSZ ( D18 ) / D1                                           M29.1377
+      D17 = DABS ( D18 ) / D1                                           M29.1377
       IF ( D17  .LE.  EPSILN )   GO TO 7905                             M29.1378
  7910 D1 = D12                                                          M29.1379
       FSTAR = -ALOGZ ( D1 ) - D1 * TAILS - BCT                          M29.1380
@@ -4777,9 +4777,9 @@ C     START NEWTON RAPHSON ITERATIONS ON TAILQ * * * * * * * * * * * * *M29.1368
      1 WRITE (LUNIT6, 7912) IK, FSTAR, FDER, D18, D1, BCT               M29.1384
  7912 FORMAT ( 1X, 16HON ITERATION NO.,  I5  ,/,  5E22.12 )             M29.1385
       DO 7914  IKP = 1, 6                                               M29.1386
-      IF ( ABSZ(D18)  .LT.  D1 )   GO TO 7843                           M29.1387
+      IF ( DABS(D18)  .LT.  D1 )   GO TO 7843                           M29.1387
  7914 D18 = D18 / 5.0                                                   M29.1388
-      IF ( ABSZ(D18) .LT. D1 ) GO TO 7843                               M29.1389
+      IF ( DABS(D18) .LT. D1 ) GO TO 7843                               M29.1389
  7904 KILL = 46                                                         M29.1390
       LSTAT(19) = 7904                                                  M29.1391
       LSTAT(14) = NII                                                   M29.1392

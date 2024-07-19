@@ -863,8 +863,8 @@ C     CALLED ONLY BY OVER1 FOR START AGAIN USAGE                        M37.1133
      1 WRITE (KUNIT6, 36 )  GUS3, GUS4, CK1, A                          M37.1164
    36 FORMAT ( 8H+SWITCH.  ,  2X, 4E10.2  )                             M37.1165
       IF ( A    .EQ.  0.0   )   GO TO 216                               M37.1166
-      IF ( GUS4 .NE. 0.0 .OR. IJK .LT. 0 ) ADELAY(MSW)=ABSZ(GUS4)       M37.1167
-      GUS4=ABSZ(A)                                                      M37.1168
+      IF ( GUS4 .NE. 0.0 .OR. IJK .LT. 0 ) ADELAY(MSW)=DABS(GUS4)       M37.1167
+      GUS4=DABS(A)                                                      M37.1168
       IF (GUS3 .GE. 0.) GO TO 216                                       M37.1169
       GUS3 = 0.                                                         M37.1170
       IF( IPRSUP .GE. 1 )  WRITE (LUNIT6, 217)                          M37.1171

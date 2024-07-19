@@ -318,7 +318,7 @@ C     *****     TACS-CONTROLLED ORDINARY SWITCH   (TYPE-13)  ********** M28.3814
    36 FORMAT ( 8H+SWITCH.  ,  2X, 4E10.2  )                             M42.2924
       IF ( A      .EQ.  0.0   )   GO TO 220                             M24. 611
       IF ( ATEMP  .EQ.  3333. )   GO TO 220                             M24. 612
-  222 ADELAY(KSWTCH) = ABSZ(GUS4)                                       M18. 338
+  222 ADELAY(KSWTCH) = DABS(GUS4)                                       M18. 338
   220 KMSWIT(KSWTCH) = N1                                               M32.1277
       NDX2 = KSWTCH + LSWTCH                                            M32.1278
       KMSWIT(NDX2) = N2                                                 M32.1279
@@ -326,7 +326,7 @@ C     *****     TACS-CONTROLLED ORDINARY SWITCH   (TYPE-13)  ********** M28.3814
       ICHECK=11                                                         M42.2925
       IF ( A      .EQ.  0.0   )   GO TO 216                             M24. 613
       IF ( ATEMP  .EQ.  3333. )   GO TO 216                             M24. 614
-      GUS4 = ABSZ(A)                                                    M18. 339
+      GUS4 = DABS(A)                                                    M18. 339
       ICHECK=10                                                         M42.2926
       IF (GUS3.GE.0.) GO TO 216                                         M05. 366
       GUS3=0.                                                           M05. 367
@@ -433,7 +433,7 @@ C     PATCH TO ALLOW CURRENT MARGIN WITH RANDOM OPENING (SUBTS1):       M35. 849
       GO TO 9200                                                        M42.2936
   213 IF ( NENERG  .EQ.  0 )  GO TO 8299                                M33. 216
       DO 8211 I = 1, KSWTCH                                             M35. 860
-      IF ( ABSZ ( AKEY(I) )  .NE.  44444. )  GO TO 8211                 M33. 218
+      IF ( DABS ( AKEY(I) )  .NE.  44444. )  GO TO 8211                 M33. 218
       J = I                                                             M33. 219
       STSTAT = 0.0                                                      M33. 220
       SSIGMA = 0.0                                                      M33. 221
@@ -487,7 +487,7 @@ C     PATCH TO ALLOW CURRENT MARGIN WITH RANDOM OPENING (SUBTS1):       M35. 849
       IF ( NENERG  .EQ.  0 )   GO TO 640                                M13.1358
       N1 = 1                                                            M13.1359
       DO 625  I = 1, KSWTCH                                             M13.1360
-      IF ( ABSZ ( AKEY(I) )   .NE.   44444. )   GO TO 625               M24. 616
+      IF ( DABS ( AKEY(I) )   .NE.   44444. )   GO TO 625               M24. 616
       IF (KDEPSW(I) .NE. 0)   GO TO 625                                 M13.1362
       NUMREF = NUMREF + 1                                               M13.1363
       IF (NUMREF .LE. 10)   GO TO 500                                   M13.1364
@@ -514,7 +514,7 @@ C     PATCH TO ALLOW CURRENT MARGIN WITH RANDOM OPENING (SUBTS1):       M35. 849
       LSTAT(12) = N1                                                    M35. 869
       J = 0                                                             M13.1384
       DO  520   I = 1, KSWTCH                                           M13.1385
-      IF ( ABSZ (AKEY(I) ) .NE. 44444.)   GO TO 520                     M24. 617
+      IF ( DABS (AKEY(I) ) .NE. 44444.)   GO TO 520                     M24. 617
       IF ( KDEPSW(I) .NE. 0 )   GO TO 520                               M35. 870
       J = J+1                                                           M13.1388
       IPNTV(J) = TDNS(I)                                                M13.1389
@@ -3815,7 +3815,7 @@ C     CHECK FOR KEY WORD   'DELTA CONNECTION'  (OR  'DC' ).             M22.3092
  8    ISMDAT( I30+8 ) = 0                                                       
       IF( AGLIN .GT. 0.0 )   GO  TO  150                                M23.1161
       ISMDAT( I30+8 ) = 2                                                       
- 150  AGLIN = ABSZ( AGLIN )                                             M23.1168
+ 150  AGLIN = DABS( AGLIN )                                             M23.1168
 C     READ  INPUT  CARDS  USING  CIMAGE                                 M23.1169
       CALL  CIMAGE                                                      M23.1170
       DECODE(80,163,ABUFF(1) )    AD1,AD2,AQ1,AQ2,QAA,QAB,QAC           M38.1475
@@ -4079,7 +4079,7 @@ C     READ INPUT CARD USING CIMAGE                                      M20.1606
       SHP( IL1+NUM5 ) = DSR * BDAM                                      M38.1503
  40   SMEXT = SMEXT + EXTRS                                             M37.2788
       IF(  NUMASK  .EQ.  1  )    SMEXT = 1.0                            M38.1504
-      IF( ABSZ(SMEXT) .GT. FLZERO )   GO TO 410                         M38.1505
+      IF( DABS(SMEXT) .GT. FLZERO )   GO TO 410                         M38.1505
  420  KILL = 107                                                        M38.1506
       LSTAT( 19 ) = 420                                                 M38.1507
       GO TO 9999                                                        M22.3109

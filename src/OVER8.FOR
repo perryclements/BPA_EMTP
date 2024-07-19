@@ -315,7 +315,7 @@ C                                                                       M23.1302
 C  S(Q) is the mode to phase voltage(current) transformation matrix.    M23.1303
 C  Note.  Transpose(S) = Q**(-1)                                        M23.1304
       IF (IPRSUP .LT. 6) GO TO 8009                                     M23.1305
-      N1 = ABSZ(CIK(K)) - 1.0                                           M23.1306
+      N1 = DABS(CIK(K)) - 1.0                                           M23.1306
       N5 = IT2 * IT2                                                    M23.1307
       N3 = N1 + N5                                                      M23.1308
       N4 = N3 + N5                                                      M23.1309
@@ -474,7 +474,7 @@ C  Note.  Transpose(S) = Q**(-1)                                        M23.1304
       CNVHST(N1 + 4) = OMEGA                                            M23.1462
       GO TO 8070                                                        M23.1463
  8700 CONTINUE                                                          M23.1464
-      IF (ABSZ(CNVHST(N1 + 4) - OMEGA) .LT. 0.0001) GO TO 8020          M23.1465
+      IF (DABS(CNVHST(N1 + 4) - OMEGA) .LT. 0.0001) GO TO 8020          M23.1465
       N2 = -KBUS(II)                                                    M23.1466
       N3 = IABS(MBUS(II))                                               M23.1467
       WRITE (LUNIT6, 8010) BUS(N2), BUS(N3), I, CNVHST(N1 + 4), OMEGA   M23.1468
@@ -540,7 +540,7 @@ C  Note.  Transpose(S) = Q**(-1)                                        M23.1304
      2  1X,25HD3, D4, D5, D6, D7, D8 =  ,6(1X,E15.7),/,                 M23.1523
      3  1X,34HD9, D10, VOLT, VOLTI, VOLTK, VIM =   ,6(1X,E15.7)  )      M23.1524
  8090 CONTINUE                                                          M23.1525
-      N1 = ABSZ(CIK(K)) - 1.0                                           M23.1526
+      N1 = DABS(CIK(K)) - 1.0                                           M23.1526
       N2 = N1 + IT2 * IT2                                               M23.1527
       N6 = 4 * IT2                                                      M23.1528
       DO 8130 I=1, IT2                                                  M23.1529
@@ -625,13 +625,13 @@ C      IF ( CNVHST(NHST) .GT. 0.) GO TO 2015                            M44. 233
       DO 30001  II = 1, NPZ                                                     
       N4 = N3 + II                                                      M43. 889
       IF( IMODEL(J) .EQ. -4 ) GO TO 8015                                M44. 240
-      if ( ABSZ(sconst(n4))                                                     
+      if ( DABS(sconst(n4))                                                     
      1         .lt. 0.1e17 ) GO TO 8015                                         
       JGL = JGL + 1                                                     M44. 243
       if (jgl .lt. 2 ) gjl = 56789.0                                            
       IF (JGL .Ge. 2 ) gjl = 98765.0                                            
       if (jgl .eq. 2 ) jgl = 0                                                  
-      if ( ABSZ(sconst(n4)) .ge. 0.1e15                                         
+      if ( DABS(sconst(n4)) .ge. 0.1e15                                         
      1   .and. GJL .EQ. 98765.0 ) go to 30001                                   
       D1 = SCONST(N4)                                                           
       DD1 = SCONST(N4+1)                                                        
@@ -664,7 +664,7 @@ C      IF ( CNVHST(NHST) .GT. 0.) GO TO 2015                            M44. 233
       DO 40001 II = 1, NPA                                                      
       N6 = N5 + II                                                      M43. 900
       N7 = N6 + NPA                                                     M43. 902
-      IF ( ABSZ( SCONST(N6) ) .GE. 1.E+13 ) GO TO 1989                  M44. 268
+      IF ( DABS( SCONST(N6) ) .GE. 1.E+13 ) GO TO 1989                  M44. 268
       D1 = SCONST(N6)                                                           
       DD2 = SCONST(N7)                                                          
       D3 = DD2 ** 2 + OMEGA ** 2                                        M43. 904
@@ -998,7 +998,7 @@ C                                                                       M43. 973
       DO 801 LQ=1,NTEQ                                                          
       NQ2 = NQ1 + LQ                                                            
       NQ3 = NQ2 + NTEQ                                                          
-      IF ( ABSZ( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3000                 M44. 338
+      IF ( DABS( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3000                 M44. 338
       D = OMEGA ** 2 + SCONST(NQ3) ** 2                                         
        XK(KQV) =  XK(KQV) + SCONST(NQ2) * SCONST(NQ3) / D               M43.1005
        XM(KQV) =  XM(KQV) - SCONST(NQ2) * OMEGA / D                     M43.1006

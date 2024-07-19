@@ -1048,8 +1048,8 @@ C     NEXT ONLY ALLOW NFLOUT = 1, 2, 4, 5, 10, OR 20 VALUES             M36.1110
       IF ( NKR  .EQ.  0 )  GO TO 4567                                   M38.2214
       EKNOM1 = 0.0                                                      M39.1535
       DO 8765 I = 1, NKR                                                M39.1536
-      PMAX = ABSZ( FIXBU5(I) )                                          M39.1537
-      QMAX = ABSZ( FIXBU8(I) )                                          M39.1538
+      PMAX = DABS( FIXBU5(I) )                                          M39.1537
+      QMAX = DABS( FIXBU8(I) )                                          M39.1538
       IF ( EKNOM1 .LT. PMAX )  EKNOM1 = PMAX                            M39.1539
  8765 IF ( EKNOM1 .LT. QMAX )  EKNOM1 = QMAX                            M39.1540
       NEKITE = 0                                                                
@@ -1179,7 +1179,7 @@ C     EKNOM2 = ONEHAF * ( ABSZ (QSUM) + ABSZ( FIXBU8(I) ) )             M39.1551
       IF (NEKFIX(I) .EQ. 1)  GO TO 8112                                         
  8110 EKDIF2 = (QSUM - FIXBU8(I)) / EKNOM1                                      
 C     THE RELATIVE DIFFERENCE CHECK FOR P AND Q                         M36.1240
- 8112 IF (ABSZ(EKDIF1) .LE. RALCHK .AND. ABSZ(EKDIF2) .LE. RALCHK)      M36.1241
+ 8112 IF (DABS(EKDIF1) .LE. RALCHK .AND. DABS(EKDIF2) .LE. RALCHK)      M36.1241
      1 GO TO 3434                                                       M36.1242
 C     THE ABSOLUTE DIFFERENCE CHECK FOR P AND Q                         M36.1243
 C     IF ( ABSZ( PSUM - FIXBU5(I) )  .LT.  ABSCHK   .AND.               M39.1553
@@ -1212,7 +1212,7 @@ C     CHANGE PEAK VOLTAGE AND ANGLE                                     M36.1247
       IF (ANGEL .LE. FIXBU6(I) .AND. ANGEL .GE. FIXBU4(I)) GO TO 6363   M39.1557
       EKDIF1 = 0.1 * EKDIF1                                             M39.1558
 C         From Ma Ren-ming.   Installed March, 1987.                    VAX.1225
-      IF ( ABSZ ( EKDIF1 ) .GT. EPSILN ) GO TO 6769                     VAX.1226
+      IF ( DABS ( EKDIF1 ) .GT. EPSILN ) GO TO 6769                     VAX.1226
       EKDIF1 = 0.0                                                      VAX.1227
       GO TO 6363                                                        VAX.1228
  8282 EKN1 = -120.0                                                             
@@ -1245,9 +1245,9 @@ C     NEW VOLTAGE IS CALCULATED                                         M36.1277
 C     CALCULATION OF VOLTAGE CHANGE                                     M36.1289
  8787 CCHANR = SOLRSV(NEKN4) - SOLR(NEKN4)                                      
       CCHANI = SOLISV(NEKN4) - SOLI(NEKN4)                                      
-      IF ( ABSZ(CCHANI) .GT. ABSZ(CCHANR) ) CCHANR = CCHANI             M36.1292
+      IF ( DABS(CCHANI) .GT. DABS(CCHANR) ) CCHANR = CCHANI             M36.1292
       CCHANR = CCHANR * FXTEM6(MM)                                      M36.1293
-      IF ( ABSZ(CCHANR) .LE. ABSZ(VDIFF(NPP)) )  GO TO 7777             M36.1294
+      IF ( DABS(CCHANR) .LE. DABS(VDIFF(NPP)) )  GO TO 7777             M36.1294
       VDIFF(NPP) = CCHANR                                                       
       JNDEX(NPP) = I                                                            
  7777 IF (IPRSUP .GE. 4)  WRITE ( LUNIT6, 8800 ) FXTEM1(MM),            M37.3755

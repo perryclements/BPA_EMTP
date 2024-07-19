@@ -111,7 +111,7 @@ C     INITIALIZE COUNTERS FOR THE -666 BRANCHES*   *   *   *   *   *   *M32.4294
       N4 = NONLAD(I)                                                    M33.1114
       CURR(I) = 1.0                                                     M22.4385
       IF ( D6  .LT.  0.0 )   CURR(I) = -1.0                             M22.4386
-      IF ( ABSZ(D6)  .LE.  VCHAR(I) )   GO TO 3676                      M33.1115
+      IF ( DABS(D6)  .LE.  VCHAR(I) )   GO TO 3676                      M33.1115
       IF ( NOUTPR  .EQ.  0 )                                            M22.4388
      1 WRITE (LUNIT6, 3671)  BUS(K), BUS(M), D6                         M22.4389
  3671 FORMAT (  23H TYPE-99 ELEMENT FROM ',  A6,  6H' TO ',             M22.4390
@@ -224,7 +224,7 @@ C     AN UPPER TRAJECTORY IS INITIALLY ASSUMED                          M25. 361
       VCHAR(N6+5) = VCHAR(N10)                                          M25. 363
       GSLOPE(N6+5) = CCHAR(N10)                                         M25. 364
       D6 = 0.0                                                          M25. 365
-      IF( ABSZ(VCHAR(N6+5)-VCHAR(N6+4))  .GT. FLZERO)GO TO 1895         M25. 366
+      IF( DABS(VCHAR(N6+5)-VCHAR(N6+4))  .GT. FLZERO)GO TO 1895         M25. 366
       D12 = 0.0                                                         M25. 367
       VCHAR(N6) = 0.0                                                   M25. 368
       VCHAR(N6+1) = 0.0                                                 M25. 369
@@ -245,7 +245,7 @@ C     A DOWNER TRAJECTORY IS INITIALLY ASSUMED                          M25. 382
       VCHAR(N6+5) = VCHAR(N15)                                          M25. 384
       GSLOPE(N6+5) = CCHAR(N15)                                         M25. 385
       D6 = 0.0                                                          M25. 386
-      IF( ABSZ(VCHAR(N6+5)-VCHAR(N6+4)) .GT. FLZERO) GO TO 1945         M25. 387
+      IF( DABS(VCHAR(N6+5)-VCHAR(N6+4)) .GT. FLZERO) GO TO 1945         M25. 387
       D12 = 0.0                                                         M25. 388
       VCHAR(N6) = 0.0                                                   M25. 389
       VCHAR(N6+1) = 0.0                                                 M25. 390
@@ -295,7 +295,7 @@ C     A DOWNER TRAJECTORY IS INITIALLY ASSUMED                          M25. 382
      1 WRITE(LUNIT6,427) BUS(K),BUS(M),CI1                              M20.3834
   427 FORMAT( 23H INITIAL FLUX IN COIL ', A6, 6H' TO ', A6,                11125
      1 3H' =, E13.5 )                                                      11126
-      IF ( ABSZ(CI1).GT.ABSZ(ANONL(I))     .AND.                        M20.3835
+      IF ( DABS(CI1).GT.DABS(ANONL(I))     .AND.                        M20.3835
      1     NOUTPR  .EQ.  0 )                                            M20.3836
      2 WRITE(LUNIT6,426)                                                M20.3837
   426 FORMAT ( 132H WARNING.  ASSUMPTION THAT AC STEADY STATE HAS FUNDAM   11128
@@ -714,7 +714,7 @@ C                                                                       M44. 846
       DO 801 LQ=1,NTEQ                                                          
       NQ2 = NQ1 + LQ                                                            
       NQ3 = NQ2 + NTEQ                                                          
-      IF ( ABSZ( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3000                 M44. 507
+      IF ( DABS( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3000                 M44. 507
       D = OMEGA ** 2 + SCONST(NQ3) ** 2                                         
       QFD(KQV) = QFD(KQV) + SCONST(NQ2) * SCONST(NQ3) / D                       
       SFD(KQV) = SFD(KQV) - SCONST(NQ2) * OMEGA / D                             
@@ -918,7 +918,7 @@ C      NR(K) = LJ                                                       M44.1081
       DO 1020 IQ=1,NTEQ                                                         
       NQ2 = NQ1 + IQ                                                            
       NQ3 = NQ2 + NTEQ                                                          
-      IF ( ABSZ( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3003                 M44. 532
+      IF ( DABS( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3003                 M44. 532
       D = OMEGA ** 2 + SCONST(NQ3) ** 2                                 M44.1107
       AR = SCONST(NQ2) * SCONST(NQ3) / D                                M44.1108
       AI = - SCONST(NQ2) * OMEGA / D                                    M44.1109
@@ -1018,7 +1018,7 @@ C     1       ,YPI(IADRS),YKI(IADRS),W,NTEY,0.D0,YK0(IV))               M44.1184
       DO 2020  II = 1, NRZ                                                      
       N2 = N1 + II                                                              
       N3 = N2 + NRZ                                                             
-      IF ( ABSZ( SCONST(N2) ) .GE. 1.E+13 ) GO TO 5326                  M44. 546
+      IF ( DABS( SCONST(N2) ) .GE. 1.E+13 ) GO TO 5326                  M44. 546
       D1 = SCONST(N3) ** 2 + OMEGA ** 2                                         
       CZIRE = SCONST(N2) * SCONST(N3) / D1                                      
       CZIIM = - SCONST(N2) * OMEGA / D1                                         
@@ -1067,7 +1067,7 @@ C                                                                       M44.1217
       NN5 = N1 + 5*NRZ + 5*NRA + 4 + 2 + 2 + LG + 1 + NN17              M44.1223
       N6 = NN5 + NRZ                                                    M44.1224
       N2 = N1 + LG                                                              
-      IF ( ABSZ( SCONST(N2) ) .GE. 1.E+13 ) JKL = JKL + 1               M44. 566
+      IF ( DABS( SCONST(N2) ) .GE. 1.E+13 ) JKL = JKL + 1               M44. 566
       IF ( JKL .EQ. 2 ) GO TO 5829                                      M44. 567
       PHF = ATAN2Z( W1(IOFF6+LG),W1(IOFF5+LG) )                         M44.1227
       HF = DSQRT( W1(IOFF5+LG)**2 + W1(IOFF6+LG)**2 )                   M44.1228
@@ -1130,7 +1130,7 @@ C      NR(K) = LJ                                                       M44.  16
       DO 3020 IQ=1,NTEQ                                                 M44.1283
       NQ2 = NQ1 + IQ                                                            
       NQ3 = NQ2 + NTEQ                                                          
-      IF ( ABSZ( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3007                 M44. 571
+      IF ( DABS( SCONST(NQ2) ) .GE. 1.E+13 ) GO TO 3007                 M44. 571
       D = OMEGA ** 2 + SCONST(NQ3) ** 2                                 M44.1286
       AR = SCONST(NQ2) * SCONST(NQ3) / D                                M44.1287
       AI = -SCONST(NQ2) * OMEGA / D                                     M44.1288
@@ -1611,7 +1611,7 @@ C     READ INPUT CARD USING CIMAGE                                      M29.1753
       C(ITADD)=D2                                                               
   594 ITADD=ITADD+1                                                             
       A=CI(II)                                                                  
-      D2=ABSZ( CK(II) )                                                 M30. 311
+      D2=DABS( CK(II) )                                                 M30. 311
       IF(A.LT.0.) A=-A*D2                                               M29.1767
       D2=D2/YX                                                          M29.1768
       VOLTI(I)=-A/D2                                                    M29.1769
@@ -2257,7 +2257,7 @@ C                                                                       M23.2605
       N23 = I8 + IT2                                                    M37.4728
       I10 = N23 + IT2                                                   M37.4729
       I11 = I10 + IT2                                                   M23.2616
-      N1 = ABSZ(CIK(I))                                                 M23.2617
+      N1 = DABS(CIK(I))                                                 M23.2617
       N2 = N1 + IT2 * IT2                                               M23.2618
       N3 = NR(I)                                                        M23.2619
       N4 = N3 + IT2 - 1                                                 M23.2620
@@ -2299,7 +2299,7 @@ C                                                                       M23.2605
       N5 = - INDHST(II)                                                 M23.2656
       IF (CI(II) .GT. 0.0)                                                      
      1                  N5 = N5 + 1                                             
-      IF (ABSZ(W - CNVHST(N5 + 4)) .LT. 0.0001) GO TO 14040             M23.2658
+      IF (DABS(W - CNVHST(N5 + 4)) .LT. 0.0001) GO TO 14040             M23.2658
       N6 = - KBUS(II)                                                   M23.2659
       N7 = IABS(MBUS(II))                                               M23.2660
       WRITE (LUNIT6, 14030) BUS(N6), BUS(N7), K, CNVHST(N5 + 4), W      M23.2661
@@ -2441,7 +2441,7 @@ C  D17 + J*D18 IS THE CHARACTERISTIC IMPEDANCE OF MODE K AT SS FREQUENCYM23.2678
       MXSTRT = 0                                                        M23.2791
       K = I                                                             M23.2792
 C  BEGIN LOOP OVER CONVOLUTIONS ....                                    M23.2793
-14105 N1 = ABSZ(CKI(K)) - 1                                             M23.2794
+14105 N1 = DABS(CKI(K)) - 1                                             M23.2794
       N2 = N1 / IT2 + 1                                                 M23.2795
       N1 = N1 - (N2 - 1) * IT2 + 1                                      M23.2796
       IF (ITADD .LT. 0) GO TO 14290                                     M23.2797

@@ -924,7 +924,7 @@ C     SEGMENTED, 1, VAX E/T CAN SKIP TRANSLATION OF REWIND:             M29.4201
       IF(IZERO.EQ.0) GO TO 126                                          M14.3304
       XM=P(IP)/4.0                                                      M14.3305
       IF(IMAX.LT.0) GO TO 126                                           M14.3306
-      DX=ABSZ(X(J)-X1)                                                  M18. 939
+      DX=DABS(X(J)-X1)                                                  M18. 939
       H2=Y(J)+Y1                                                        M14.3308
       S=SQRTZ(H2*H2+DX*DX)                                              M18. 940
       Z1=S*F1                                                           M14.3310
@@ -954,7 +954,7 @@ C                    BEGIN CARSON SERIES FOR MUTUAL IMPEDANCE IF Z.LE.5.M14.3312
       XM=XM+DELTAQ                                                      M14.3334
       IF(I5.EQ.IMAX) GO TO 126                                          M14.3335
       IF ( CORR   .GT.   CORCHK )   GO TO 1005                          M14.3336
-      IF(ABSZ(DELTAP).LT.CORR .AND. ABSZ(DELTAQ).LT.CORR) GO TO 1115    M18. 943
+      IF(DABS(DELTAP).LT.CORR .AND. DABS(DELTAQ).LT.CORR) GO TO 1115    M18. 943
       ERROR = 0.                                                        M14.3338
  1005 H1=SN*C1+CS*S1                                                    M14.3339
       CS=(CS*C1-SN*S1)*Z1                                               M14.3340
@@ -1019,7 +1019,7 @@ C                    BEGIN CARSON SERIES FOR SELF IMPEDANCE IF Z.LE.5.0 M14.3381
       XS=XS+DELTAQ                                                      M14.3399
       IF(I5.EQ.IMAX) GO TO 127                                          M14.3400
       IF ( CORR   .GT.   CORCHK )   GO TO 2005                          M14.3401
-      IF(ABSZ(DELTAP).LT.CORR .AND. ABSZ(DELTAQ).LT.CORR) GO TO 2115    M18. 945
+      IF(DABS(DELTAP).LT.CORR .AND. DABS(DELTAQ).LT.CORR) GO TO 2115    M18. 945
       ERROR = 0.                                                        M14.3403
  2005 CS=CS*Z1                                                          M14.3404
       IF(K5.LT.4) GO TO 2111                                            M14.3405
@@ -1891,7 +1891,7 @@ C                            EXTENDING THE MATRICES FOR SPECIFIED LENGTHM14.3743
       IF(K.GT.KCIRCT) GO TO 605                                         M14.3758
       IP=IP+K                                                           M14.3759
       H1= VALU6*BD(IP)/YD(IP)                                           M14.3760
-      IF(ABSZ(H1).LT.D1) D1=ABSZ(H1)                                    M18. 963
+      IF(DABS(H1).LT.D1) D1=DABS(H1)                                    M18. 963
       GO TO 604                                                         M14.3762
   605 IF(IW.GT.0) D1=D1/OMEGA                                           M14.3763
       D1=SQRTZ(D1*2.0)                                                  M18. 964
@@ -2904,8 +2904,8 @@ C     :::::::::: ITERATIVE LOOP FOR NORM REDUCTION ::::::::::           M29.4614
          R = 0.0                                                        M29.4618
          DO 200 J = K, L                                                M29.4619
             IF (J .EQ. I) GO TO 200                                     M29.4620
-            C = C + ABSZ(AR(J,I)) + ABSZ(AI(J,I))                       M29.4621
-            R = R + ABSZ(AR(I,J)) + ABSZ(AI(I,J))                       M29.4622
+            C = C + DABS(AR(J,I)) + DABS(AI(J,I))                       M29.4621
+            R = R + DABS(AR(I,J)) + DABS(AI(I,J))                       M29.4622
   200    CONTINUE                                                       M29.4623
 C     :::::::::: GUARD AGAINST ZERO C OR R DUE TO UNDERFLOW ::::::::::  M29.4624
          IF (C .EQ. 0.0 .OR. R .EQ. 0.0) GO TO 270                      M29.4625
@@ -3225,9 +3225,9 @@ C                FOR L=IEN STEP -1 UNTIL LOW D0 -- ::::::::::           M29.4922
   240 DO 260 LL = LOW, IEN                                              M29.4923
          L = IEN + LOW - LL                                             M29.4924
          IF (L .EQ. LOW) GO TO 300                                      M29.4925
-         IF (ABSZ(HR(L,L-1)) + ABSZ(HI(L,L-1)) .LE.                     M29.4926
-     1      EPMACH * (ABSZ(HR(L-1,L-1)) + ABSZ(HI(L-1,L-1))             M29.4927
-     1             + ABSZ(HR(L,L)) + ABSZ(HI(L,L)))) GO TO 300          M29.4928
+         IF (DABS(HR(L,L-1)) + DABS(HI(L,L-1)) .LE.                     M29.4926
+     1      EPMACH * (DABS(HR(L-1,L-1)) + DABS(HI(L-1,L-1))             M29.4927
+     1             + DABS(HR(L,L)) + DABS(HI(L,L)))) GO TO 300          M29.4928
   260 CONTINUE                                                          M29.4929
 C     :::::::::: FORM SHIFT ::::::::::                                  M29.4930
   300 IF (L .EQ. IEN) GO TO 660                                         M29.4931
@@ -3257,8 +3257,8 @@ C     :::::::::: FORM SHIFT ::::::::::                                  M29.4930
       SI = SI - D3                                                      M31.6638
       GO TO 340                                                         M29.4950
 C     :::::::::: FORM EXCEPTIONAL SHIFT ::::::::::                      M29.4951
-  320 SR = ABSZ(HR(IEN,IENM1)) + ABSZ(HR(IENM1,IEN-2))                  M29.4952
-      SI = ABSZ(HI(IEN,IENM1)) + ABSZ(HI(IENM1,IEN-2))                  M29.4953
+  320 SR = DABS(HR(IEN,IENM1)) + DABS(HR(IENM1,IEN-2))                  M29.4952
+      SI = DABS(HI(IEN,IENM1)) + DABS(HI(IENM1,IEN-2))                  M29.4953
   340 DO 360 I = LOW, IEN                                               M29.4954
          HR(I,I) = HR(I,I) - SR                                         M29.4955
          HI(I,I) = HI(I,I) - SI                                         M29.4956
@@ -3268,18 +3268,18 @@ C     :::::::::: FORM EXCEPTIONAL SHIFT ::::::::::                      M29.4951
       ITS = ITS + 1                                                     M29.4960
 C     :::::::::: LOOK FOR TWO CONSECUTIVE SMALL                         M29.4961
 C                SUB-DIAGONAL ELEMENTS ::::::::::                       M29.4962
-      XR = ABSZ(HR(IENM1,IENM1)) + ABSZ(HI(IENM1,IENM1))                M29.4963
-      YR = ABSZ(HR(IEN,IENM1)) + ABSZ(HI(IEN,IENM1))                    M29.4964
-      ZZR = ABSZ(HR(IEN,IEN)) + ABSZ(HI(IEN,IEN))                       M29.4965
+      XR = DABS(HR(IENM1,IENM1)) + DABS(HI(IENM1,IENM1))                M29.4963
+      YR = DABS(HR(IEN,IENM1)) + DABS(HI(IEN,IENM1))                    M29.4964
+      ZZR = DABS(HR(IEN,IEN)) + DABS(HI(IEN,IEN))                       M29.4965
 C     :::::::::: FOR M=IEN-1 STEP -1 UNTIL L DO -- ::::::::::           M29.4966
       DO 380 MM = L, IENM1                                              M29.4967
          M = IENM1 + L - MM                                             M29.4968
          IF (M .EQ. L) GO TO 420                                        M29.4969
          YI = YR                                                        M29.4970
-         YR = ABSZ(HR(M,M-1)) + ABSZ(HI(M,M-1))                         M29.4971
+         YR = DABS(HR(M,M-1)) + DABS(HI(M,M-1))                         M29.4971
          XI = ZZR                                                       M29.4972
          ZZR = XR                                                       M29.4973
-         XR = ABSZ(HR(M-1,M-1)) + ABSZ(HI(M-1,M-1))                     M29.4974
+         XR = DABS(HR(M-1,M-1)) + DABS(HI(M-1,M-1))                     M29.4974
          IF (YR .LE. EPMACH * ZZR / YI * (ZZR + XR + XI)) GO TO 420     M29.4975
   380 CONTINUE                                                          M29.4976
 C     :::::::::: TRIANGULAR DECOMPOSITION H=L*R ::::::::::              M29.4977
@@ -3290,7 +3290,7 @@ C     :::::::::: TRIANGULAR DECOMPOSITION H=L*R ::::::::::              M29.4977
          XI = HI(IM1,IM1)                                               M29.4982
          YR = HR(I,IM1)                                                 M29.4983
          YI = HI(I,IM1)                                                 M29.4984
-         IF (ABSZ(XR) + ABSZ(XI) .GE. ABSZ(YR) + ABSZ(YI)) GO TO 460    M29.4985
+         IF (DABS(XR) + DABS(XI) .GE. DABS(YR) + DABS(YI)) GO TO 460    M29.4985
 C     :::::::::: INTERCHANGE ROWS OF HR AND HI ::::::::::               M29.4986
          DO 440 J = IM1, IEN                                            M29.4987
             ZZR = HR(IM1,J)                                             M29.4988
@@ -3483,9 +3483,9 @@ C                FOR L=IEN STEP -1 UNTIL LOW DO -- ::::::::::           M29.5168
   240 DO 260 LL = LOW, IEN                                              M29.5169
          L = IEN + LOW - LL                                             M29.5170
          IF (L .EQ. LOW) GO TO 300                                      M29.5171
-         IF (ABSZ(HR(L,L-1)) + ABSZ(HI(L,L-1)) .LE.                     M29.5172
-     1      EPMACH * (ABSZ(HR(L-1,L-1)) + ABSZ(HI(L-1,L-1))             M29.5173
-     1             + ABSZ(HR(L,L)) + ABSZ(HI(L,L)))) GO TO 300          M29.5174
+         IF (DABS(HR(L,L-1)) + DABS(HI(L,L-1)) .LE.                     M29.5172
+     1      EPMACH * (DABS(HR(L-1,L-1)) + DABS(HI(L-1,L-1))             M29.5173
+     1             + DABS(HR(L,L)) + DABS(HI(L,L)))) GO TO 300          M29.5174
   260 CONTINUE                                                          M29.5175
 C     :::::::::: FORM SHIFT ::::::::::                                  M29.5176
   300 IF (L .EQ. IEN) GO TO 660                                         M29.5177
@@ -3537,9 +3537,9 @@ CCCC      SI = ABSZ(HI(IEN,IENM1)) + ABSZ(HI(IENM1,IEN-2))              M29.5205
       ITS = ITS + 1                                                     M29.5216
 C     :::::::::: LOOK FOR TWO CONSECUTIVE SMALL                         M29.5217
 C                SUB-DIAGONAL ELEMENTS ::::::::::                       M29.5218
-      XR = ABSZ(HR(IENM1,IENM1)) + ABSZ(HI(IENM1,IENM1))                M29.5219
-      YR = ABSZ(HR(IEN,IENM1)) + ABSZ(HI(IEN,IENM1))                    M29.5220
-      ZZR = ABSZ(HR(IEN,IEN)) + ABSZ(HI(IEN,IEN))                       M29.5221
+      XR = DABS(HR(IENM1,IENM1)) + DABS(HI(IENM1,IENM1))                M29.5219
+      YR = DABS(HR(IEN,IENM1)) + DABS(HI(IEN,IENM1))                    M29.5220
+      ZZR = DABS(HR(IEN,IEN)) + DABS(HI(IEN,IEN))                       M29.5221
       IF ( IPRSUP .GE. 3 )                                              M29.5222
      1 WRITE (LUNIT6, 370) XR, YR, ZZR                                  M29.5223
   370 FORMAT ( 27H XR, YR, AND ZZR AT 370 ARE, 3E15.6)                  M29.5224
@@ -3548,10 +3548,10 @@ C     :::::::::: FOR M=IEN-1 STEP -1 UNTIL L DO -- ::::::::::           M29.5225
          M = IENM1 + L - MM                                             M29.5227
          IF (M .EQ. L) GO TO 420                                        M29.5228
          YI = YR                                                        M29.5229
-         YR = ABSZ(HR(M,M-1)) + ABSZ(HI(M,M-1))                         M29.5230
+         YR = DABS(HR(M,M-1)) + DABS(HI(M,M-1))                         M29.5230
          XI = ZZR                                                       M29.5231
          ZZR = XR                                                       M29.5232
-         XR = ABSZ(HR(M-1,M-1)) + ABSZ(HI(M-1,M-1))                     M29.5233
+         XR = DABS(HR(M-1,M-1)) + DABS(HI(M-1,M-1))                     M29.5233
       IF ( IPRSUP .GE. 3 )                                              M31.6665
      1 WRITE (LUNIT6, 375) MM, YR, ZZR, YI, XR, XI, EPMACH              M29.5235
   375 FORMAT ( 47H AT 375, MM, YR, ZZR, YI, XR, XI AND EPMACH ARE,/,    M29.5236
@@ -3566,7 +3566,7 @@ C     :::::::::: TRIANGULAR DECOMPOSITION H=L*R ::::::::::              M29.5240
          XI = HI(IM1,IM1)                                               M29.5245
          YR = HR(I,IM1)                                                 M29.5246
          YI = HI(I,IM1)                                                 M29.5247
-         IF (ABSZ(XR) + ABSZ(XI) .GE. ABSZ(YR) + ABSZ(YI)) GO TO 460    M29.5248
+         IF (DABS(XR) + DABS(XI) .GE. DABS(YR) + DABS(YI)) GO TO 460    M29.5248
 C     :::::::::: INTERCHANGE ROWS OF HR AND HI ::::::::::               M29.5249
          DO 440 J = IM1, N                                              M29.5250
             ZZR = HR(IM1,J)                                             M29.5251
@@ -3667,7 +3667,7 @@ C                VECTORS OF UPPER TRIANGULAR FORM ::::::::::            M29.5329
       FNORM = 0.0                                                       M29.5330
       DO 720 I = 1, N                                                   M29.5331
          DO 720 J = I, N                                                M29.5332
-            FNORM = FNORM + ABSZ(HR(I,J)) + ABSZ(HI(I,J))               M29.5333
+            FNORM = FNORM + DABS(HR(I,J)) + DABS(HI(I,J))               M29.5333
   720 CONTINUE                                                          M29.5334
       HR(1,1) = FNORM                                                   M29.5335
       IF (N .EQ. 1 .OR. FNORM .EQ. 0.0) GO TO 1001                      M29.5336
@@ -4131,7 +4131,7 @@ C)    OF INVERSION (M=0).                                               M15.1657
     3 J=J-1                                                             M14.4194
       IF(J.EQ.M) RETURN                                                 M14.4195
       H1=A(IJ)                                                          M14.4196
-      IF ( ABSZ(H1)  .GT.  EPSILN )  GO TO 6421                         M18. 976
+      IF ( DABS(H1)  .GT.  EPSILN )  GO TO 6421                         M18. 976
       KILL = 86                                                         M14.4198
       LSTAT(19) = 6421                                                  M14.4199
       LSTAT(18) = 51                                                    M14.4200

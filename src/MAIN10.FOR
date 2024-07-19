@@ -229,7 +229,7 @@ C     SEARCH FOR GREATEST ELEMENT IN MATRIX A                           M35. 333
       MM=M*M                                                            M35. 336
       NM=N*M                                                            M35. 337
       DO 3 L=1,MM                                                       M35. 338
-      TB= ABSZ(A(L))                                                    M35. 339
+      TB= DABS(A(L))                                                    M35. 339
       IF ( TB  .LE.  PIV )   GO TO 3                                    M35. 340
       PIV=TB                                                            M35. 341
       I=L                                                               M35. 342
@@ -285,7 +285,7 @@ C     ELEMENT REDUCTION AND NEXT PIVOT SEARCH                           M35. 384
       DO 15 L=IST,MM,M                                                  M35. 392
       LL=L-J                                                            M35. 393
       A(L)=A(L)+PIVI*A(LL)                                              M35. 394
-      TB= ABSZ(A(L))                                                    M35. 395
+      TB= DABS(A(L))                                                    M35. 395
       IF ( TB  .LE.  PIV )   GO TO 15                                   M35. 396
       PIV=TB                                                            M35. 397
       I=L                                                               M35. 398
@@ -926,7 +926,7 @@ C     ------  OLD TACS PSEUDO-FORTRAN "VARIABLE"  ------                M28. 350
       GO TO 100                                                         M14. 333
   124 B = SQRTZ( B)                                                     M18. 237
       GO TO 100                                                         M14. 335
-  125 B = ABSZ( B)                                                      M18. 238
+  125 B = DABS( B)                                                      M18. 238
       GO TO 100                                                         M14. 337
   126 B = AINTZ( B)                                                     M18. 239
       GO TO 100                                                         M14. 339
@@ -980,7 +980,7 @@ C     ------  OLD TACS PSEUDO-FORTRAN "VARIABLE"  ------                M28. 350
       GO TO 20                                                          M14. 368
   500 IF ( D7 .EQ. 0.0 )  GO TO 510                                     M23. 188
       IF ( D8 .EQ. 0.0 )  GO TO 520                                     M23. 189
-      N = ALOG1Z( ABSZ(D7)) - ALOG1Z( ABSZ(D8))                         M23. 190
+      N = ALOG1Z( DABS(D7)) - ALOG1Z( DABS(D8))                         M23. 190
       IF ( N  .LT. -IUTY(KIUTY+11) )  GO TO 510                         M39. 115
       IF ( N  .GT.  IUTY(KIUTY+11) )  GO TO 520                         M39. 116
       DIV = D7 / D8                                                     M23. 191
@@ -1182,11 +1182,11 @@ C     ---  RELAYS AND LEVEL-TRIGGERS  ---                               M14. 426
       M = IVARB( N1 + 3 )                                               M39. 157
       N = IVARB( N1 + 4 )                                               M39. 158
       D9 = PARSUP( NN + 1 )                                             M39. 159
-      D8 = ABSZ( PARSUP(NN+2) )                                         M39. 160
+      D8 = DABS( PARSUP(NN+2) )                                         M39. 160
       IF ( M .NE. 0 )  D9 = D9 + XTCS( KXTCS + M )                      M38. 226
       D = 0.0                                                           M14. 433
       IF ( N .NE. 0 )  D = XTCS( KXTCS + N )                            M38. 227
-      IF ( N2 .EQ. 2 )  D = ABSZ( D)                                    M18. 242
+      IF ( N2 .EQ. 2 )  D = DABS( D)                                    M18. 242
       IF ( D .GE. D9  .AND.  D8 .GT. 1.5 )  A = B                       M39. 161
       IF ( D .LT. D9  .AND.  D8 .LT. 1.5 )  A = B                       M39. 162
       GO TO 11                                                          M14. 438

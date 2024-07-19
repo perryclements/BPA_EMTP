@@ -452,7 +452,7 @@ C      Y(IJ) = Y(IJ) + DYK * B                                          M44.1622
       IT1 = IT1 + 1                                                             
       GO TO 640                                                         M44.1673
 C                                                                       M44.1674
- 3688 YX = ABSZ ( CI(K) )                                                       
+ 3688 YX = DABS ( CI(K) )                                                       
 C      IF (KODSEM(K) .NE. 0  .AND. IMODEL(K) .NE. -2) GO TO 6920        M31.3052
       IF (KODSEM(K) .NE. 0  .AND. IMODEL(K) .GE. 0) GO TO 6920          M44.1676
       IT2 = -IT2                                                                
@@ -483,7 +483,7 @@ C      IF (KODSEM(K) .NE. 0  .AND. IMODEL(K) .NE. -2) GO TO 6920        M31.3052
       N4J=IJ+N4                                                         M31.3057
       IJ=IJ+I                                                           M31.3058
       DO 1696 J=1,IT2                                                   M31.3059
-      YX=YX+QFD(IJ)*ABSZ(CI(KJ))*QFD(N4J)                                       
+      YX=YX+QFD(IJ)*DABS(CI(KJ))*QFD(N4J)                                       
       IF ( IPRSUP .GE. 3 )                                              M31.3061
      1 WRITE (LUNIT6, 2696) J, IT2, KJ,CI(KJ), N4J, QFD(N4J),IJ,        M31.3062
      2                     QFD(IJ),YX                                   M31.3063
@@ -527,7 +527,7 @@ C     TO RECOVER THE ARRAY CI                                           M29.1966
       D1 = 1.0                                                          M23.3417
       IF (KODSEM(K) .LT. 0) D1 = -1.0                                   M23.3418
 13020 KBR = K                                                           M23.3419
-13030 N4 = ABSZ(CKI(KBR)) - 1.0                                         M23.3420
+13030 N4 = DABS(CKI(KBR)) - 1.0                                         M23.3420
       N5 = N4 / IT2 + 1                                                 M23.3421
       N4 = N4 - (N5 - 1) * IT2 + 1                                      M23.3422
       IF (N1 .LT. 0 .AND. N4 .NE. I) GO TO 13140                        M23.3423

@@ -466,10 +466,10 @@ C  === EVALUATE LINE FUNCTIONS ===                                      M32.7952
       IF (IFDAT.EQ.0) GO TO 3103                                        M43.3008
       D3 = PHDAT * 360. / TWOPI                                         M43.3009
       WRITE(LUNIT6,7034) FDAT,ADAT,D3,FDAT                           
- 3103 IF ( ABSZ(ADAT - 1.) .LT. EPSILN )  NUMONE = NUMONE + 1           M43.3011
-C     IF ( (180. - ABSZ( PHDAT*360./TWOPI )) .GT. 10. )  GO TO 3120     M43.3012
+ 3103 IF ( DABS(ADAT - 1.) .LT. EPSILN )  NUMONE = NUMONE + 1           M43.3011
+C     IF ( (180. - DABS( PHDAT*360./TWOPI )) .GT. 10. )  GO TO 3120     M43.3012
       IF ( MINUST(ICURVE) .EQ. 1 ) GO TO 3105                           M43.3013
-      IF ( (PAI - ABSZ(PHDAT)) .GT. TENDEG )  GO TO 3106                M43.3014
+      IF ( (PAI - DABS(PHDAT)) .GT. TENDEG )  GO TO 3106                M43.3014
       IF ( IPOINT .GT. 1 )  GO TO 3106                                  M43.3015
       MINUST(ICURVE) = 1                                                        
  3105 PHDAT = PHDAT + PAI                                               M43.3017
@@ -682,11 +682,11 @@ CCC      write (*,*) ' after #130 XLIM2, XLIM1  ', XLIM2 , XLIM1        M43.3059
       CALL LOCSL (XBEGR,XENDR,ALPHA,XMIDR,XCORNA,XCORNB,ERYMAX)         M32.8160
 CCC      write(*,*) 'IZONE, ICHKRA, XMIDR, XENDR after call LOCSL  ',   M43.3061
 CCC     1 IZONE, ICHKRA, XMIDR, XENDR                                   M43.3062
-      IF ( ABSZ(XMIDR-XENDR) .GT. 0.001D0 )  GO TO 313                  M43.3063
+      IF ( DABS(XMIDR-XENDR) .GT. 0.001D0 )  GO TO 313                  M43.3063
       IF ( XENDR .EQ. XENDZ ) GO TO 440                                 M43.3064
       ICHKRA = ICHKRA + 1                                                       
       GO TO 290                                                                 
-  313 TOLERA = 14.5938964D0+3.26036143D0*ALOGZ(ABSZ(ABETA))             M43.3067
+  313 TOLERA = 14.5938964D0+3.26036143D0*ALOGZ(DABS(ABETA))             M43.3067
       IF (TOLERA.LT.TOLMIN) TOLERA = TOLMIN                             M32.8162
       TOLERA = TOLFAC*TOLERA                                            M32.8163
       D13 = 1.0 + TOLERA / 100.                                         M32.8164
@@ -815,7 +815,7 @@ C  CHECK NUMBER OF POLES                                                M32.8286
   450 NPOLES = 0                                                        M32.8287
       DO 460 IRANGE = 1,NTOTRA                                          M32.8288
       ALPHA = ZOPRAO(4*IRANGE)                                          M32.8289
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8290
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8290
       NPOLES = NPOLES+JN                                                M32.8291
   460 CONTINUE                                                          M32.8292
 C   == ORDER INCREMENT OR DECREMENT CHECK ==                            M32.8293
@@ -889,7 +889,7 @@ C   OUTPUT AZEPO VECTOR                                                 M32.8357
       INDEX = 0                                                         M32.8361
       DO 560 IRANGE = 1,NTOTRA                                          M32.8362
       ALPHA = AZEPO(INDEX+2)                                            M32.8363
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8364
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8364
       I1 = INDEX+1                                                      M32.8365
       I2 = I1+1+2*JN                                                    M32.8366
       WRITE(LUNIT6,7079)(AZEPO(I),I=I1,I2)                             
@@ -901,7 +901,7 @@ C   STORE INDEXES IN VECTOR                                             M32.8371
       DO 580 I=2,NTOTRA                                                 M32.8373
       INDEX = INDXV(I-1)                                                M32.8374
       ALPHA = AZEPO(INDEX+2)                                            M32.8375
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8376
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8376
       INDXV(I) = INDEX+2+2*JN                                           M32.8377
   580 CONTINUE                                                          M32.8378
 C  == CHECK FOR TYPE OF CURVE 2 ==                                      M32.8379
@@ -913,7 +913,7 @@ C  CONVERT CORNERS TO FREQUENCY VALUES                                  M32.8383
       INDEX = INDXV(IRANGE)                                             M32.8385
       ID = INDEX+2                                                      M32.8386
       ALPHA = AZEPO(ID)                                                 M32.8387
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8388
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8388
       J2N = 2*JN                                                        M32.8389
       D13 = 10.                                                         M32.8390
       DO 590 J=1,J2N                                                    M32.8391
@@ -938,7 +938,7 @@ C                                                                       M32.8396
       INDEX = 0                                                         M32.8409
       DO 375 IRANGE=1,NTOTRA                                            M32.8410
       ALPHA = AZEPO(INDEX+2)                                            M32.8411
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8412
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8412
       I1 = INDEX+1                                                      M32.8413
       I2 = I1+1+2*JN                                                    M32.8414
       WRITE(LUNIT6,7079) (AZEPO(I),I=I1,I2)                            
@@ -953,7 +953,7 @@ C             OUTPUT POLES & ZEROES AFTER ADJUSTMENTS                   M32.8405
       INDEX = 0                                                         M32.8409
       DO 620 IRANGE=1,NTOTRA                                            M32.8410
       ALPHA = AZEPO(INDEX+2)                                            M32.8411
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8412
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8412
       I1 = INDEX+1                                                      M32.8413
       I2 = I1+1+2*JN                                                    M32.8414
       WRITE(LUNIT6,7079) (AZEPO(I),I=I1,I2)                            
@@ -964,7 +964,7 @@ C  ==  STORE ZEROES AND POLES ON SEPARATE VECTORS ==                    M32.8418
       DO 700 IRANGE=1,NTOTRA                                            M32.8420
       ID = INDXV(IRANGE)+2                                              M32.8421
       ALPHA = AZEPO(ID)                                                 M32.8422
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8423
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8423
       IF (ALPHA.GT.0.) GO TO 660                                        M32.8424
       DO 640 J=1,JN                                                     M32.8425
   640 FCP(NCORN+J) = AZEPO(ID+J)                                        M32.8426
@@ -1172,7 +1172,7 @@ C                                                                       M32.8575
       D2 = APH(X)                                                       M32.8621
       D3 = D2*360.D0/TWOPI                                              M32.8622
       D4 = PHP*360.D0/TWOPI                                             M32.8623
-      D5 = ABSZ(D4-D3)                                                  M32.8624
+      D5 = DABS(D4-D3)                                                  M32.8624
       IF (ICURVE.EQ.2 .AND. NFITMX .EQ. 0) GO TO 842                    M44. 806
       WRITE(LUNIT6,8011) FREQ,AX,AMAGP,D1,D3,D4,D5,FREQ                
  8011 FORMAT(1X,8E11.4)                                                 
@@ -1181,7 +1181,7 @@ C                                                                       M32.8575
       D8 = TAU*1.D3                                                     M32.8630
       D9 = (TAU/TAUR-1.D0)*100.D0                                       M32.8631
       D6 = D4-360.D0*FREQ*TAUR                                          M32.8632
-      D7 = ABSZ(D6-D3)                                                  M32.8633
+      D7 = DABS(D6-D3)                                                  M32.8633
       WRITE(LUNIT6,8013) FREQ,AX,AMAGP,D1,D3,D6,D7,D4,D8,D9,FREQ       
  8013 FORMAT(1X,11E11.4)                                                
       GO TO 810                                                         M32.8636
@@ -1199,13 +1199,13 @@ C                                                                       M32.8642
       IF (J.EQ.IFRAC) GO TO 865                                         M32.8649
       D1 = S+FCZR(J)                                                    M32.8650
       D2 = S+FCPR(J)                                                    M32.8651
-      D3 = ABSZ(D1)                                                     M32.8652
-      D4 = ABSZ(D2)                                                     M32.8653
+      D3 = DABS(D1)                                                     M32.8652
+      D4 = DABS(D2)                                                     M32.8653
       SIGN = SIGN*(D1/D3)*(D2/D4)                                       M32.8654
       RESILG = RESILG+ALOG1Z(D3)-ALOG1Z(D4)                             M32.8655
       GO TO 860                                                         M32.8656
   865 D1 = S+FCZR(J)                                                    M32.8657
-      D3 = ABSZ(D1)                                                     M32.8658
+      D3 = DABS(D1)                                                     M32.8658
       SIGN = SIGN*(D1/D3)                                               M32.8659
       RESILG = RESILG+ALOG1Z(D3)                                        M32.8660
   860 CONTINUE                                                          M32.8661
@@ -1214,7 +1214,7 @@ C                                                                       M32.8642
       DO 880 J=J1,NPOLER                                                M32.8664
       IF (J.EQ.IFRAC) GO TO 880                                         M32.8665
       D2 = S+FCPR(J)                                                    M32.8666
-      D4 = ABSZ(D2)                                                     M32.8667
+      D4 = DABS(D2)                                                     M32.8667
       SIGN = SIGN*(D2/D4)                                               M32.8668
       RESILG = RESILG-ALOG1Z(D4)                                        M32.8669
   880 CONTINUE                                                          M32.8670
@@ -1553,15 +1553,15 @@ C                                                                       M32.8779
       INCLUDE  'LABL39.fd'                                           
       INCLUDE  'DECK39.fd'                                           
       D78 = XEND - XBEG
-      IF ( ABSZ(D78) .GE.  0.01 )  GO TO 50
+      IF ( DABS(D78) .GE.  0.01 )  GO TO 50
       IF ( D78 .GT. 0.0 )  XMID = XBEG + D78/2  ! REALLY SMALL RANGE
       IF ( D78 .LT. 0.0 )  XMID = XEND - D78/2  ! CONSIDERATION,  THL
       GO TO 80                                     !  9/14/89
    50 CALL SPLIT (XBEG,XEND, ONEHAV, XMID)                             
-   80 D1 = ABSZ( XEND - XMID)                                          
+   80 D1 = DABS( XEND - XMID)                                          
       IF ( D1 .LE. 0.001D0)  RETURN                                             
       IF ( IDEBUG .LT. 4 )  GO TO 2100                                  VAX.3418
-      REFD2 = ABSZ ( (REFA-REFB) * ONEHAV )                             M32.8821
+      REFD2 = DABS ( (REFA-REFB) * ONEHAV )                             M32.8821
       REFDPC = 100.D0*(10.D0**REFD2-1.D0)                               M32.8822
       WRITE(LOUT,8065) REFA,REFB,REFDPC                                
  8065 FORMAT(1X, 5HREFA=,E11.4,3X, 5HREFB=,E11.4,3X, 7HREFDPC=,         
@@ -1570,7 +1570,7 @@ C   PLACE SEGMENT INITIALLY AT MID POINT                                M32.8826
  2100 D2 = (REFB-REFA)/2./ALPHA                                         VAX.3421
       XCORNA = XMID - D2                                                VAX.3422
       XCORNB = XMID + D2                                                VAX.3423
-      JN = ABSZ(ALPHA)                                                  M32.8829
+      JN = DABS(ALPHA)                                                  M32.8829
       D1 = XEND-XBEG                                                    M32.8830
       XDELTA = D1/(20*JN)                                               M32.8831
       DXEDMA = D1/(50*JN)                                               M32.8832
@@ -1645,7 +1645,7 @@ C  OBTAIN MAXIMUM DEVIATION                                             M32.8904
   280 AGAMMA = (YFUN39(X2)-YFUN39(X1))/(X2-X1)                          M33.2316
   290 YAPPRX = REFA+(X-XCORNA)*ALPHA                                    M32.8919
       D13 = 1.0 + AGAMMA**2                                             M32.8920
-      ERRORY = ABSZ ( (YAPPRX-YFUN39(X)) / SQRTZ ( D13 )  )             M33.2317
+      ERRORY = DABS ( (YAPPRX-YFUN39(X)) / SQRTZ ( D13 )  )             M33.2317
       IF (ERRORY.LT.ERYMAX) GO TO 300                                   M32.8922
       ERYMAX = ERRORY                                                   M32.8923
   300 GO TO 270                                                         M32.8924
@@ -1680,8 +1680,8 @@ C   ORDER OF SLOPE IN SEGMENT (CONSECUTIVE POLES OR ZEROES)             M32.8932
       CALL SPLIT (XPEAK,XL1, ONEQTR, XBEG)                              M32.8949
       REFB = YFUN39(XR1)                                                VAX.3428
       CALL SPLIT (XPEAK,XR1, ONEQTR, XEND)                              M32.8950
-      JN1 = ABSZ(ALPH1)+ONEHAV                                          M32.8951
-      JN2 = ABSZ(ALPH2)+ONEHAV                                          M32.8952
+      JN1 = DABS(ALPH1)+ONEHAV                                          M32.8951
+      JN2 = DABS(ALPH2)+ONEHAV                                          M32.8952
       IF (JN1.GT.MDIMPZ.OR.JN2.GT.MDIMPZ) GO TO 2100                    M32.8953
       ID1 = INDEX1+2+JN1                                                M32.8954
       ID2 = INDEX2+2                                                    M32.8955
@@ -1933,7 +1933,7 @@ C   SECOND RANGE (3-R CASE)                                             M32.9227
       INDEX = 0                                                         M32.8409
       DO 620 IRANGE=1,NTOTRA                                            M32.8410
       ALPHA = AZEPO(INDEX+2)                                            M32.8411
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.8412
+      JN = DABS(ALPHA)+ONEHAV                                           M32.8412
       I1 = INDEX+1                                                      M32.8413
       I2 = I1+1+2*JN                                                    M32.8414
       WRITE(LUNIT6,7079) (AZEPO(I),I=I1,I2)  
@@ -1956,7 +1956,7 @@ C   ORDER OF SLOPE IN SEGMENT * 2                                       M32.9316
       IF (IZONE.EQ.NZONE.AND.IRANGE.EQ.NRANGE.AND.IFTYPE.EQ.2)          M32.9319
      1 IFLGRH = 1                                                       M32.9320
       ALPHA = AZEPO(INDEX+2)                                            M32.9321
-      JN = ABSZ(ALPHA)+ONEHAV                                           M32.9322
+      JN = DABS(ALPHA)+ONEHAV                                           M32.9322
       J2N = 2*JN                                                        M32.9323
       IF (J2N.GT.MDIFPZ) GO TO 2100                                     M33.2328
       ID = INDEX+2                                                      M32.9325
@@ -2163,7 +2163,7 @@ C             TERMINATING CONDITIONS                                    M32.9406
       XFIRST = XDAT(1)                                                  M32.9514
       XLAST = XDAT(NDATA)                                               M32.9515
       YCUT = REFA + YCUTPU * ( REFB - REFA )                            VAX.3431
-      IF ( ABSZ(XBEG-XEND) .LT. 0.1 )  DXSPLI = .01D0  ! AVOID OVERSHOT
+      IF ( DABS(XBEG-XEND) .LT. 0.1 )  DXSPLI = .01D0  ! AVOID OVERSHOT
       IF (XBEG.GT.XEND) GO TO 130                                       M32.9517
       IF( REFA .LT. REFB )   GO TO 110                                  VAX.3432
  90   X = XBEG-DXSPLI                                                   M39.3387

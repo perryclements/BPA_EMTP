@@ -1233,7 +1233,7 @@ C     CALCULATE PARK'S CURRENTS AND VOLTAGES   *************************M20.2737
 C     ADD NEGATIVE SEQUENCE CORRECTIONS, IF NEEDED *   *   *   *   *   *M32.3646
       ADELD = CMNEG * DCOS( CANEG ) / CAMAG1                            M32.3647
       INEG = 0                                                          M32.3648
-      IF( ABSZ( ADELD ) .GT. (10. * EPSILN ) )  INEG = 2                M32.3649
+      IF( DABS( ADELD ) .GT. (10. * EPSILN ) )  INEG = 2                M32.3649
       CAMNEG = CMNEG * THTW                                             M32.3650
       N3 = 6                                                            M32.3651
       CALL MOVER0( X1( 1 ), N3 )                                        M37.3855
@@ -1304,7 +1304,7 @@ C     CALCULATE THE TOTAL FLUX IN THE AIR-GAP      *   *   *   *   *   *M32.3665
       CALL UNCOR( X1(1), N1 )                                           M37.3883
  303  IF( IPP .EQ. 0 )  GO TO 304                                       M32.3718
       IF (IDD .GT. 0 )  GO TO 306                                       M32.3719
-      ADELD = ABSZ( ( D1-CID1 ) / CID1 ) + ABSZ( (CIF1-CIF) / CIF1 )    M37.3884
+      ADELD = DABS( ( D1-CID1 ) / CID1 ) + DABS( (CIF1-CIF) / CIF1 )    M37.3884
       IF( ADELD .LE. EPSILN  )  GO TO  305                              M39.1678
       IF( IPP .LE. IITER )  GO  TO  304                                 M37.3886
       KILL = 210                                                        M23.1964

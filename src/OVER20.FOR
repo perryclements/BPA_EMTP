@@ -3562,7 +3562,7 @@ C     CALLED ONLY BY "SUBTS3", ONCE, FOR TACS CSP APPLICATION.          M37.6860
       N7 = KONTAC(J)                                                            
       N13 = KONADD(J)                                                           
       D8 = FKAR1(N13) - XTCS(N7)                                                
-      IF (ABSZ(D8) .LE. EPSKON(J)) GO TO 3486                                   
+      IF (DABS(D8) .LE. EPSKON(J)) GO TO 3486                                   
       FKAR1(N13) = XTCS(N7)                                                     
       IALTER = 1                                                                
  3486 CONTINUE                                                                  

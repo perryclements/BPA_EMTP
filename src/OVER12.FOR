@@ -156,7 +156,7 @@ C     DEFINE LSTAT(15) AS A FLAG FOR OMIT BASE CASE IN A STAT. RUN      M36.1413
      1 WRITE (LUNIT6, 76)  KSWTCH, KLOAEP, ( KDEPSW(IP), IP=1, LL6 )    M23.2053
    76 FORMAT (/, 6H AT 76, 2I10, /, 1X, 6I5)                            M13.1445
       DO 42630  J = 1, KSWTCH                                           M13.1446
-      IF ( ABSZ(AKEY(J)) .NE. 44444.)   GO TO 42630                     M24. 622
+      IF ( DABS(AKEY(J)) .NE. 44444.)   GO TO 42630                     M24. 622
       N = KDEPSW(J)                                                     M13.1448
       IF ( N  .EQ.  0 )   GO TO 42300                                   M13.1449
       TMA = TCLOSE(N)                                                   M43.1158
@@ -194,7 +194,7 @@ C     DEFINE LSTAT(15) AS A FLAG FOR OMIT BASE CASE IN A STAT. RUN      M36.1413
       NHALF = NCOMPT / 2                                                M14.1394
       N3 = 0                                                            M14.1395
       DO 4090  I = 1, KSWTCH                                            M14.1396
-      IF ( ABSZ(AKEY(I)) .NE. 44444.)   GO TO 4090                      M24. 624
+      IF ( DABS(AKEY(I)) .NE. 44444.)   GO TO 4090                      M24. 624
       N3 = N3 + 1                                                       M14.1398
  4090 CONTINUE                                                          M14.1399
       N4 = NBYTE(3) / NBYTE(4)                                          M22.3589
@@ -249,13 +249,13 @@ C     DEFINE LSTAT(15) AS A FLAG FOR OMIT BASE CASE IN A STAT. RUN      M36.1413
       IF ( KNT .GT. 1 )  GO TO 1615
       NSWTPE = 0
       DO 1605  I = 1, KSWTCH
-      IF ( ABSZ(AKEY(I)) .NE. 44444. )  GO TO 1605
+      IF ( DABS(AKEY(I)) .NE. 44444. )  GO TO 1605
       IF ( AKEY(I) .EQ. 44444. )  GO TO 1607
  1605 CONTINUE
       GO TO 1608
  1607 NSWTPE = NSWTPE + 1
  1608 DO 1610  I = 1, KSWTCH
-      IF ( ABSZ(AKEY(I)) .NE. 44444. )  GO TO 1610
+      IF ( DABS(AKEY(I)) .NE. 44444. )  GO TO 1610
       IF ( AKEY(I) .EQ. -44444. )  GO TO 1612
  1610 CONTINUE
       GO TO 1615
@@ -281,7 +281,7 @@ C     BIAS = RANOFF                                                     M32.4006
       ANGTPE = RANOFF * 360. * STATFR
  1620 CONTINUE
  1646 DO  700  KSW = 1, KSWTCH                                          M13.1462
-      IF ( ABSZ(AKEY(KSW))  .NE. 44444.)   GO TO 700                    M24. 625
+      IF ( DABS(AKEY(KSW))  .NE. 44444.)   GO TO 700                    M24. 625
       NDXI = KSW + LSWTCH                                               M32.4008
       IF ( ITEST .EQ. 1 )  go to 664
       if ( itest .ge. 2 )  go to 1663
@@ -326,7 +326,7 @@ C     BIAS = RANOFF                                                     M32.4006
       RNG = TIMEV + TOPEN(NDXI)*XQ + BIAS                               M32.4022
       GO TO 680                                                            10688
   675 D1 = 3.0                                                          M12. 427
-      RNG = TIMEV + BIAS + SQRTZ(D1)*ABSZ(TOPEN(NDXI))*(2.0*RNG - 1.0)  M32.4023
+      RNG = TIMEV + BIAS + SQRTZ(D1)*DABS(TOPEN(NDXI))*(2.0*RNG - 1.0)  M32.4023
   680 IF ( AKEY(KSW) .EQ. -44444. )   GO TO 7680                        M32.4024
       TCLOSE(KSW) = RNG                                                 M32.4025
       IF ( N .EQ. 0) GO TO 700                                          M13.1473
@@ -375,7 +375,7 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
       IRBASE = IOFTAB                                                   M14.1424
       IF (IDIST .GT. 0)   GO TO 840                                     M14.1425
       DO 830  J = 1 , KSWTCH                                            M14.1426
-      IF ( ABSZ(AKEY(J)) .NE. 44444.)   GO TO 830                       M24. 626
+      IF ( DABS(AKEY(J)) .NE. 44444.)   GO TO 830                       M24. 626
       K = J + LSWTCH                                                    M32.4038
       IF (TOPEN(K) .LT. 0)   GO TO 830                                  M32.4039
       IF (KLOAEP .EQ. 0)  GO TO 752                                     M14.1429
@@ -391,7 +391,7 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
   753 TSTATJ = TSTAT(J)                                                 M14.1439
   754 J1 = J - 1                                                        M14.1440
       DO 820  I=1, J1                                                   M14.1441
-      IF ( ABSZ ( AKEY(I) ) .NE. 44444.)   GO TO 820                    M24. 627
+      IF ( DABS ( AKEY(I) ) .NE. 44444.)   GO TO 820                    M24. 627
       IF ( I .EQ. J )  GO TO 820                                        M14.1443
       NI = I + LSWTCH                                                   M32.4040
       IF ( TOPEN(NI) .LT. 0 )  GO  TO 820                               M32.4041
@@ -412,7 +412,7 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
       TDIFF = TDIFF - TMEAN                                             M14.1459
       SUMDT = SQRTZ(TOPEN(NI)*TOPEN(NI) + TOPEN(K) *TOPEN(K))           M32.4043
       FSIGMA = SIGMAX * SUMDT                                           M14.1461
-      IF (ABSZ(TDIFF) .LE. FSIGMA)   GO TO 800                          M18. 693
+      IF (DABS(TDIFF) .LE. FSIGMA)   GO TO 800                          M18. 693
       II = II + 1                                                       M14.1463
       GO TO 820                                                         M14.1464
   800 SUMDT = SUMDT * AINCR                                             M14.1465
@@ -436,10 +436,10 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
       NPAIR = 0                                                         M14.1482
       IRBASE = IOFTAB                                                   M14.1483
       DO 895  J = 1, KSWTCH                                             M14.1484
-      IF ( ABSZ(AKEY(J)) .NE. 44444.)   GO TO 895                       M24. 628
+      IF ( DABS(AKEY(J)) .NE. 44444.)   GO TO 895                       M24. 628
       J1 = J - 1                                                        M14.1486
       DO 890  I = 1, J1                                                 M14.1487
-      IF ( ABSZ(AKEY(I)) .NE. 44444.)   GO TO 890                       M24. 629
+      IF ( DABS(AKEY(I)) .NE. 44444.)   GO TO 890                       M24. 629
       IF (I .EQ. J)   GO TO 890                                         M14.1489
       NPAIR = NPAIR + 1                                                 M14.1490
       K1 = KMSWIT(J)                                                    M32.4051
@@ -476,7 +476,7 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
       M = NCOMPT + K                                                    M27.1108
       FRANDN(M) = IRANDN(N7) / TOTAL                                    M22.3613
       D9 = (K - NHALF) * AINCR                                          M22.3614
-      AZ = ABSZ ( D9 )                                                  M22.3615
+      AZ = DABS ( D9 )                                                  M22.3615
       T = 1.0 / (1.0 + .2316419 * AZ)                                   M14.1520
       D1 = .3989423 * EXPZ ( -D9*D9*ONEHAF )                            M22.3616
       D8 = 1.0 - D1* T * ((((1.330274 *T -1.821256) *                   M22.3617
@@ -600,7 +600,7 @@ C     NOW READ USER-SUPPLIED TCLOSE OF "USER SUPPLIED SWITCH TIMES"     M37.4106
   207 IF ( I  .EQ.  KLOROW )   GO TO 230                                M13.1520
       IF (IPNTV(K) .EQ. 0)   GO TO 210                                  M13.1521
       IF (I .EQ. IPNTV(K))   GO TO 220                                  M13.1522
-  210 IF ( ABSZ(AKEY(I)) .NE. 44444.)   GO TO 230                       M24. 630
+  210 IF ( DABS(AKEY(I)) .NE. 44444.)   GO TO 230                       M24. 630
       N = KDEPSW(I)                                                     M13.1524
       IF ( AKEY(I) .EQ. 44444. )  TCLOSE(I) = TCLOSE(N) + TSTAT(I)      M32.4096
       IF ( AKEY(I) .EQ. -44444. )  TOPEN(I) = TOPEN(N) + TSTAT(I)       M32.4097
@@ -727,7 +727,7 @@ C     LOAD THE EQUIVALENT IMPEDANCES INTO THE  TR  TABLES  *   *   *   *M32.4131
       NDX5 = LSWTCH + K                                                 M32.4162
       N2 = KMSWIT(NDX5)                                                 M32.4163
       ICHECK = KSWTYP(K)                                                M32.4164
-      IF ( ABSZ(ADELAY(K)) .EQ. 44444.)   GO TO 422                     M24. 631
+      IF ( DABS(ADELAY(K)) .EQ. 44444.)   GO TO 422                     M24. 631
       IF(ADELAY(K).LE.0.) GO TO 428                                     M32.4165
       ADELAY(NDX5) = ADELAY(K)                                          M32.4166
       GO TO 422                                                         M32.4167
@@ -745,7 +745,7 @@ C     LOAD THE EQUIVALENT IMPEDANCES INTO THE  TR  TABLES  *   *   *   *M32.4131
   427 FORMAT( 23H INITIAL FLUX IN COIL ', A6, 6H' TO ', A6,                10825
      1 3H' =, E13.5 )                                                      10826
       CK(ICHECK)=CK1-(E(NN1)-E(N2))*DELTA2                                 10827
-      IF(ABSZ(CK1).GT.TOPEN(K)     .AND.                                M20.3280
+      IF(DABS(CK1).GT.TOPEN(K)     .AND.                                M20.3280
      1     NOUTPR  .EQ.  0 )                                            M20.3281
      2 WRITE(LUNIT6,426)                                                M20.3282
   426 FORMAT ( 132H WARNING.  ASSUMPTION THAT AC STEADY STATE HAS FUNDAM   10830
@@ -964,8 +964,8 @@ C    710H       SWD)                                                    M44. 434
       N5 = N1 + 5*NRZ + 2 *NRA + 2 + J                                          
       N6 = N5 + NRA                                                             
       N7 = N6 + NRA                                                             
-      IF ( ABSZ( SCONST(N2) ) .GE. 1.E+13 ) GO TO 5324                  M44. 435
-      IF ( ABSZ( SCONST(N2) ) .EQ. 0.0 ) GO TO 5324                     M44. 436
+      IF ( DABS( SCONST(N2) ) .GE. 1.E+13 ) GO TO 5324                  M44. 435
+      IF ( DABS( SCONST(N2) ) .EQ. 0.0 ) GO TO 5324                     M44. 436
       FAC1 = SCONST(N3) * DELTAT                                                
       FAC2 = SCONST(N2) / SCONST(N3)                                            
       SCONST(N5) = EXPZ(-FAC1)                                                  
@@ -1013,7 +1013,7 @@ C    3   SCONST(NN10), SCONST(NN11), SCONST(NN12),                      M44. 469
 C    4   SCONST(NN13), SCONST(NN14), SCONST(NN15),                      M44. 470
 C    5   FAC3, FAC4, FAC5, SK1R, SK1I, SWD                              M44. 471
 C  488  FORMAT(1X,I3,2X,I3, 17E10.3 )                                   
- 5325 IF ( ABSZ(SCONST(N2)) .LE. 1.E+14 ) GO TO 50008                  
+ 5325 IF ( DABS(SCONST(N2)) .LE. 1.E+14 ) GO TO 50008                  
       IF ( JGL .EQ. 1 ) GO TO 50008                                     M44. 473
 5486  JGL = 0                                                           M44. 474
 50008 CONTINUE                                                                  
@@ -1664,7 +1664,7 @@ C                                    $$$  TRIANGULARIZE  EACH  ROW  $$$ M13.1806
   262 CONTINUE                                                          M13.1824
   261 NDX1 = KAWKCS + I                                                 M22.3843
       D2 = AWKCS(NDX1)                                                  M22.3844
-      IF ( ABSZ(D2/D1)   .GT.   EPSILN )   GO TO 265                    M18. 707
+      IF ( DABS(D2/D1)   .GT.   EPSILN )   GO TO 265                    M18. 707
  7261 KILL = 128                                                        M13.1828
       NDX1 = ILNTAB( KLNTAB + I )                                       M38.2474
       BUS1 = TEXVEC(NDX1)                                               M38.2475
@@ -1850,7 +1850,7 @@ C     PLOT FILE THAT IS CONNECTED TO UNIT "LUNIT2" .                    M28.4467
       UD1(NDY5+4) = UD1(NDY5+4) + UD1(NDY5+3)                           M37.4263
       GO TO 512                                                         M28.4497
   513 XTCS(NDXI) = XTCS(NDXI) * (T - UD1(NDY5+4)) / UD1(NDY5+3)         M37.4264
-      IF ( ABSZ(XTCS(NDXI)) .LE. 10.*FLZERO ) XTCS(NDXI) = 0.0          M37.4265
+      IF ( DABS(XTCS(NDXI)) .LE. 10.*FLZERO ) XTCS(NDXI) = 0.0          M37.4265
   500 CONTINUE                                                          M13.1877
   505 L = IUTY( KIUTY + 4 )                                             M39.2064
       IF ( T  .GT.  0.0 ) GO TO 5555                                    M39.2065
@@ -1959,8 +1959,8 @@ C                                           $$$  BACKWARD  ON  XTCS  $$$M13.1897
   308 L = ISBLK( NUKJ + 7 )                                             M39.2088
       IF ( T .GT. 0.0 )  GO TO 3077                                     M39.2089
       IF ( L  .GT.  0 )  CALL CSUPDC(L)                                 M39.2090
-      DEFR = ABSZ( XTCSAV - XTCS(NDX1) )                                M39.2091
-      CRITIA = ABSZ( XTCS(NDX1) ) * 0.001                               M39.2092
+      DEFR = DABS( XTCSAV - XTCS(NDX1) )                                M39.2091
+      CRITIA = DABS( XTCS(NDX1) ) * 0.001                               M39.2092
       IF ( CRITIA .LT. EPSLON ) CRITIA = EPSLON                         M39.2093
       IF ( DEFR .GT. CRITIA ) IPASS = 1                                 M39.2094
       GO TO 3088                                                        M39.2095
@@ -2500,8 +2500,8 @@ C     ***  BACKWARD ON XA  ***                                          M13.2221
       GO TO 3334                                                        M13.2247
  3024 L = ISBLK( NUKJ + 7 )                                             M39.2254
       IF ( L  .GT.  0 ) CALL CSUPAC( L, OMEGAR )                        M39.2255
-      DEFR = ABSZ( XARSAV - XAR(NDX1) )                                 M39.2256
-      DEFI = ABSZ( XAISAV - XAR(NDX2) )                                 M39.2257
+      DEFR = DABS( XARSAV - XAR(NDX1) )                                 M39.2256
+      DEFI = DABS( XAISAV - XAR(NDX2) )                                 M39.2257
       CRITIA = 0.001 * SQRTZ( XAR(NDX1)**2 + XAR(NDX2)**2 )             M39.2258
       IF ( CRITIA .LT. EPSLON ) CRITIA = EPSLON                         M39.2259
       IF ( DEFR .LE. CRITIA .AND. DEFI .LE. CRITIA ) GO TO 7224         M39.2260

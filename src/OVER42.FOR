@@ -739,11 +739,11 @@ C     CODE FOR USER DEFINED SEGMENTS*********************************** M37.8138
       S( JU ) = A                                                               
       BV = ( E - A * D ) / I                                                    
       BY = BV                                                           M38.5497
-      BX = ABSZ( BY )                                                   M38.5498
+      BX = DABS( BY )                                                   M38.5498
       IF( ALA5 .EQ. 0.0 )   GO  TO  1642                                M38.5499
       BU = BV - A * ALA5                                                        
-      IF( ABSZ( BU )  .GT.  BX )    BY = BU                             M38.5501
- 1642 IF( ABSZ( BY )  .LE.  AINF )   GO  TO  1650                       M38.5502
+      IF( DABS( BU )  .GT.  BX )    BY = BU                             M38.5501
+ 1642 IF( DABS( BY )  .LE.  AINF )   GO  TO  1650                       M38.5502
       VCOR1 = AINF * BX / BV  -  BY                                     M38.5503
       VCORR = VCOR1 / A                                                 M38.5504
       DO 1645 KU = 1, NK                                                M38.5505
@@ -807,11 +807,11 @@ C     START INTERNAL FITTING LOOP************************************** M37.8165
       A = ( G - D1 * E ) / ( F - D1 * D )                               M37.8178
       BV = ( E - A * D ) / I1                                                   
       BY = BV                                                           M38.5522
-      BX = ABSZ( BY )                                                   M38.5523
+      BX = DABS( BY )                                                   M38.5523
       IF( ALA5 .EQ. 0.0 )   GO  TO  3342                                M38.5524
       BU = BV - A * ALA5                                                        
-      IF( ABSZ( BU )  .GT.  BX )    BY = BU                             M38.5526
- 3342 IF( ABSZ( BY )  .LE.  AINF )   GO  TO  3352                       M38.5527
+      IF( DABS( BU )  .GT.  BX )    BY = BU                             M38.5526
+ 3342 IF( DABS( BY )  .LE.  AINF )   GO  TO  3352                       M38.5527
       VCOR1 = AINF * BX / BV  -  BY                                     M38.5528
       VCORR = VCOR1 / A                                                 M38.5529
       DO 3345 KU = 1, NK                                                M38.5530
@@ -830,7 +830,7 @@ C     START INTERNAL FITTING LOOP************************************** M37.8165
 C     CHECK LOCAL FITTING ERRORS AFTER EXPANSION*********************** M37.8181
       DO 3400 KS = JKB, IKB                                             M37.8182
       CK( KS ) = ALB * ( VC( KS ) / VREF )**A                                   
-      ERR = ABSZ( CK( KS ) - CC( KS ) ) / CC( KS )                      M37.8184
+      ERR = DABS( CK( KS ) - CC( KS ) ) / CC( KS )                      M37.8184
       IF( ERR .GT. ERRLIM ) GO TO 3500                                  M37.8185
  3400 CONTINUE                                                          M37.8186
       BG( JU ) = BV                                                     M38.5543

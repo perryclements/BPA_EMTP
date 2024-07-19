@@ -1681,7 +1681,7 @@ C     SEGMENTED, 1, VAX E/T CAN SKIP TRANSLATION OF REWIND:             M29.2707
  3163 N2 = N2 - 1                                                       M28.6892
       D2 = EVDOUB(N2)  - EVDOUB(1)                                      M28.6893
       IF ( D1*D2  .GT.  0.0 )   GO TO 3175                              M28.6894
-      IF ( ABSZ(D1)  .GT.  ABSZ(D2) )   N2 = N2 - 1                     M28.6895
+      IF ( DABS(D1)  .GT.  DABS(D2) )   N2 = N2 - 1                     M28.6895
       WRITE (LUNIT6, 3168)  KPL, N2, EVDOUB(N2+1)                       M28.6896
  3168 FORMAT ( /,                                                       M28.6897
      1         37H BACK UP FINAL TIME FROM POINT NUMBER,                M28.6898

@@ -795,9 +795,9 @@ C     ITERATIVELY.                                                      M20.5332
       E(N1) = -(ZR * ZR  +  ZI * ZI) / ZR                               M22.6304
   408 N1 = N1 + 1                                                       M20.5390
       DO 409  J=1, IY                                                   M20.5391
-      IF ( ABSZ( (E(J) - E(J+2) ) / E(J+2) )     .GT.   EPSYC )         M20.5392
+      IF ( DABS( (E(J) - E(J+2) ) / E(J+2) )     .GT.   EPSYC )         M20.5392
      1 GO TO 412                                                        M20.5393
-      IF ( ABSZ( (B(J) - B(J+2) ) / B(J+2) )     .GT.   EPSYC )         M20.5394
+      IF ( DABS( (B(J) - B(J+2) ) / B(J+2) )     .GT.   EPSYC )         M20.5394
      1 GO TO 412                                                        M20.5395
   409 CONTINUE                                                          M20.5396
       DO 411  J=1, IY3, 3                                               M20.5397
@@ -1288,7 +1288,7 @@ C     READ MATRICES  (G), (B), (R), AND (X)  FROM UNIT 3.               M16.5745
  3622 IF ( COLD  .EQ.  0.0 )   GO TO 1                                  M16.5777
       D2 = ( D1 - COLD ) / D1                                           M16.5778
       D3 = EPSILN * 100.                                                M24. 780
-      IF ( ABSZ(D2)  .LE.  D3 )   GO TO 1                               M25.1340
+      IF ( DABS(D2)  .LE.  D3 )   GO TO 1                               M25.1340
       WRITE (LUNIT6, 3629)  F, COLD, D1, D2                             M17.1384
  3629 FORMAT ( /, 9H AT 3629     ,  4E20.10  )                          M16.5781
       KILL = 188                                                        M16.5782
@@ -1464,7 +1464,7 @@ C     CALCULATION OF EIGENVALUES AND EIGENVECTORS BY THE POWER METHOD.  M16.5892
 10101 FORMAT(/, 53H IN EIGEN POWER LOOP.  N1, N2, N3,  J, IQ, DX, DIAG, M20.5552
      1,61HDIAGX, EPSIEG, (ZYB(I), I=J, K), (ZYB(I), I=N2, N22, NPH2) =  M20.5553
      2 ,/, 1X, I9, 4I10, 4E20.11  ,/,  ( 1X, 6E20.11 )  )               M22.6327
-      IF (ABSZ(SQRTZ(DX*DIAG) - 1.0) .GT. EPSEIG) GO TO 43              M18.1033
+      IF (DABS(SQRTZ(DX*DIAG) - 1.0) .GT. EPSEIG) GO TO 43              M18.1033
       L2 = L*NPH2 + 1                                                   M16.5942
       N3 = L2 - NPH2                                                    M16.5943
       K = (N2 - 1)*NPH + 1                                              M16.5944
@@ -1960,7 +1960,7 @@ C     BEING EQUAL TO T IS USED.                                         M20.5632
       D7 = ONEHAF * D7                                                  M20.5666
       XIFT = DELTAW * (XIFT + D7)                                       M20.5667
       D4 = (OMEGAS(3) - OMEGAS(2)) / NPAN                               M20.5668
-      DELTAW = XPAN / ABSZ(TSP)                                         M35.9209
+      DELTAW = XPAN / DABS(TSP)                                         M35.9209
       I = 1                                                             M20.5670
       IF (N1 .GT. 0) WRITE (LUNIT6,100) NPAN, XPAN, PI2, DELTAW, TIME,  M20.5671
      1     XIFT, D1, D2, D3, D4, D5, D6, D7, (OMEGAS(I), FUNW(I), I=1,5)M20.5672
@@ -2037,7 +2037,7 @@ C                                                                       M20.5727
       TEMP = TIME                                                       M29.5483
       MITT = 0                                                          M29.5484
  7403 X1 = XIFT ( TIME, SI, VRESP, COSI )                               M29.5485
-      TARGET = FFIN * ABSZ(THR)                                         M23.5808
+      TARGET = FFIN * DABS(THR)                                         M23.5808
       CLOSE = FFIN * EPSRSE                                             M20.5737
    15 T1 = TIME + T2                                                    M23.5809
       IF( X1 .GT. TARGET  ) T1 = TIME - T2                              M29.5486
@@ -2071,7 +2071,7 @@ C                                                                       M20.5727
      1 WRITE (LUNIT6,10) N1, X1, X2, X3, TIME, T1, T2                   M28.7308
    10 FORMAT ( /, 41H IN RISE.  N1, X1, X2, X3, TIME, T1, T2 =          M28.7309
      1  ,/,  I10,  6E20.5 )                                             M28.7310
-      IF ( ABSZ(X3 - TARGET)  .GT.  CLOSE ) GO TO 40                    M28.7311
+      IF ( DABS(X3 - TARGET)  .GT.  CLOSE ) GO TO 40                    M28.7311
       TIME = T2                                                         M28.7312
       RETURN                                                            M28.7313
    40 IF ( X2 .GT. TARGET  .AND.  X3 .LT. TARGET )   GO TO 41           M28.7314
@@ -2095,7 +2095,7 @@ C                                                                       M20.5727
    20 TIME = T2                                                         M20.5747
       X1 = X3                                                           M28.7331
       N1 = N1 - 1                                                       M20.5749
-      IF (ABSZ(X1 - TARGET) .LT. CLOSE) RETURN                          M20.5750
+      IF (DABS(X1 - TARGET) .LT. CLOSE) RETURN                          M20.5750
       IF ( N1 .GT. 0 )   GO TO 43                                       M28.7332
       KILL = 156                                                        M20.5752
       LSTAT(11) =  NFIT                                                 M20.5756
@@ -2259,7 +2259,7 @@ C     CALCULATE INITIAL GUESS FOR 'X'.                                  M20.5829
       DY = ( FV(NPOINT) - FV(NPOINT - NTRD) ) * NO / NTRD               M35.9232
       IF (DY .LE. 0.) DY = PIVTHR                                       M20.5866
       X(2) = DY/(FFIN - FV(NPOINT))                                     M20.5867
-      X(2)=ABSZ(X(2))                                                   M20.5868
+      X(2)=DABS(X(2))                                                   M20.5868
       IF ( NCOUNT .EQ. 1 ) NCOUNT = 2                                   M32, 596
       IF ( NCOUNT .EQ. 1 )   NCOUNT = 2                                 M32, 597
       DY = (FV(NCOUNT) - FV(NCOUNT-1))*NO                               M20.5870
@@ -2372,10 +2372,10 @@ C     SOLVE THE SYSTEM OF EQUATIONS FOR INCREMENTING VARIABLES 'X'.     M20.5963
 80003 FORMAT (9(2X,E12.5))                                              M22.6328
       DO 50009 I=1, NVAR                                                M20.5967
       IPI = I + 1                                                       M20.5968
-      IF (ABSZ(HAC(I,I)).GE. EPSPV2)   GO TO 50004                      M20.5969
+      IF (DABS(HAC(I,I)).GE. EPSPV2)   GO TO 50004                      M20.5969
       IF (IPI .GT. NVAR) GO TO 50003                                    M20.5970
       DO 50002 J=IPI, NVAR                                              M20.5971
-      IF (ABSZ(HAC(J,I)).LT. EPSPV2)   GO TO 50002                      M37.9100
+      IF (DABS(HAC(J,I)).LT. EPSPV2)   GO TO 50002                      M37.9100
       DO 50001 K=I, NVAR                                                M20.5973
       TEMP = HAC(J,K)                                                   M20.5974
       HAC(J,K) = HAC(I,K)                                               M20.5975
@@ -2410,7 +2410,7 @@ C     MULTIPLE OF THIS INCREMENT TO FORM THE NEW X VECTOR.              M20.6002
       ITER2 = ITER2 + 1                                                 M29.5546
       IF ( JGRAD .LE. 20 ) GO TO 4557                                   M29.5547
       DO 60020 J=1, NVAR                                                M20.6005
-60020 X(J) = XOLD(J) + CNT * XOLD(J) * EOLD(J) / ABSZ(EOLD(J))          M20.6006
+60020 X(J) = XOLD(J) + CNT * XOLD(J) * EOLD(J) / DABS(EOLD(J))          M20.6006
       IF ( ITER2 .LE. NITER ) GO TO 62500                               M29.5548
 C     PROGRAM STUCK IN 'TYPE 3' LOOP.   KILL THE RUN.                   M20.6008
  4557 KILL = 156                                                        M29.5549
@@ -2422,7 +2422,7 @@ C     UPDATE VARIABLES 'X'                                              M20.6012
       EOLD(J) = E(J)                                                    M20.6015
 60005 X(J) = X(J) + E(J)                                                M20.6016
       DO 60013 J=1, NVAR                                                M20.6017
-      IF (ABSZ(E(J)/X(J)) .GT. EPS1) GO TO 60012                        M20.6018
+      IF (DABS(E(J)/X(J)) .GT. EPS1) GO TO 60012                        M20.6018
 60013 CONTINUE                                                          M20.6019
       WRITE ( LUNIT6,60305 )                                            M29.5550
 60305 FORMAT ( 74H TERMINATION OF ITTERATION BECAUSE RELATIVE CORRECTIONM29.5551

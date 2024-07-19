@@ -152,8 +152,8 @@ C                                   CHECKING SWITCH-POSITIONS FOR CHANGE   12609
       CI1 = CK(IT1)                                                     M14.2200
       CK1 = CI1 + GUS4                                                  M14.2201
       CK(IT1)=CK1+GUS4                                                  M05. 605
-      IF ( ABSZ(CK1)  .GE.  CRIT(K)   .OR.                              M18. 798
-     1     ABSZ(CK1)  .GT.  ABSZ(CI1) )  GO TO 1002                     M18. 799
+      IF ( DABS(CK1)  .GE.  CRIT(K)   .OR.                              M18. 798
+     1     DABS(CK1)  .GT.  DABS(CI1) )  GO TO 1002                     M18. 799
       GUS4 = GUS4 / DELTA2                                              M14.2204
       IIT1 = -NR(IT1)                                                   M14.2205
       CK1 = X(IIT1) * GUS4                                              M14.2206
@@ -177,23 +177,23 @@ C                          PART OF CHECKING SWITCH-POSITIONS FOR CHANGES   12649
       CK1 = CK(IT1)                                                        12657
       A = CK1 + GUS4                                                    M05. 610
       CK(IT1) = A + GUS4                                                M05. 611
-      IF ( ABSZ(A) .LT. TOPEN(K)  .OR.                                  M18. 800
-     1     ABSZ(A) .LT. ABSZ(CK1) ) GO TO 1002                          M18. 801
+      IF ( DABS(A) .LT. TOPEN(K)  .OR.                                  M18. 800
+     1     DABS(A) .LT. DABS(CK1) ) GO TO 1002                          M18. 801
       D2 = X(IIT1+1) / DELTA2                                           M14.2210
       CI1 = CIK(IT1+1) + D2 * GUS4                                      M14.2211
       CK1 =  X(IIT1) / (DELTA2 * D2 )                                   M14.2212
       D3 = A * ( CK1+1.0 )  -  CI1 / D2                                 M14.2213
-      CRIT(K) = ABSZ( D3 / CK1 )                                        M18. 802
+      CRIT(K) = DABS( D3 / CK1 )                                        M18. 802
       GO TO 2102                                                           12663
  2101 CK1 = E(NN1) - E(N2)                                                 12664
-      IF ( ABSZ(CK1) .LT. TOPEN(K)) GO TO 1002                          M18. 803
+      IF ( DABS(CK1) .LT. TOPEN(K)) GO TO 1002                          M18. 803
       ADELAY(K) = T + ADELAY(NDX1)                                      M32.5001
       IF (  ISSS .NE. 0 )  GO TO 8455                                      12667
       IF ( N2 .EQ. 1 ) E(NN1) = E(N2)                                   M43.2250
       IF ( N2 .NE. 1 ) E(N2) = E(NN1)                                      12670
       GO TO 2102                                                        M32.5002
  8455 CONTINUE                                                             12674
-      D4 = ABSZ ( CREST(ISSS) )                                         M18. 804
+      D4 = DABS ( CREST(ISSS) )                                         M18. 804
       IF ( CK1 .LT. 0.0 ) D4 = -D4                                      M15.1186
       CK1 = D4                                                          M15.1187
       CREST(ISSS) = -CK1                                                   12676
@@ -255,7 +255,7 @@ C     IF ( II.GT.0 .AND. TOPEN(K) .GT. TMAX) I=0                   ! DANM42.6678
       IF ( GUS4 .LT. 0 ) GO TO 2113                                     M05. 615
  2112 IF ( I .GT. 1                                                        12733
      1     .AND. T.LT.TOPEN(K)) GO TO 1002                              M43.2252
-      IF ( ABSZ(A) .LT. CRIT(K) )                                       M18. 805
+      IF ( DABS(A) .LT. CRIT(K) )                                       M18. 805
      1 GUS1=-1.0                                                        M43.2253
       IF ( T  .LT.  ADELAY(K) )                                         M22.4738
      1 GUS1 = 1.0                                                       M43.2254
@@ -420,7 +420,7 @@ C                                         ------  WAS CLOSED  ------    M28.5361
       D14 = D5 * SWCOLD(N13)                                            M42.6701
       SWCOLD(N13) = D5                                                  M42.6702
       IF ( D14 .LT. 0.0 ) GO TO 805                                     M42.6703
-      D5 = ABSZ ( D5 )                                                  M42.6704
+      D5 = DABS ( D5 )                                                  M42.6704
  4761 IF ( D5 .GE. ARDUBE(NDX2) )  GO TO 801                            M42.6705
 C                                               ------  OPENING  ------ M13.2551
   805 J = 5                                                             M13.2552
@@ -454,7 +454,7 @@ C     ------  WAS OPEN  ------                                          M28.5366
       IF ( IPRSUP .EQ. 7 )                                              M42.6707
      1 WRITE (6, *) ' NDX1, ARDUBE(I), D1, D5, ARDUBE(NDX1) =',         M42.6708
      1                NDX1, ARDUBE(I), D1, D5, ARDUBE(NDX1)             M42.6709
-      IF ( K1 .EQ. 8890 )  D5 = ABSZ( D5)                               M28.5368
+      IF ( K1 .EQ. 8890 )  D5 = DABS( D5)                               M28.5368
       IF ( D5 .LT. ARDUBE(NDX1) )  GO TO 801                            M35.1546
       IF ( K1 .EQ. 8890 )  GO TO 807                                    M28.5370
       IF ( ARDUBE(I) .LT. 0.0 )  GO TO 807                              M35.1547
@@ -513,7 +513,7 @@ C     ------------------------------------------------------------------M13.2596
       IF ( VNONL(I)-FLZERO  .GT.  VCHAR(N6+2)     .AND.                 M23.3808
      1     CCHAR(N6+1)  .EQ.  -1 )   GO TO 1100                         M23.3809
 C     THE LAST POINT WAS NOT A REVERSAL POINT OF HYSTERESIS TRAJECTORY. M23.3810
-      IF ( ABSZ( VNONL(I) )  .LT.  VCHAR(N10) )   GO TO 1116            M25. 599
+      IF ( DABS( VNONL(I) )  .LT.  VCHAR(N10) )   GO TO 1116            M25. 599
       VCHAR(N6) = 0.0                                                   M23.3812
       VCHAR(N6+1) = 0.0                                                 M23.3813
  1116 D7 = VCHAR(N6) * VNONL(I) + VCHAR(N6+1)                           M23.3814
@@ -635,7 +635,7 @@ C     WE NOW SWITCH TO AN UPPER ( THERE WAS A REVERSAL).                M25. 627
       D13 = VCHAR(N6+5) - D10                                           M25. 668
       IF ( VCHAR(N6+2) .GE. VCHAR(N6+5) ) GO TO 1675                    M25. 669
       D14 = 0.0                                                         M25. 670
-      IF ( ABSZ(D13) .GT. FLZERO ) D14=D11*D6/D13                       M25. 671
+      IF ( DABS(D13) .GT. FLZERO ) D14=D11*D6/D13                       M25. 671
       D9 = D9 + D14                                                     M25. 672
       GO TO 1550                                                        M25. 673
 C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
@@ -686,7 +686,7 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
       D13 = D6                                                          M25. 719
       GO TO 1690                                                        M25. 720
  1680 D14 = 0.0                                                         M25. 721
-      IF ( ABSZ(D13) .GT. FLZERO ) D14=D11*D6/D13                       M25. 722
+      IF ( DABS(D13) .GT. FLZERO ) D14=D11*D6/D13                       M25. 722
       D9 = D9 - D14                                                     M25. 723
  1550 VCHAR(N6+5) = D9                                                  M25. 724
       GSLOPE(N6+5) = GSLOPE(N6+4)                                       M25. 725
@@ -776,14 +776,14 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
      3  I5,  3E20.11 )  )                                               M23.3911
       IF ( A  .EQ.  0.0 )  GO TO 3975                                   M23.3912
       GO TO 3950                                                        M23.3913
- 7642 IT1 = ABSZ( CURR(I) )                                             M23.3914
+ 7642 IT1 = DABS( CURR(I) )                                             M23.3914
       IT2 = NONLAD(I) - 1                                               M33.1483
       GUS2 = 0.0                                                        M05. 620
       IF (  IT1 .NE. 0 )  GO TO 73910                                      12788
       IF (  NLTYPE(I) .NE. -97 )                                           12789
      1 GO TO 3900                                                       M43.2261
       IF (  T .LT. ANONL(I) )  GO TO 73960                                 12790
-      IF (  ABSZ(VSL)  .LE.  VNONL(I) )                                 M33.1484
+      IF (  DABS(VSL)  .LE.  VNONL(I) )                                 M33.1484
      1 GO TO 73960                                                      M43.2262
       ANONL(I) = T                                                         12792
       CURR(I) = 1.0                                                        12793
@@ -791,7 +791,7 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
       A = GSLOPE(IT2)                                                      12795
       GUS1 = 0.0                                                        M05. 621
       GO TO 3950                                                           12797
- 3900 IF (  ABSZ(VSL)  .LE.  VNONL(I) )                                 M33.1485
+ 3900 IF (  DABS(VSL)  .LE.  VNONL(I) )                                 M33.1485
      1 GO TO 73960                                                      M43.2263
       J = 1                                                                12799
       NN1 = ANONL(I)                                                       12800
@@ -820,10 +820,10 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
       A = GSLOPE(IT2+1)  -  GSLOPE(IT2)                                    12821
       GUS1 = 0.0                                                        M05. 628
       GO TO 3950                                                           12823
-43420 GUS2 = ABSZ(GUS2) + CCHAR(IT2)                                    M33.1488
+43420 GUS2 = DABS(GUS2) + CCHAR(IT2)                                    M33.1488
       IF (  VSL .LT. 0.0 )  GUS2 = - GUS2                               M05. 630
       IF ( T  .LT.  VECNL2(I) )   GO TO 73908                           M22.4754
-      IF (  ABSZ(VSL)   .LT.   VZERO(I) )  GO TO 73942                  M18. 810
+      IF (  DABS(VSL)   .LT.   VZERO(I) )  GO TO 73942                  M18. 810
 73908 A = CURR(I) * VSL                                                    12828
       IF (  A .GT. 0.0 )  GO TO 73913                                      12829
       IF (  IT1 .EQ. 1 )  GO TO 73937                                      12830
@@ -834,7 +834,7 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
       IF ( CURR(I)  .GT.  0.0 )   GO TO 73935                              12835
       GO TO 73915                                                          12836
 73913 IF (    IT2    .GE.  NONLE(I) )  GO TO 73930                      M33.1489
-      IF (  ABSZ(VSL)  .LE.  VCHAR(IT2) )  GO TO 73930                  M33.1490
+      IF (  DABS(VSL)  .LE.  VCHAR(IT2) )  GO TO 73930                  M33.1490
       NN1 = IT2 + 1                                                        12839
       IF ( CURR(I)  .LT.  0.0 )   GO TO 73935                              12840
 73915 CURR(I) = CURR(I) + 1.0                                              12841
@@ -854,7 +854,7 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
 73931 IF (  K9899 .GT. 0 )  GO TO 73960                                    12855
       GO TO 3973                                                           12856
 73932 NN1 = IT2 - 1                                                        12857
-      IF (  ABSZ(VSL)  .GE.  VCHAR(NN1) )  GO TO 73931                  M33.1493
+      IF (  DABS(VSL)  .GE.  VCHAR(NN1) )  GO TO 73931                  M33.1493
       IF ( CURR(I)  .LT.  0.0 )   GO TO 73915                              12859
 73935 CURR(I) = CURR(I) - 1.0                                              12860
       GO TO 73925                                                          12861
@@ -870,7 +870,7 @@ C     WE NOW SWITCH TO A DOWNER ( THERE WAS A REVERSAL ).               M25. 674
       A = - GSLOPE(IT2)                                                    12871
       CURR(I) = 0.0                                                        12872
       D1 = VCHAR(IT2) - SGLFIR                                          M33.1495
-      IF ( ABSZ(D1)  .LT.  FLZERO )                                     M18. 813
+      IF ( DABS(D1)  .LT.  FLZERO )                                     M18. 813
      1 VNONL(I) = FLTINF                                                M33.1496
  3950 IF ( K  .LT.  M )   GO TO 4113                                    M25. 765
       N8 = M                                                            M25. 766
@@ -979,7 +979,7 @@ C     ADDITION OF LOWER NUMBERED ROW WHEN SWITCH IS CLOSED.                12939
       GO TO 2220                                                           12942
 C                       ADDITION OF ELEMENTS FOR CLOSED SWITCHES           12943
  2240 N17 = 1                                                           M32.5130
-      ACHECK=ABSZ(F(1))*EPSILN                                          M32.5131
+      ACHECK=DABS(F(1))*EPSILN                                          M32.5131
       IF (  ACHECK .NE. 0.0 .OR. KTRANS(L) .EQ. -664422 )  GO TO 2260   M43.2267
       IF (NWARN .LE. 0 )                                                M33.1497
      1 WRITE (LUNIT6, 2253)  BUS(L)                                     M32.5133
@@ -1025,7 +1025,7 @@ C                       ADDITION OF ELEMENTS FOR CLOSED SWITCHES           12943
       N17 = K                                                           M32.5172
       GO TO 2260                                                        M32.5173
  2280 A=F(1)                                                            M32.5174
- 1280 IF (  ABSZ(A) .GE. ACHECK ) GO TO 4312                                    
+ 1280 IF (  DABS(A) .GE. ACHECK ) GO TO 4312                                    
       IF ( NWARN .LE. 0 )                                               M33.1498
      1 WRITE (LUNIT6, 2281) BUS(L), A, ACHECK, EPSILN                   M32.5176
  2281 FORMAT ( 43H FLOATING SUBNETWORK.  FLOATING SUBNETWORK.,          M32.5177
@@ -2108,7 +2108,7 @@ C                                       $$$  UPDATE  INPUT  SOURCES  $$$M13.2618
   510 NDX1 = KXTCS + J                                                  M28.5447
       XTCS(NDX1) = 0.0                                                  M22.4777
        N13 = 0                                                          M37.5207
-       D1 = ABSZ( UD1(NDY5+5) - UD1(NDY5+4) - ONEHAF )                  M37.5208
+       D1 = DABS( UD1(NDY5+5) - UD1(NDY5+4) - ONEHAF )                  M37.5208
        IF ( D1 .LT. FLZERO )  N13 = 1                                   M37.5209
       IF (IPRSUP .GE. 6)  WRITE ( LUNIT6, 8637 )                        M37.5210
      1   ISTEP, I, UD1(NDY5+5), UD1(NDY5+4), D1                         M37.5211
@@ -2149,7 +2149,7 @@ C                                       $$$  UPDATE  INPUT  SOURCES  $$$M13.2618
       GO TO 512                                                         M28.5470
   513 NDX2 = KXTCS + J                                                  M28.5471
       XTCS(NDX2) = XTCS(NDX2) * ( T - UD1(NDY5+4) ) / UD1(NDY5+3)       M37.5229
-      IF ( ABSZ( XTCS(NDX2) )  .LE.  10.*FLZERO )                       M28.5473
+      IF ( DABS( XTCS(NDX2) )  .LE.  10.*FLZERO )                       M28.5473
      1 XTCS(NDX2) = 0.0                                                 M28.5474
   500 I = I + 1                                                         M37.5230
       NDY5 = NDY5 + 5                                                   M37.5231
@@ -3131,8 +3131,8 @@ C              UPDATE MODE QUANTITIES AND FIND PHASE VECTORS I FOR RIGHT   13407
       A=CIK(MSIGN)                                                         13424
       D2=1.0-A                                                             13425
       GUS2=CI(MSIGN)                                                            
-      H1=ABSZ(GUS2)                                                             
-      H2 = ABSZ(CK(MSIGN))                                                      
+      H1=DABS(GUS2)                                                             
+      H2 = DABS(CK(MSIGN))                                                      
 c                                                                       M44.2256
 c                                   current output for single distributeM44.2257
 c                                                                       M44.2258
@@ -3498,7 +3498,7 @@ C  DEFINE THE TERMINAL VOLTAGE IN SEMAUX(0)(SEMAUX(IT2)) FOR KBUS(MBUS) M23.3937
 23200 II = K                                                            M23.3969
       IF (KODSEM(K) .GT. 0) GO TO 11824                                 M23.3970
 C  CALCULATION OF BRANCH(VOLT) AND NORTON(VOLTI) I'S FOR LUMPED ELEMENTSM23.3971
-11790 N2 = ABSZ(CKI(II)) - 1.0                                          M23.3972
+11790 N2 = DABS(CKI(II)) - 1.0                                          M23.3972
       N3 = N2 / IT2                                                     M39.2940
       N2 = N2 - N3 * IT2 + 1                                            M39.2941
       N4 = CK(II)                                                       M23.3975
@@ -3666,7 +3666,7 @@ C  BRANCH CURRENT IF REQUESTED BY MBUS(.)                               M23.4088
       GO TO 11823                                                       M23.4129
 C  CALCULATION OF BRANCH VOLT(VOLTI) AND NORTON VOLTK(VIM) CURRENT      M23.4130
 C  FOR TRANSMISSION LINE MODEL FOR KBUS(MBUS)                           M23.4131
-11824 N2 = ABSZ(CKI(II)) - 1.0                                          M23.4132
+11824 N2 = DABS(CKI(II)) - 1.0                                          M23.4132
       N3 = N2 * PHSINV + 1                                              M39.2945
       N2 = N2 - (N3 - 1) * IT2 + 1                                      M23.4134
       N4 = CK(II)                                                       M23.4135
@@ -4167,8 +4167,8 @@ C     CALCULATE NEW ESTIMATES OF MECHANICAL SPEEDS AND ROTOR ANGLE * * *M30. 605
       CALL BANSOL( SHP(IBU), HISTQ(IKW), NUMASK )                       M38.3216
       SPDN = HISTQ( KSG )                                                       
 C     CHECK THE CONVERGENCE OF ROTOR SPEED **************************** M37.5393
-      IF( ABSZ(DSPED) .LE. FLZERO )  DSPED = FLZERO                     M30. 611
-      SPDD = ABSZ((SPDN - DSPED) / DSPED )                              M30. 612
+      IF( DABS(DSPED) .LE. FLZERO )  DSPED = FLZERO                     M30. 611
+      SPDD = DABS((SPDN - DSPED) / DSPED )                              M30. 612
       IF( SPDD .GT. EPDGEL )  GO  TO  206                               M30. 613
 C     SUCCESSFUL ITERATION (CONVERGENCE ACHIEVED ) * * * * * * * * * * *M30. 614
 C     FINISH THE CALCULATION OF THE MECHANICAL ANGLES  * * * * * * * * *M30. 615
@@ -4881,11 +4881,11 @@ C     INTRINSIC  ABSZ, COSZ, EXPZ                                       M32.6197
       LL10 = 10                                                         M22.4997
       IF ( PEAKND(1)  .EQ.  0.0 )   GO TO 1003                          M25. 907
       IF ( BEGMAX(MAXOUT)  .GT.  T )   GO TO 1003                       M31.3345
-      D1 = ABSZ( PEAKND(1) )                                            M25. 908
+      D1 = DABS( PEAKND(1) )                                            M25. 908
       DO 1002  J=2, NTOT                                                M25. 909
-      IF ( ABSZ( E(J) )  .LE.  D1 )   GO TO 1002                        M25. 910
+      IF ( DABS( E(J) )  .LE.  D1 )   GO TO 1002                        M25. 910
       PEAKND(1) = E(J)                                                  M25. 911
-      D1 = ABSZ( E(J) )                                                 M25. 912
+      D1 = DABS( E(J) )                                                 M25. 912
       PEAKND(2) = T                                                     M25. 913
       PEAKND(3) = J                                                     M25. 914
  1002 CONTINUE                                                          M25. 915
@@ -5263,7 +5263,7 @@ C     PERFORM SIMULTANEOUS  ZNO  SOLUTION IN  "ZINCOX" .                M25. 919
  3800 VSR=VZERO2+A2*CCHAR(N1+1)                                            13870
       H2=VSR-VCHAR(N1+1)                                                   13871
       IF(H1*H2.GT.0.) GO TO 3100                                           13872
- 3300 DELTI=ABSZ(H1)*(CCHAR(N1+1)-CCHAR(N1))/(ABSZ(H1)+ABSZ(H2))        M18. 826
+ 3300 DELTI=DABS(H1)*(CCHAR(N1+1)-CCHAR(N1))/(DABS(H1)+DABS(H2))        M18. 826
       CURR(I)=CCHAR(N1)+DELTI                                              13874
       GO TO 1555                                                           13875
  3500 N1=N1-1                                                              13876
@@ -5286,7 +5286,7 @@ C     PERFORM SIMULTANEOUS  ZNO  SOLUTION IN  "ZINCOX" .                M25. 919
      2                  VCHAR(I2+5), VZERO2                             M14.2433
  1524 FORMAT (/,  32H AEP ARRES. AT 1524 OF 'SUBTS3'., 4I10, 3E20.6 )   M32.6252
       IF ( VCHAR(I2+5)  .NE.  0.0 )   GO TO 1561                        M14.2435
-      IF(ABSZ(VNONL(I)).GT.ABSZ(VZERO2)) GO TO 8259                     M25. 927
+      IF(DABS(VNONL(I)).GT.DABS(VZERO2)) GO TO 8259                     M25. 927
       TZ1=T-DELTAT                                                      M14.2437
       WRITE(LUNIT6,1562) BUS(K),BUS(L),TZ1                              M17. 913
  1562 FORMAT ( 60X, 11HARRESTER  ', A6, 8H'  TO  ', A6,                 M14.2439
@@ -5585,7 +5585,7 @@ C     PROCESS PIECEWISE LINEAR AND TIME VARYING RESISTANCES************ M37.5834
       D4 = VOLTK( M2 )                                                  M37.5836
       IF( ITYP  .EQ.  3 )   D4 = T + VNONL( INL )                               
       D5 = D4                                                           M37.5838
-      IF( ITYP .EQ. 2  .AND.  VCHAR( ICHR ) .EQ. 0.0 )   D5 = ABSZ(D5)  M37.5839
+      IF( ITYP .EQ. 2  .AND.  VCHAR( ICHR ) .EQ. 0.0 )   D5 = DABS(D5)  M37.5839
       ICHR = NONLAD( INL )                                                      
       ILS = -ILS                                                        M37.5841
       IF( D5 .GT. VCHAR( ILS ) )  GO TO  251                                    
@@ -5620,7 +5620,7 @@ C     SEGMENT HAS BEEN DETERMINED************************************** M37.5858
       CURR( INL ) = 0.0                                                 M37.5871
       GO TO 68                                                          M37.5872
 C     PROCESS ZNO ARRESTERS******************************************** M37.5873
- 41   D5 = ABSZ( VOLTK( M2 ) / ANONL( INL ) )                           M37.5874
+ 41   D5 = DABS( VOLTK( M2 ) / ANONL( INL ) )                           M37.5874
       IF( ILS .LT. 0 )  GO TO 45                                                
 C     SET LIMITS FOR SCANNING OF SEGMENT BOUNDARIES                     M37.5876
       IST = NONLAD( INL )                                                       
@@ -5678,7 +5678,7 @@ C     CHECK FOR TOO LARGE VOLTAGE CORRECTIONS*************************  M37.5920
       IF ( KSING(JB)  .NE.  0 )   GO TO 80                              M37.5922
       N13 = KINDEP( JB ) + IOFZNR                                       M37.5923
       IL1 = NSUBKM( M5+3 )                                              M37.5924
-      D4 = ABSZ( FOLD( N13 ) / ANONL( IL1 ) )                           M37.5925
+      D4 = DABS( FOLD( N13 ) / ANONL( IL1 ) )                           M37.5925
       IF( D4 .GT. D3 )  D3 = D4                                         M37.5926
  80   M5 = NSUBKM( M5 )                                                         
 C     SCALE CORRECTIONS, IF TOO LARGE********************************** M37.5928
@@ -5689,7 +5689,7 @@ C     SCALE CORRECTIONS, IF TOO LARGE********************************** M37.5928
  85   CONTINUE                                                          M37.5933
  90   IF( NITER .LT. 4 )  GO TO 92                                      M37.5934
 C     CHECK FOR OSCILLATORY SOLUTION*********************************** M37.5935
-      D35 = ABSZ( D3 - D35 ) / D35                                      M37.5936
+      D35 = DABS( D3 - D35 ) / D35                                      M37.5936
       IF( D35 .GT. ( 10.0*EPSILN ) )    GO TO 92                        M37.5937
       AMULT = 0.1                                                       M37.5938
       DO 91 JB = NDX1R, NDX17R                                          M37.5939
@@ -5711,7 +5711,7 @@ C     UPDATE VOLTAGES( ADD SCALED CORRECTIONS)************************* M37.5942
       IF( NSUBKM( M5+4 )  .GT.  1 )  GO TO 100                                  
       D6 = VOLTK( M2 )                                                  M37.5956
       D5 = D4 * ANONL( INL )                                                    
-      IF( D5 .GT. ABSZ( D6 ) )  GO TO 100                                       
+      IF( D5 .GT. DABS( D6 ) )  GO TO 100                                       
       VOLTK( M2 ) = D5                                                          
       IF( D6 .LT. 0.0 )  VOLTK( M2 ) = -D5                              M37.5960
  100  M5 = NSUBKM( M5 )                                                         
@@ -5755,7 +5755,7 @@ C     PROCESS PIECEWISE LINEAR AND TIME VARYING  RESISTANCES**********  M37.5988
       ILS = -ILS                                                        M37.5992
       IF( ITYP  .EQ.  3 )   D4 = T + VNONL( INL )                               
       D3 = D4                                                           M37.5994
-      IF( ITYP .EQ. 2  .AND.  VCHAR( ICHR ) .EQ. 0.0 )  D3 = ABSZ(D3)   M37.5995
+      IF( ITYP .EQ. 2  .AND.  VCHAR( ICHR ) .EQ. 0.0 )  D3 = DABS(D3)   M37.5995
       IF( D3 .GT. VCHAR( ILS ) )  GO TO 351                                     
       IBK = ILS                                                         M37.5997
       DO 350 JB = ICHR, ILS                                             M37.5998
@@ -5784,7 +5784,7 @@ C     SEGMENT HAS BEEN DETERMINED*************************************  M37.6012
       D11 = ( 1.0 / D11 ) * D4                                                  
       GO TO 168                                                         M37.6022
 C     PROCESS ZNO ARRESTERS******************************************** M37.6023
- 139  D5 = ABSZ( D4 * ZNVREF )                                          M37.6024
+ 139  D5 = DABS( D4 * ZNVREF )                                          M37.6024
       IF( ILS .LT. 0 )  GO TO 145                                               
 C     SET LIMITS FOR SCANNING OF SEGMENT BOUNDARIES                     M37.6026
       IST = NONLAD( INL )                                                       
@@ -5814,7 +5814,7 @@ C     DETERMINE GAP STATUS FOR NEXT TIME STEP************************** M37.6050
  180  D6 = VNONL( INL )                                                 M37.6051
       IF( D6 .EQ. FLTINF )  GO  TO  196                                         
       IF( ILS .LT. 0 )  GO TO 190                                               
-      D5 = ABSZ( VOLTK( M2 ) )                                          M37.6054
+      D5 = DABS( VOLTK( M2 ) )                                          M37.6054
       IF( D5 .GT. D6 )  ILS = -ILS                                              
       IF( ITYP .EQ. 3  .AND. ILS .LT. 0 )                               M37.6056
      1 VNONL( INL ) = -( T + DELTAT )                                           
@@ -5931,7 +5931,7 @@ C     INTRINSIC  ABSZ                                                   M32.6463
       IF ( NTOT  .NE. 5 )   GO TO 8613                                  M35.5921
       IF ( IBR  .NE.  5 )   GO TO 8613                                  M14.2606
       D1 = (DELTAT - 1.0/10. ) * 100.                                   M14.2607
-      IF ( ABSZ(D1)  .GT.  TENM3 )   GO TO 8613                         M18. 837
+      IF ( DABS(D1)  .GT.  TENM3 )   GO TO 8613                         M18. 837
       IF ( VOLTBC(2)  .NE.  0.0 )   GO TO 2416                          M31.3592
       D1 = T - 0.25                                                     M12. 557
       VOLTBC(2)  =  100. - 100.*D1                                      M31.3593

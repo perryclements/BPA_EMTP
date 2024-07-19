@@ -275,12 +275,12 @@ CCCC 1            ' JBRNCH(NV) =',   NV, IBRNCH(NV), JBRNCH(NV)
      4 9X,  12H(IN SECONDS),  5X,  24H(0 IMPLIES INDEPENDENCE)   )      M33.1312
       N1 = 0                                                            M33.1313
       DO 1352  I=1, KSWTCH                                              M33.1314
-      IF ( ABSZ(ADELAY(I))  .NE.   44444. )   GO TO 1352                M33.1315
+      IF ( DABS(ADELAY(I))  .NE.   44444. )   GO TO 1352                M33.1315
       L = IABS( KMSWIT(I) )                                             M33.1316
       NDX1 = LSWTCH + I                                                 M33.1317
       M = IABS( KMSWIT(NDX1) )                                          M33.1318
       N1 = N1 + 1                                                       M33.1319
-      D1 = ABSZ( TOPEN(NDX1) )                                          M33.1320
+      D1 = DABS( TOPEN(NDX1) )                                          M33.1320
       WRITE (LUNIT6, 1346)  N1, I, BUS(L), BUS(M), CRIT(I), D1,         M33.1321
      1                      KDEPSW(I)                                   M33.1322
  1346 FORMAT ( 5X, 2I10,  2(4X, A6), 2F21.6, 6X, I10 )                  M33.1323
@@ -803,7 +803,7 @@ C     PARTITIONS OF SIZE  LIST 12:  (XMAX TMAX XMIN TMIN) .             M27.1322
       GO TO  8710                                                       M32.4867
  8695 IF (TCLOSE(I) .GT. 0.0 )  GO TO 8693                              M32.4868
       IF ( IABS( KPOS(I) ) .NE. 10 ) GO TO 8284                         M42.6664
-      IF ( ABSZ( E(K) - E(M) ) .LT. TOPEN(I) ) GO TO 8710               M42.6665
+      IF ( DABS( E(K) - E(M) ) .LT. TOPEN(I) ) GO TO 8710               M42.6665
  8284 IF ( KBASE .EQ. 2 )  GO TO 8702                                   M42.6666
       WRITE (LUNIT6, 8699 )  BUS(K), BUS(M),  TCLOSE(I)                 M32.4869
  8699 FORMAT ( 27H ***                       ,  15X,    33X,            M32.4870
@@ -934,7 +934,7 @@ C     PARTITIONS OF SIZE  LIST 12:  (XMAX TMAX XMIN TMIN) .             M27.1322
 C      IF (KODSEM(I) .NE. 0 .AND. IMODEL(I) .NE. -2)  GO TO 309         M31.3086
 C 309  IF (KODSEM(I) .NE. 0 .AND. IMODEL(I) .NE. -4)  GO TO 903         M43.2246
       IF (KODSEM(I) .NE. 0 .AND. IMODEL(I) .GE. 0)  GO TO 903           M31.3086
-      CK1 = ABSZ(CK(I))                                                 M28.4712
+      CK1 = DABS(CK(I))                                                 M28.4712
       A=1.0                                                             M28.4713
       IF(CI1.LT.0.) A=CK1                                               M28.4714
       IF( CK(I) .GE. 0.0 )  GO TO 25903                                 M28.4715

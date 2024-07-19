@@ -201,7 +201,7 @@ C     READ INPUT CARD USING CIMAGE                                      M20.4972
       RR(KI)=CII*AI-CR*AR                                                  15484
       CR=-CII*AR-CR*AI                                                     15485
       CII=CMAG/VTAP                                                        15486
-      IF ( CII  .GT.  ABSZ(CR)*EPSILN )   GO TO 65                      M20.4990
+      IF ( CII  .GT.  DABS(CR)*EPSILN )   GO TO 65                      M20.4990
    62 WRITE (LUNIT6, 61)  EPSILN, CII, CR                               M20.4991
    61 FORMAT ( /, 107H PROBLEM.  ----  ADMITTANCE MATRIX FOR TRANSFORMERM20.4992
      1 IS TOO CLOSE TO BEING SINGULAR TO BE INVERTIBLE.   HENCE    ,/,  M20.4993
@@ -346,7 +346,7 @@ C     READ INPUT CARD USING CIMAGE                                      M20.5044
       CII=(RSUM**2+XSUM**2)/PRATG                                          15565
       AR=RSUM/CII                                                          15566
       AI=-XSUM/CII                                                         15567
-      IF ( CMAG  .GT.  ABSZ(AI)*EPSILN )   GO TO 3926                   M20.5051
+      IF ( CMAG  .GT.  DABS(AI)*EPSILN )   GO TO 3926                   M20.5051
       CII = CMAG                                                        M20.5052
       CR = AI                                                           M20.5053
       GO TO 62                                                          M20.5054
@@ -753,7 +753,7 @@ C       character string  ANSI32(N14:32)  is to be displayed.           M42.8182
       ANSI32(30:32) = '0.0'                                                     
       N14 = 30                                                                  
       GO TO 4321                                                                
- 4118 D9 = ABSZ ( D8 )                                                          
+ 4118 D9 = DABS ( D8 )                                                          
       IF ( D8 .LT. 0.0 )  N15 = N15 - 1                                         
       N5 = 0                                                                    
       IF ( D9 .LT. 1.E6   .AND.                                                 
@@ -913,7 +913,7 @@ C                  DIMENSION  ADUM(5)                                   M15.1510
 C                  ENCODE (20, 5540, ADUM(1) )  X                       M15.1511
 C                  DECODE (20, 5540, ADUM(1) )  X                       M15.1512
 C             5540 FORMAT ( 1E20.5 )                                    M15.1513
-      A      = ABSZ(X)                                                  M18. 887
+      A      = DABS(X)                                                  M18. 887
       IF ( A  .EQ.  0.0 )   GO TO 1492                                  M15.1515
       I10    = ALOG1Z(A)                                                M18. 888
       A10    = 10.0 ** ( I10 - 5 )                                      M15.1517
@@ -1229,7 +1229,7 @@ C     END  OF  INPUT  DATA  PROCESSING *********************************M29.3767
       WRITE (LUNIT6, 862)                                               M32, 262
   862 FORMAT(45H ZERO SEQUENCE SHUNT RESISTANCE REDUCED TO BE,          M32, 263
      1 34H EQUAL TO POSITIVE SEQUENCE VALUE. )                          M32, 264
-  861 IF(ABSZ(GEXM).LT.EPSILN.OR.ABSZ(GEXS).LT.EPSILN) GO TO 852        M32, 265
+  861 IF(DABS(GEXM).LT.EPSILN.OR.DABS(GEXS).LT.EPSILN) GO TO 852        M32, 265
       GEXM = GEXS / GEXM                                                M29.3803
       GEXS = 1.0 / GEXS                                                 M29.3804
       GEXM = (GEXM - UNITY) * GEXS * AQ                                 M29.3805
@@ -1293,7 +1293,7 @@ C     END  OF  INPUT  DATA  PROCESSING *********************************M29.3767
       IF(J.EQ.0) GO TO 200                                              M29.3863
       H1 = ZS(IJ)                                                       M29.3864
       H11 = ZM(IJ)                                                      M29.3865
-      IF(ABSZ(H1).LT.EPSILN) GO TO 110                                  M29.3866
+      IF(DABS(H1).LT.EPSILN) GO TO 110                                  M29.3866
       ZPOS = H1 - H11                                                   M29.3867
       WW = 2.0 * H11                                                    M29.3868
       AZ = ZPOS / (H1 + WW)                                             M29.3869
@@ -1536,7 +1536,7 @@ C     GO TO 835   PACIFIC POWER: UNREACHABLE S.N. 839.  WSM.            M35.8999
       F = A**2 + B**2 - C                                               M29.4103
       DF =  2.0*A*( 2.0*X(1) -  2.0*ZHT) +  2.0* 2.0*A1*B               M29.4104
       DX = -F / DF                                                      M29.4105
-      IF(ABSZ(DX).LE.ERR) GO TO 1                                       M29.4106
+      IF(DABS(DX).LE.ERR) GO TO 1                                       M29.4106
       X(1) = A3 + DX                                                    M29.4107
       GO TO 2                                                           M29.4108
    10 KCODE = 5                                                         M29.4109

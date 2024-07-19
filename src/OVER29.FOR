@@ -318,7 +318,7 @@ C     CHECK FOR "BEGIN NEW DATA CASE" OR "BNDC" CARD:                   M32.6732
       IF ( NSTAT .LT. KSWTCH)  NTEMP = KSWTCH                           M32.6744
       NARRAY = IABS(NENERG) * (NTEMP + 1 ) * 2                          M32.6745
       IF ( AINCR .GE. 0.0 )  GO TO 6389                                 M32.6746
-      LIMINC = ABSZ(AINCR)                                              M32.6747
+      LIMINC = DABS(AINCR)                                              M32.6747
       GO TO 6399                                                        M32.6748
  6389 XMAXMX = 5.0 * XMAXMX                                             M32.6749
       LIMINC = XMAXMX/AINCR + 1.0                                       M13.3004
@@ -668,14 +668,14 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
  7660  DO  1653  J = 1, NUMNVO                                          M32.7001
       IF ( IBSOUT(J) .EQ. I )  KNTOUT = J                               M32.7002
  1653 CONTINUE                                                          M32.7003
-   40 VMAX = ABSZ ( ARRAY(KNTOUT) )                                     M32.7004
+   40 VMAX = DABS ( ARRAY(KNTOUT) )                                     M32.7004
       NUMSRT = NUMSRT + 1                                               M37.7940
       ITEMP(K) = KNTOUT                                                 M35.8645
       AINSAV = AINCR                                                    M32.7005
-      IF ( AINCR .LT. 0.)   VMIN = ABSZ(ARRAY(KNTOUT))                  M32.7006
+      IF ( AINCR .LT. 0.)   VMIN = DABS(ARRAY(KNTOUT))                  M32.7006
       N2END = KNTOUT + (NPNERG - 1) * NSTAT                             M32.7007
       DO 45  J = KNTOUT, N2END, NSTAT                                   M32.7008
-      ARRAY(J) = ABSZ( ARRAY(J) )                                       M28.6623
+      ARRAY(J) = DABS( ARRAY(J) )                                       M28.6623
       IF ( ARRAY(J) .GT. VMAX )  VMAX = ARRAY(J)                        M28.6624
       IF ( AINCR .GE. 0. )  GO TO 45                                    M32.7009
       IF ( ARRAY(J) .LT. VMIN )  VMIN = ARRAY(J)                        M32.7010
@@ -934,7 +934,7 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
       READ (LUNIT3) KLOAEP                                              M32.7082
   410 NSW = NSW + 1                                                     M13.3369
       IF (NSW .GT. KSWTCH)   GO TO 415                                  M13.3370
-      IF (ABSZ(AKEY(NSW))  .NE. 44444. )   GO TO 410                    M30.1091
+      IF (DABS(AKEY(NSW))  .NE. 44444. )   GO TO 410                    M30.1091
       NSSW = NSSW + 1                                                   M13.3372
       IF (KLOAEP .EQ. 0)   GO TO 412                                    M13.3373
       IF (KDEPSW(NSW) .EQ. 0)   GO TO 411                               M13.3374
@@ -1012,7 +1012,7 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
       CALL MOVE0  (KOUNT1(1), IN25)                                     M13.3406
       CALL MOVE0 (KOUNT2(1), IN25)                                      M13.3407
       CALL MOVE0  (KOUNT3(1), IN25)                                     M13.3408
-      SDT = ABSZ(TOPEN(I + LSWTCH))                                     M32.7104
+      SDT = DABS(TOPEN(I + LSWTCH))                                     M32.7104
       DELTSC = SDT/3.0                                                  M13.3410
       FCLOSC = NENERG * .13242/30                                       M13.3411
       DELTSU = SQRT3*SDT/12.0                                           M13.3412
@@ -1299,7 +1299,7 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
   904 ARRAY(N6) = TEMP                                                  M16.4360
   905 CONTINUE                                                          M13.3693
  1905 IF (IDIST .EQ. 0)   GO TO 900                                     M14.2623
-  901 ABC = ABSZ(TOPEN(I+LSWTCH)) * SQRT3                               M32.7144
+  901 ABC = DABS(TOPEN(I+LSWTCH)) * SQRT3                               M32.7144
       B = TSTAT(I) -ABC                                                 M13.3696
       C = TSTAT(I) + ABC                                                M13.3697
       GO TO 902                                                         M13.3698
@@ -1327,7 +1327,7 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
       IF (TOPEN(I +LSWTCH) .GT. 0.0)   GO TO 912                        M32.7147
       GO TO 929                                                         M13.3717
   912 Z = (ARRAY(JA) - TSTAT(I))/TOPEN(I+LSWTCH)                        M32.7148
-      AZ = ABSZ(Z)                                                      M18. 875
+      AZ = DABS(Z)                                                      M18. 875
       T = 1.0/(1.0 + .2316419 * AZ )                                    M13.3720
       D = .3989423 * EXPZ(-Z*Z/2.0)                                     M18. 876
       Y = 1.0 - D*T*((((1.330274 * T - 1.821256) * T + 1.781478) * T    M13.3722
@@ -1342,8 +1342,8 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
       Y = 1.0                                                           M13.3731
       GO TO 927                                                         M13.3732
   925 Y = (ARRAY(JA) - B)/(2 * ABC)                                     M13.3733
-  927 EI = ABSZ(Y - FI)                                                 M18. 877
-      ES = ABSZ(Y - FS)                                                 M18. 878
+  927 EI = DABS(Y - FI)                                                 M18. 877
+      ES = DABS(Y - FS)                                                 M18. 878
       IF (DN .LT. ES)   DN = ES                                         M14.2626
       IF (IL - NENERG)  906, 908, 928                                   M13.3737
   928 Z = DN * SQRTZ(TOTAL)                                             M18. 879
@@ -1763,8 +1763,8 @@ C     ENTER LOOP TO EVALUATE SUM OVER J OF Y(I,J)*V(J) FOR J .NE. I:    M32.7347
  5697 FORMAT ( 28H COMPLETE CORRECTION VECTOR:, 6E15.6 ,/, 1X, 8E15.6 ) M33.2153
       D4 = 0.0                                                                  
       DO 5706  J=1, NTOTSQ                                              M32.7440
-      IF ( ABSZ( RHS(J) ) .GT. D4 )                                             
-     1 D4 = ABSZ( RHS(J) )                                                      
+      IF ( DABS( RHS(J) ) .GT. D4 )                                             
+     1 D4 = DABS( RHS(J) )                                                      
  5706 SOLN(J) = SOLN(J) + RHS(J)                                                
       IF ( IPRSUP  .GE.  1 )                                            M32.7444
      1 WRITE (LUNIT6, 5714)  NITER, D4                                  M32.7445
@@ -1782,7 +1782,7 @@ C     ENTER LOOP TO EVALUATE SUM OVER J OF Y(I,J)*V(J) FOR J .NE. I:    M32.7347
      2         ,/,  26H   PEAK CORRECTION (ABS) =,   E15.6,             M33.2159
      3              33H   FOR ADMITTANCE LEVEL "SCALE" =,   F6.3 )      M33.2160
       GO TO 5778                                                                
- 5729 IF ( ABSZ( SCALE - 1.0 )  .GT.  EPSILN )   GO TO 5782             M34. 175
+ 5729 IF ( DABS( SCALE - 1.0 )  .GT.  EPSILN )   GO TO 5782             M34. 175
 C     PROBLEM IS SOLVED;  ONLY CONVERSION FROM "Y" TO "X" REMAINS:      M32.7461
       WRITE (LUNIT6, 5737)                                              M32.7462
  5737 FORMAT ( /, 44H FINAL GENERATOR EQUIVALENT IMPEDANCES, PLUS,      M33.2161

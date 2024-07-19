@@ -1832,8 +1832,8 @@ C   ******************** TEMPORARY DIAGNOSTIC ************              VAX.4317
       if ( iprsup .ge. 1 )                                              VAX.4376
      1 write(*,*) ' I, YS(I,I) =',  I, ys(i,i)                          VAX.4377
 cc  $$$$ protection ?? $$$$                                             VAX.4378
-C     IF((ABSZ(BB).LE.1.0E-18).OR.(ABSZ(AA).LE.1.0E-18))                VAX.4379
-      IF((ABSZ(BB).LE.1.0E-18) .AND. (ABSZ(AA).LE.1.0E-18))             VAX.4380
+C     IF((DABS(BB).LE.1.0E-18).OR.(DABS(AA).LE.1.0E-18))                VAX.4379
+      IF((DABS(BB).LE.1.0E-18) .AND. (DABS(AA).LE.1.0E-18))             VAX.4380
      1 GO TO 9801                                                       VAX.4381
       GO TO 9802                                                        VAX.4382
  9801 CONTINUE                                                          VAX.4383
@@ -2626,8 +2626,8 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       IF (I .GE. J)   GO TO 15                                          M16.6994
       V = DD(I) - DD(J)                                                 M16.6995
       R1 = H(I) - H(J)                                                  M16.6996
-      R2 = ABSZ ( H(I) + H(J) )                                         M31.7419
-      ANG(I,J) = ATANZ(ABSZ(V)/R2)                                      M18.1173
+      R2 = DABS ( H(I) + H(J) )                                         M31.7419
+      ANG(I,J) = ATANZ(DABS(V)/R2)                                      M18.1173
       ANG(J,I)=ANG(I,J)                                                 M16.6999
       V = V*V                                                           M16.7000
       R1 = R1 * R1                                                      M16.7001
@@ -2639,7 +2639,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       GO TO 20                                                          M16.7007
    15 IF (I .GT. J)   GO TO 30                                          M16.7008
       ANG(I,J) = 0.                                                     M16.7009
-      DIJ(I,J) = 2. * ABSZ ( H(I) )                                     M31.7420
+      DIJ(I,J) = 2. * DABS ( H(I) )                                     M31.7420
       DIR(I,J) = R                                                      M20.6633
    20 ZY(I,J) = ALOGZ( DIJ(I,J)/DIR(I,J) )                              M20.6634
       ZY(J,I)=ZY(I,J)                                                   M16.7013
@@ -2687,7 +2687,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       TH=ANG(I,J)                                                       M16.7034
       CALL ZEGEN(BE1,BE2,TH,W,XE,ISYST)                                 M16.7035
       GO TO 38                                                          M16.7036
-   37 D12 = ABSZ( DI(J) - DI(I) )                                       M18.1180
+   37 D12 = DABS( DI(J) - DI(I) )                                       M18.1180
       CALL ZEST ( HI(I), HI(J), D12, ROE, W, XE )                       M16.7038
    38 ZE(I,J) = XE                                                      M16.7039
       ZE(J,I)=XE                                                        M16.7040
@@ -3293,7 +3293,7 @@ C     NOW RESTORE  'YC'  TO ADMITTANCE IN  DO 4928  LOOP BELOW.         M18.1166
       ZERO = 0.0                                                        M16.7143
       CALL ZEGEN ( ZERO, B1, B2, W, XE, LL1)                            M16.7144
       GO TO 18                                                          M16.7145
-   15 D12 = ABSZ( DI(J) - DI(I) )                                       M18.1202
+   15 D12 = DABS( DI(J) - DI(I) )                                       M18.1202
       CALL ZEST (HI(I), HI(J), D12, ROE, W, XE )                        M16.7147
    18 ZE(I,J) = XE                                                      M16.7148
       ZE(J,I) = XE                                                      M16.7149
@@ -3688,7 +3688,7 @@ C     NON-64-BIT COMPLEX MATH REDEFINES TOLERANCE IN "SYSDEP":          M35.9708
      1 WRITE (LOGSIX, 3827)  L, IQ, KVALUE, D2, D1                      M23.6193
  3827 FORMAT (  42H DONE ANOTHER ITERATION.   L, IQ, KVALUE =,          M23.6194
      1  3I8,  10X,  8HD2, D1 =,  2E15.6  )                              M23.6195
-      IF (ABSZ(D2) .GT. D1)   GO TO 20                                  M18.1240
+      IF (DABS(D2) .GT. D1)   GO TO 20                                  M18.1240
    63 DO 65 I=1,N                                                       M28.7540
       A(I,L)=Q(I,IM)                                                    M16.7430
    65 AI(L,I)=Q(IM,I)                                                   M16.7431
@@ -3961,8 +3961,8 @@ CCCC  20 F(I,J) = CREAL1                                                M16.7582
       DO 50   I2 = K1, M                                                M16.7588
 CCCC     BX=CABSZ(F(I2,K1))                                             M18.1274
 CCCC     IF (BX .LE. D9)   GO TO 50                                     M16.7590
-      D18 = ABSZ ( FR(I2,K1) )                                          M43.4075
-      D19 = ABSZ ( FI(I2,K1) )                                          M43.4076
+      D18 = DABS ( FR(I2,K1) )                                          M43.4075
+      D19 = DABS ( FI(I2,K1) )                                          M43.4076
       IF ( D18 .LT. D19 ) D18 = D19                                     M43.4077
       IF ( D18 .LE. D9 )  GO TO 50                                      M43.4078
       D9 = D18                                                          M16.7591
