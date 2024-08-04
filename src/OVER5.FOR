@@ -3771,9 +3771,9 @@ C     CHECK FOR KEY WORD   'DELTA CONNECTION'  (OR  'DC' ).             M22.3092
       ISMDAT( I30+1 ) = IDELTA                                                  
       IF ( KOLBEG  .GT.  0 )   GO TO 7113                               M20.1425
       DECODE( 80, 5, ABUFF(1) )                                         M37.2668
-     1 ISMDAT( I30+11 ), ISMDAT( I30+12 ), ISMDAT( I30+13 ), NP,        M37.2669
+     1 ISMDAT( I30+11 ), ISMDAT( I30+12 ), ISMDAT( I30+13 ), ISU, NP,   M37.2669
      2 SM3, SM4, RMVA, RKV, AGLIN, DAB, DAC                             M37.2670
- 5    FORMAT( 3I2, I4, 7E10.6 )                                         M37.2671
+ 5    FORMAT( 3I2, I1, I3, 7E10.6 )                                     M37.2671
       GO TO 7114                                                        M20.1430
  7113 NFRFLD = 4                                                        M20.1431
       CALL FREFLD ( VOLTBC(1) )                                         M31. 885
@@ -4072,6 +4072,7 @@ C     READ INPUT CARD USING CIMAGE                                      M20.1606
  3653 FORMAT( 12H+  MASS CARD,   I2,   I2,   3E11.3)                    M20.1627
       IL1 = IB2 + MLOC                                                  M38.1497
       SHP(  IL1  ) = EXTRS                                              M38.1498
+      if (ISU .EQ. 1) BIN = 1
       SHP( IL1+NUMASK ) = HICO * BIN                                    M38.1499
       SHP( IL1+NUM2 ) = DSM * BDAM                                      M38.1500
       SHP( IL1+NUM3 ) = HSP * BDAM / TENM6                              M38.1501
