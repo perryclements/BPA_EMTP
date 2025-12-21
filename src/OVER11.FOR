@@ -470,7 +470,7 @@ C              MULTIPLE  PI  SECTION  CALCULATIONS                         10268
       IF ( KOL132  .EQ.  132 )                                          M32.3550
      1 WRITE (LUNIT6,8692) BUS(K), BUS(M), TCLOSE(I),                   M32.3551
      2     ENERGY(I), D4, D5, POWER, REACT                              M36.1404
- 8692 FORMAT (5X,2A10,3F18.8,F13.4,2F18.8 )                             M36.1405
+ 8692 FORMAT (5X,2A10,3F18.6,F13.4,2F18.6 )                             M36.1405
       IF ( KOL132  .EQ.  80 )                                           M32.3554
      1 WRITE (LUNIT6, 8693)  BUS(K), BUS(M), TCLOSE(I),                 M32.3555
      2                       ENERGY(I), D4, D5                          M32.3556
