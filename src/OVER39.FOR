@@ -1557,7 +1557,7 @@ C                                                                       M32.8779
       IF ( D78 .GT. 0.0 )  XMID = XBEG + D78/2  ! REALLY SMALL RANGE
       IF ( D78 .LT. 0.0 )  XMID = XEND - D78/2  ! CONSIDERATION,  THL
       GO TO 80                                     !  9/14/89
-   50 CALL SPLIT (XBEG,XEND, ONEHAV, XMID)                             
+   50 CALL SPLT1 (XBEG,XEND, ONEHAV, XMID)                             
    80 D1 = DABS( XEND - XMID)                                          
       IF ( D1 .LE. 0.001D0)  RETURN                                             
       IF ( IDEBUG .LT. 4 )  GO TO 2100                                  VAX.3418
@@ -1677,9 +1677,9 @@ C   ORDER OF SLOPE IN SEGMENT (CONSECUTIVE POLES OR ZEROES)             M32.8932
   110 XPEAK = AZEPO(INDEX2+1)                                           M32.8948
       REFA = YFUN39(XPEAK)                                              VAX.3426
       REFB = YFUN39(XL1)                                                VAX.3427
-      CALL SPLIT (XPEAK,XL1, ONEQTR, XBEG)                              M32.8949
+      CALL SPLT1 (XPEAK,XL1, ONEQTR, XBEG)                              M32.8949
       REFB = YFUN39(XR1)                                                VAX.3428
-      CALL SPLIT (XPEAK,XR1, ONEQTR, XEND)                              M32.8950
+      CALL SPLT1 (XPEAK,XR1, ONEQTR, XEND)                              M32.8950
       JN1 = DABS(ALPH1)+ONEHAV                                          M32.8951
       JN2 = DABS(ALPH2)+ONEHAV                                          M32.8952
       IF (JN1.GT.MDIMPZ.OR.JN2.GT.MDIMPZ) GO TO 2100                    M32.8953
@@ -2154,7 +2154,7 @@ C             TERMINATING CONDITIONS                                    M32.9406
   170 AMAGLG = HREFLG+AMAGLG/2.D0                                       M32.9507
       RETURN                                                            M32.9508
       END                                                               M32.9509
-      SUBROUTINE SPLIT (XBEG,XEND,YCUTPU,XCUT)                          M32.9510
+      SUBROUTINE SPLT1 (XBEG,XEND,YCUTPU,XCUT)                          M32.9510
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
       INCLUDE  'LABL39.fd'                                           
