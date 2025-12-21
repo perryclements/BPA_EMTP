@@ -1689,33 +1689,61 @@ C     END       OF ASSIGNMENT OF RANDOM NUMBERS TO ARRAY  'A' .         M27. 504
       SANDNM = A(L)                                                     M27. 517
       RETURN                                                            M27. 518
       END                                                               M27. 519
-      SUBROUTINE  MULT(A,X,Y,N,ICHECK)                                  M42. 783
-      IMPLICIT REAL*8 (A-H, O-Z) ,
-     1      INTEGER*4 (I-N)
-C)    SUBROUTINE  'MULT'  IS USED TO POST-MULTIPLY A SYMMETRIC MATRIX   M15. 333
-C)    BY A VECTOR.                                                      M15. 334
-C)    A=MATRIX,X AND Y=VECTORS.IF ICHECK=0   THEN  Y=A*X                M15. 335
-C)    N=SIZE OF MATRIX.        IF ICHECK=NEG.THEN  Y=A*X-Y              M15. 336
-C)                             IF ICHECK=POS.THEN  Y=A*X+Y.             M15. 337
-C)    MATRIX A IS REAL, SYMMETRIC AND STORED AS UPPER TRIANGULAR MATRIX M15. 338
-C)    IN ONE-DIMENSIONAL ARRAY (1 ELEMENT FOR FIRST COLUMN, 2 FOR SECONDM15. 339
-C)    COLUMN ETC.). Y MUST NOT BE IDENTICAL WITH X.                     M15. 340
-      DIMENSION A(1), X(1), Y(1)                                        M42. 784
-      II=0                                                              M42. 785
-      K=0                                                               M42. 786
-    1 K=K+1                                                             M42. 787
-      IF(K.GT.N) RETURN                                                 M42. 788
-      XX=X(K)                                                           M42. 789
-      YY=Y(K)                                                           M42. 790
-      IF(ICHECK.EQ.0) YY=0.                                             M42. 791
-      IF(ICHECK.LT.0) YY=-YY                                            M42. 792
-      DO 2 I=1,K                                                        M42. 793
-      II=II+1                                                           M42. 794
-      Y(I)=Y(I)+A(II)*XX                                                M42. 795
-    2 YY=YY+A(II)*X(I)                                                  M42. 796
-      Y(K)=YY                                                           M42. 797
-      GO TO 1                                                           M42. 798
-      END                                                               M42. 799
+	SUBROUTINE MULT(A, X, Y, N, ICHECK)
+		IMPLICIT NONE
+C)    SUBROUTINE  'MULT'  IS USED TO POST-MULTIPLY A SYMMETRIC MATRIX   
+C)    BY A VECTOR.                                                      
+C)    A=MATRIX,X AND Y=VECTORS.IF ICHECK=0   THEN  Y=A*X                
+C)    N=SIZE OF MATRIX.        IF ICHECK=NEG.THEN  Y=A*X-Y              
+C)                             IF ICHECK=POS.THEN  Y=A*X+Y.             
+C)    MATRIX A IS REAL, SYMMETRIC AND STORED AS UPPER TRIANGULAR MATRIX 
+C)    IN ONE-DIMENSIONAL ARRAY (1 ELEMENT FOR FIRST COLUMN, 2 FOR SECOND
+C)    COLUMN ETC.). Y MUST NOT BE IDENTICAL WITH X.                     
+		! Arguments
+		INTEGER, INTENT(IN) :: N, ICHECK
+		REAL(8), INTENT(IN) :: A(*), X(*)
+		REAL(8), INTENT(INOUT) :: Y(*)
+
+		! Local Variables
+		INTEGER :: I, K, II
+		REAL(8) :: XX, YY
+
+		! Initialize A index
+		II = 0
+
+		! Loop over columns (K)
+		DO K = 1, N
+			XX = X(K)
+		
+			! Handle ICHECK logic for Y(K) initialization
+			IF (ICHECK == 0) THEN
+				YY = 0.0D0
+			ELSE IF (ICHECK < 0) THEN
+				YY = -Y(K)
+			ELSE
+				YY = Y(K)
+			END IF
+
+			! Loop over rows (I) up to diagonal
+			DO I = 1, K
+				II = II + 1 ! Advances linearly through packed A
+			
+				! Update Y(I) using symmetry: Y_i += A_ik * X_k
+				! We skip this update for I=K to avoid double counting or overwriting
+				! (Though the original code did it, it was overwritten by Y(K)=YY anyway)
+				IF (I < K) THEN
+					Y(I) = Y(I) + A(II) * XX
+				END IF
+			
+				! Accumulate dot product for Y(K): Sum(A_ki * X_i)
+				YY = YY + A(II) * X(I)
+			END DO
+
+			! Store the result for the K-th element
+			Y(K) = YY
+		END DO
+
+	END SUBROUTINE MULT
 
 !! dummy routines
       subroutine plot(x,y,i)
