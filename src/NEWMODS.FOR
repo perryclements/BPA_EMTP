@@ -248,7 +248,7 @@
       IF ( NCHAIN  .GE.  29 )   GO TO 2900                                      
       LSIZE( 1)  =    3002                                                      
       LSIZE( 2)  =    3000                                                      
-      LSIZE( 3)  =   10000                                                      
+      LSIZE( 3)  =   30000                                                      
       LSIZE( 4)  =     100                                                      
       LSIZE( 5)  =   20000                                                      
       LSIZE( 6)  =    1200                                                      
@@ -262,9 +262,9 @@
       LSIZE(14)  =     460                                                      
       LSIZE(15)  =      90                                                      
       LSIZE(16)  =      84                                                      
-      LSIZE(17)  =       4                                                      
+      LSIZE(17)  =      16                                                      
       LSIZE(18)  =     254                                                      
-      LSIZE(19)  =  150000                                                      
+      LSIZE(19)  =  300000                                                      
       LSIZE(20)  =  100000                                                      
       LSIZE(21)  =    3000                                                      
       LSIZE(22)  =   50000                                                      
