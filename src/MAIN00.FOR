@@ -1141,23 +1141,26 @@ C     IF  CHARACTER*51 KUNIT6,  ACTIVE MODULE NEEDED TO FLUSH           M35. 273
 C     ABUFF AND KUNIT6 AS 132-COLUMN INTERPRETED DATA CARD LINE.        M35. 274
       RETURN                                                            M35. 275
       END                                                               M35. 276
-      SUBROUTINE MOVER( A, B, N )                                       M40.  95
-      IMPLICIT REAL*8 (A-H, O-Z) ,
-     1      INTEGER*4 (I-N)
-C)    SUBROUTINE  MOVER  (WITH ENTRY POINT MOVER0) IS USED FOR BLOCK    M15. 297
-C)    TRANSFERS BETWEEN CONTIGUOUS CELLS OF CORE STORAGE.   'N'  IS THE M15. 298
-C)    NUMBER OF WORDS TO BE TRANSFERED.                                 M15. 299
-C)         1.  USING 'MOVER', THE TRANSFER IS FROM  A(J)  TO  B(J),     M15. 300
-C)             FOR  J=1, N.                                             M15. 301
-C)         2.  USING  'MOVER0',  A(1)  IS COPIED INTO ALL  N  CELLS     M15. 302
-C)             OF ARRAY  'B'.   FOR ZEROING ARRAY  'B' ,  THE SUBROUTINEM15. 303
-C)             CALL IS MADE WITH THE FIRST ARGUMENT EXPLICITELY         M15. 304
-C)             PUNCHED AS ZERO.                                         M15. 305
-      DIMENSION  A(1), B(1)                                             M40.  96
-      DO 1000  I=1, N                                                   M40.  97
- 1000 B(I) = A(I)                                                       M40.  98
-      RETURN                                                            M40.  99
-      END                                                               M40. 100
+	SUBROUTINE MOVER(A, B, N)
+          !Move N REAL values form A() to B()
+		IMPLICIT NONE
+C)    SUBROUTINE  MOVERIS USED FOR BLOCK TRANSFERS BETWEEN CONTIGUOUS
+C)    CELLS OF CORE STORAGE.   'N'  IS THE NUMBER OF WORDS TO BE TRANSFERED.                                 
+C)    USING 'MOVER', THE TRANSFER IS FROM  A(J)  TO  B(J), 
+C)             FOR  J=1, N.                                             
+     		! Declare arguments
+		INTEGER, INTENT(IN) :: N
+	
+		! REAL(8) is the modern portable equivalent of REAL*8
+		! DIMENSION(*) tells the compiler these are assumed-size arrays
+		REAL(8), INTENT(IN)  :: A(*)
+		REAL(8), INTENT(OUT) :: B(*)
+
+		! Array Slicing tells the compiler to copy the range 1 to N at once.
+		B(1:N) = A(1:N)
+
+          END SUBROUTINE MOVER
+          
       SUBROUTINE MOVER0 ( B, N )                                        M40. 101
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
