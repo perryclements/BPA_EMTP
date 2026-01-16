@@ -872,8 +872,8 @@ C     SUBSTITUTION.                                                     M19. 211
       ENTRY ALOGZ  (X)                                                  M24. 190
       ALOGZ = DLOG(X)                                                   M24. 191
       RETURN                                                            M24. 192
-      ENTRY ALOG1Z (X)                                                  M24. 193
-      ALOG1Z = DLOG10(X)                                                M24. 194
+C       ENTRY ALOG1Z (X)                                                  M24. 193
+C       ALOG1Z = DLOG10(X)                                                M24. 194
       RETURN                                                            M24. 195
       ENTRY ASINZ  (X)                                                  M24. 196
       ASINZ = DASIN(X)                                                  M24. 197

@@ -922,7 +922,7 @@ C     ------  OLD TACS PSEUDO-FORTRAN "VARIABLE"  ------                M28. 350
       GO TO 100                                                         M14. 329
   122 B = ALOGZ( B)                                                     M18. 235
       GO TO 100                                                         M14. 331
-  123 B = ALOG1Z( B)                                                    M18. 236
+  123 B = DLOG10( B)                                                    M18. 236
       GO TO 100                                                         M14. 333
   124 B = SQRTZ( B)                                                     M18. 237
       GO TO 100                                                         M14. 335
@@ -980,7 +980,7 @@ C     ------  OLD TACS PSEUDO-FORTRAN "VARIABLE"  ------                M28. 350
       GO TO 20                                                          M14. 368
   500 IF ( D7 .EQ. 0.0 )  GO TO 510                                     M23. 188
       IF ( D8 .EQ. 0.0 )  GO TO 520                                     M23. 189
-      N = ALOG1Z( DABS(D7)) - ALOG1Z( DABS(D8))                         M23. 190
+      N = DLOG10( DABS(D7)) - DLOG10( DABS(D8))                         M23. 190
       IF ( N  .LT. -IUTY(KIUTY+11) )  GO TO 510                         M39. 115
       IF ( N  .GT.  IUTY(KIUTY+11) )  GO TO 520                         M39. 116
       DIV = D7 / D8                                                     M23. 191

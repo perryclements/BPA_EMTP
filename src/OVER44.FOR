@@ -543,7 +543,7 @@ C     SEGMENTED, 1, VAX E/T CAN SKIP TRANSLATION OF REWIND:             M29.4180
       IF ( MTRNSP .EQ. 1  .OR.  MSPEDB .EQ. 1 )  IMODAL = 0             M44. 842
       IF ( KEXACT .NE. 88333 )  GO TO 3168
       FREQ = FMINFS
-      IK = ALOG1Z ( FMAXFS / FMINFS ) + EPSILN
+      IK = DLOG10 ( FMAXFS / FMINFS ) + EPSILN
       IPS = VALU14 / ALOGZ(-DELFFS)  + EPSILN
       DISTSV = DIST
       GO TO 217
@@ -2186,7 +2186,7 @@ C      write(*,*)(ER(i), i=1,m)                                         M43.3686
 C      write(*,*)(EI(i), i=1,m)                                         M43.3687
       GO TO 7072                                                        M43.3688
  7012 KTHL=1                                                            M43.3689
-      PING(KTHL)=ALOG1Z(FREQ)                                           M43.3690
+      PING(KTHL)=DLOG10(FREQ)                                           M43.3690
       D55 = 1.0 / FREQ                                                  M43.3691
       D56 = 1.0 / SQRTZ( FREQ )                                         M43.3692
       DO 5600 I=1,M                                                     M43.3693

@@ -253,7 +253,7 @@ C   === MISCELLANEOUS INITIALIZATIONS ===                               M32.7789
 C   == FIXED PARAMETERS ==                                              M32.7802
 C    SEPARATION BETWEEN CONSECUTIVE POLES OR ZEROES (.1%)               M32.7803
       D13 = 1.0 + TENM3                                                 M43.2917
-      DEMINP = ALOG1Z ( D13 )                                           M32.7806
+      DEMINP = DLOG10 ( D13 )                                           M32.7806
 C    INITIAL SEPARATION FROM HORIZONTAL LEVEL (1.%)                     M32.7807
       CLEAR = TENM3 * 10.                                               M43.2918
 C   == PREPARE IMAGES OF PUNCH FILE ==                                  M32.7810
@@ -292,9 +292,9 @@ C                                                                       M32.7833
 C             MODES FITTING LOOP                                        M32.7834
 C                                                                       M32.7835
  8777 D13 = 1.005D0                                                    
-      D1LIM = ALOG1Z ( D13 )                                               
+      D1LIM = DLOG10 ( D13 )                                               
       D13 = 1.0025D0                                                    
-      D2LIM = ALOG1Z ( D13 )                                             
+      D2LIM = DLOG10 ( D13 )                                             
       DO 3300 IMODE = 1,NMODE                                           M32.7836
       REWIND LUNIT9                                                     M43.2919
 C  ??? DUMMY READ TO SKIP HEADER ???                                    M43.2920
@@ -492,8 +492,8 @@ C  ### EVALUATION OF THE PROPAGATION FUNCTION A1 ###                    M32.7965
       WRITE(LUNIT6,7039) FDAT,D3,D4,ADAT,D5,FDAT                       
  7039 FORMAT(1X,6D11.4)                                                 
  3120 D11 = FDAT/TWOPI                                                  M32.7983
-      XDAT(IPOINT) = ALOG1Z(D11)                                        M32.7984
-      YDAT(IPOINT) = ALOG1Z(ADAT)                                       M32.7985
+      XDAT(IPOINT) = DLOG10(D11)                                        M32.7984
+      YDAT(IPOINT) = DLOG10(ADAT)                                       M32.7985
       APHDAT(IPOINT) = PHDAT                                            M32.7986
  3100 CONTINUE                                                          M32.7987
       N9 = .75 * NPOINT                                                 M43.3027
@@ -598,7 +598,7 @@ C   == PARAMETERS FOR LEAST SQUARES ERROR CHECKING ==                   M32.8080
       D3 = .001D0                                                       M32.8087
       D4 = REFB - D1                                                    M43.3038
       D5 = 10.D0 ** D4                                                  M43.3039
-      YCUT = D1 + ALOG1Z( UNITY+D3*(D5-UNITY) )                         M43.3040
+      YCUT = D1 + DLOG10( UNITY+D3*(D5-UNITY) )                         M43.3040
       YCUTPU = (YCUT-D1)/(REFB-D1)                                      M43.3041
       REFA = YFUN39(XBEGR)                                              M43.3042
       CALL SPLIT(XBEGR,XENDR,YCUTPU,XBEGTL)                             M32.8092
@@ -609,7 +609,7 @@ C   == PARAMETERS FOR LEAST SQUARES ERROR CHECKING ==                   M32.8080
       IF (ICURVE.EQ.2 .AND. NFITMX .EQ. 0) D3 = .25D0                   M44. 800
       D4 = REFB - D1                                                    M43.3044
       D5 = 10.D0 ** D4                                                  M43.3045
-      YCUT = D1 + ALOG1Z( UNITY+D3*(D5-UNITY) )                         M43.3046
+      YCUT = D1 + DLOG10( UNITY+D3*(D5-UNITY) )                         M43.3046
       YCUTPU = (YCUT-D1)/(REFB-D1)                                      M43.3047
       REFA = YFUN39(XBEGR)                                              M43.3048
       CALL SPLIT(XBEGR,XENDR,YCUTPU,XENDTL)                             M32.8102
@@ -690,7 +690,7 @@ CCC     1 IZONE, ICHKRA, XMIDR, XENDR                                   M43.3062
       IF (TOLERA.LT.TOLMIN) TOLERA = TOLMIN                             M32.8162
       TOLERA = TOLFAC*TOLERA                                            M32.8163
       D13 = 1.0 + TOLERA / 100.                                         M32.8164
-      TOLERA = ALOG1Z ( D13 )                                           M32.8165
+      TOLERA = DLOG10 ( D13 )                                           M32.8165
       IF (IDEBUG.LT.3) GO TO 315                                        M32.8166
       D1 = 100.*(10.**ERYMAX-1.)                                        M32.8167
       D2 = 100.*(10.**TOLERA-1.)                                        M32.8168
@@ -994,11 +994,11 @@ C                                                                       M32.8441
       IF (NZERO.EQ.0) GO TO 725                                         M32.8450
       DO 720 J=1,NZERO                                                  M32.8451
   720 AMAGP = AMAGP*(FCZ(J)**2+FREQ2)/(FCP(J)**2+FREQ2)                 M32.8452
-  725 AMAGLG = ALOG1Z(AMAGP)                                            M32.8453
+  725 AMAGLG = DLOG10(AMAGP)                                            M32.8453
       IF (IFTYPE.EQ.1) GO TO 740                                        M32.8454
       J1 = NZERO+1                                                      M32.8455
       DO 730 J=J1,NPOLE                                                 M32.8456
-  730 AMAGLG = AMAGLG-ALOG1Z(FCP(J)**2+FREQ2)                           M32.8457
+  730 AMAGLG = AMAGLG-DLOG10(FCP(J)**2+FREQ2)                           M32.8457
   740 AMAGLG = HREFLG+AMAGLG/2.D0                                       M32.8458
       D1 = AMAGLG-YFUN39(X)                                             M33.2255
       IF (X.GT.1.60D0.AND.X.LT.1.956D0) D1 = 3.D0*D1                    M32.8460
@@ -1158,11 +1158,11 @@ C                                                                       M32.8575
       AMAGP = AMAGP*(FCZR(J)**2+FREQ2)/(FCPR(J)**2+FREQ2)               M32.8607
       PHP = PHP+ATAN2Z(FREQ,FCZR(J))-ATAN2Z(FREQ,FCPR(J))               M32.8608
   820 CONTINUE                                                          M32.8609
-  825 AMAGLG = ALOG1Z(AMAGP)                                            M32.8610
+  825 AMAGLG = DLOG10(AMAGP)                                            M32.8610
       IF (IFTYPE.EQ.1) GO TO 840                                        M32.8611
       J1 = NZEROR+1                                                     M32.8612
       DO 830 J=J1,NPOLER                                                M32.8613
-      AMAGLG = AMAGLG-ALOG1Z(FCPR(J)**2+FREQ2)                          M32.8614
+      AMAGLG = AMAGLG-DLOG10(FCPR(J)**2+FREQ2)                          M32.8614
       PHP = PHP-ATAN2Z(FREQ,FCPR(J))                                    M32.8615
   830 CONTINUE                                                          M32.8616
   840 AMAGLG = HRFLGR+AMAGLG/2.D0                                       M32.8617
@@ -1202,12 +1202,12 @@ C                                                                       M32.8642
       D3 = DABS(D1)                                                     M32.8652
       D4 = DABS(D2)                                                     M32.8653
       SIGN = SIGN*(D1/D3)*(D2/D4)                                       M32.8654
-      RESILG = RESILG+ALOG1Z(D3)-ALOG1Z(D4)                             M32.8655
+      RESILG = RESILG+DLOG10(D3)-DLOG10(D4)                             M32.8655
       GO TO 860                                                         M32.8656
   865 D1 = S+FCZR(J)                                                    M32.8657
       D3 = DABS(D1)                                                     M32.8658
       SIGN = SIGN*(D1/D3)                                               M32.8659
-      RESILG = RESILG+ALOG1Z(D3)                                        M32.8660
+      RESILG = RESILG+DLOG10(D3)                                        M32.8660
   860 CONTINUE                                                          M32.8661
       IF (IFTYPE.EQ.1) GO TO 870                                        M32.8662
   875 J1 = NZEROR+1                                                     M32.8663
@@ -1216,7 +1216,7 @@ C                                                                       M32.8642
       D2 = S+FCPR(J)                                                    M32.8666
       D4 = DABS(D2)                                                     M32.8667
       SIGN = SIGN*(D2/D4)                                               M32.8668
-      RESILG = RESILG-ALOG1Z(D4)                                        M32.8669
+      RESILG = RESILG-DLOG10(D4)                                        M32.8669
   880 CONTINUE                                                          M32.8670
   870 RESID = (10.D0**RESILG)*SIGN                                      M32.8671
   890 AKFRAC(IFRAC) = TWOPI*RESID                                       M32.8672
@@ -2102,7 +2102,7 @@ C             TERMINATING CONDITIONS                                    M32.9406
       HREF = HREF*FPOLE/FZERO                                           M32.9456
   130 CONTINUE                                                          M32.9457
   100 CONTINUE                                                          M32.9458
-  180 HREFLG = ALOG1Z(HREF)                                             M32.9459
+  180 HREFLG = DLOG10(HREF)                                             M32.9459
       IF (IFTYPE.EQ.1) GO TO 170                                        M32.9460
       ID = INDXV(NTOTRA)                                                M32.9461
       ALPHA = AZEPO(ID+2)                                               M32.9462
@@ -2110,7 +2110,7 @@ C             TERMINATING CONDITIONS                                    M32.9406
       INDEXP = ID+2                                                     M32.9464
       DO 140 J=1,JN                                                     M32.9465
       FPOLE = AZEPO(INDEXP+J)                                           M32.9466
-      HREFLG = HREFLG+ALOG1Z(FPOLE)                                     M32.9467
+      HREFLG = HREFLG+DLOG10(FPOLE)                                     M32.9467
   140 CONTINUE                                                          M32.9468
   170 HREFLG = HREFLG+YFUN39(XREF)                                      M33.2337
       RETURN                                                            M32.9470
@@ -2142,14 +2142,14 @@ C             TERMINATING CONDITIONS                                    M32.9406
       AMAGP = AMAGP*(FZERO**2+FREQ2)/(FPOLE**2+FREQ2)                   M32.9494
   130 CONTINUE                                                          M32.9495
   100 CONTINUE                                                          M32.9496
-  180 AMAGLG = ALOG1Z(AMAGP)                                            M32.9497
+  180 AMAGLG = DLOG10(AMAGP)                                            M32.9497
       IF (IFTYPE.EQ.1) GO TO 170                                        M32.9498
       ID = INDXV(NTOTRA) + 2                                            M39.3380
       ALPHA = AZEPO( ID )                                               M39.3381
       JN = -ALPHA+ONEHAV                                                M32.9501
       DO 140 J=1,JN                                                     M32.9503
       FPOLE = AZEPO( ID+J )                                             M39.3382
-      AMAGLG = AMAGLG-ALOG1Z(FPOLE**2+FREQ2)                            M32.9505
+      AMAGLG = AMAGLG-DLOG10(FPOLE**2+FREQ2)                            M32.9505
   140 CONTINUE                                                          M32.9506
   170 AMAGLG = HREFLG+AMAGLG/2.D0                                       M32.9507
       RETURN                                                            M32.9508
@@ -2308,11 +2308,11 @@ C             TERMINATING CONDITIONS                                    M32.9406
       DO 820 J=1,NZEROR                                                 M32.9637
       AMAGP = AMAGP*(FCZR(J)**2+FREQ2)/(FCPR(J)**2+FREQ2)               M32.9638
   820 CONTINUE                                                          M32.9639
-  825 AMAGLG = ALOG1Z(AMAGP)                                            M32.9640
+  825 AMAGLG = DLOG10(AMAGP)                                            M32.9640
       IF (IFTYPE.EQ.1) GO TO 840                                        M32.9641
       J1 = NZEROR+1                                                     M32.9642
       DO 830 J=J1,NPOLER                                                M32.9643
-      AMAGLG = AMAGLG-ALOG1Z(FCPR(J)**2+FREQ2)                          M32.9644
+      AMAGLG = AMAGLG-DLOG10(FCPR(J)**2+FREQ2)                          M32.9644
   830 CONTINUE                                                          M32.9645
   840 AMAGLG = HRFLGR+AMAGLG/2.D0                                       M32.9646
       AX = 10.D0**YFUN39(X)                                             M33.2352
@@ -2406,7 +2406,7 @@ C     BEGIN CODE FOR MISCELLANEOUS PARAM. OF  ZC  FITTING               M32.9725
       IF (EPSTOL.EQ.0) EPSTOL = .3D0                                    M32.9730
       D1 = EPSTOL                                                       M32.9731
       D13 = 1.0 + EPSTOL / 100.                                         M32.9732
-      EPSTOL = ALOG1Z ( D13 )**2                                        M32.9733
+      EPSTOL = DLOG10 ( D13 )**2                                        M32.9733
       IF ( NORMAX  .LE.  0 )   NORMAX  = 30                             M32.9734
       IF ( KDEFLT  .EQ.  0 )                                            M32.9735
      1 WRITE (KUNIT6, 4082)  NEXMIS,D1,NORMAX,IECODE,                   M35.8954
@@ -2422,7 +2422,7 @@ C     BEGIN CODE FOR MISCELLANEOUS PARAM. OF A1 FITTING                 M32.9740
       IF (EPSTOL.EQ.0) EPSTOL = .3D0                                    M32.9745
       D1 = EPSTOL                                                       M32.9746
       D13 = 1.0 + EPSTOL / 100.                                         M32.9747
-      EPSTOL = ALOG1Z ( D13 )**2                                        M32.9748
+      EPSTOL = DLOG10 ( D13 )**2                                        M32.9748
       IF ( NORMAX .LE. 0 )   NORMAX  = 30                               M32.9749
       IF (AMINA1.EQ.0.) AMINA1 = .05D0                                  M32.9750
       IF ( KDEFLT  .EQ.  0 )                                            M32.9751

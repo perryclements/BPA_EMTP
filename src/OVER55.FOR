@@ -1201,7 +1201,7 @@ C     READ INPUT CARD USING CIMAGE                                         18086
 C     FIND RANDOM INTEGER  'N1'  BETWEEN ZERO AND 999.                  M23.6490
       CALL RUNTYM ( D11, D12 )                                          M23.6491
       SEED = SEEDY( TCLOCK(1) )  +  1000. * ( D11 + D12 )               M23.6492
-      N13 = ALOG1Z(SEED)  +  EPSILN                                     M23.6493
+      N13 = DLOG10(SEED)  +  EPSILN                                     M23.6493
       N13 = N13 - 2                                                     M23.6494
       SEED = SEED / 10.**N13                                            M23.6495
       N1 = SEED                                                         M23.6496

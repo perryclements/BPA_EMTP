@@ -1736,7 +1736,7 @@ C     $$ SPECIAL REQUEST-WORD NO. 35.  'STATISTICS OUTPUT SALVAGE'      M28.1661
 C     FIND RANDOM INTEGER  'JFLSOS'  BETWEEN ZERO AND 999.              M28.1670
       CALL RUNTYM ( D1, D2 )                                            M28.1671
       SEED = SEEDY( TCLOCK(1) )  +  1000. * ( D1 + D2 )                 M28.1672
-      N13 = ALOG1Z(SEED)  +  EPSILN                                     M28.1673
+      N13 = DLOG10(SEED)  +  EPSILN                                     M28.1673
       N13 = N13 - 2                                                     M28.1674
       SEED = SEED / 10.**N13                                            M28.1675
       JFLSOS = SEED                                                     M28.1676
@@ -2354,7 +2354,7 @@ C     WRITE (*,*)  ' Exit "NMINCR".   N12 =',  N12,  '   TEXTA =', TEXTAM40. 464
       IUTY(KIUTY+2) = NUK                                               M42.1419
       IUTY(KIUTY+3) = 0                                                 M42.1420
       IF (PU .LE. 0.) IUTY(KIUTY+3) = NUK                               M42.1421
- 4499 D1 = ALOG1Z(FLTINF)                                               M42.1422
+ 4499 D1 = DLOG10(FLTINF)                                               M42.1422
       IUTY(KIUTY+11) = D1 + 0.5                                         M39. 435
 C                                                        $$$  INPUT  $$$M13. 364
       LBSTAC  =  LOCF( ISMTAC(1) )     -     LOCF( ETAC(1) )            M18. 246

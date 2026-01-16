@@ -430,7 +430,7 @@ C     CHECK FOR "BEGIN NEW DATA CASE" OR "BNDC" CARD:                   M32.6732
       ICONT = 0                                                         M38.5428
       N22 = 0                                                           VAX.2987
       N9 = NV + 1                                                       M32.6791
-      DD1 = ALOG1Z(FLTINF)                                              M39.3289
+      DD1 = DLOG10(FLTINF)                                              M39.3289
       INFEXP = DD1 + 0.5                                                M39.3290
       IF (ISW .EQ. 4444)  GO TO 399                                     M14.2610
       KNTOUT = 0                                                        M13.3066
@@ -1355,7 +1355,7 @@ CC    K1 = K * 2 + ( ICONT - 2 )                                        VAX.3002
       GO TO 950                                                         M13.3741
     2 IF ( Z .GE. 1.0 )   GO TO 6                                       M13.3742
       C1 = EXPZ(-1.233701/Z**2)                                         M18. 880
-      N1 = ALOG1Z(C1) * 32.                                             M19.2118
+      N1 = DLOG10(C1) * 32.                                             M19.2118
       IF (-N1 .LT. INFEXP)   GO TO 1928                                 M19.2119
       C8 = 0.0                                                          M14.2629
       GO TO 5                                                           M14.2630

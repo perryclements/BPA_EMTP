@@ -1687,7 +1687,7 @@ C       IF (IPRINT .GT. 1 )  GO TO 600                                  M43.4063
  1960 CONTINUE                                                          M35.9555
       IF (NTOL.EQ.0 .OR. LASTOV .NE. 39) GO TO 5602                             
       KTHL=1                                                                    
-      PING(KTHL)=ALOG1Z(W/TWOPI)                                        VAX.4234
+      PING(KTHL)=DLOG10(W/TWOPI)                                        VAX.4234
       D55 = 1.0 /(W/TWOPI)                                              VAX.4235
       D56 = 1.0 / SQRTZ( W/TWOPI )                                      VAX.4236
       DO 5600 I=1,NCONPW                                                VAX.4237
@@ -2443,7 +2443,7 @@ CCC      write(*,*) 'Done with UNWIND '                                 VAX.4772
   125 FORMAT(/, 10X, 25HRESISTANCE AND INDUCTANCE)                      M18.1140
 C         Begin code associated with [Z] dump onto unit-34 plot file    VAX.4780
 CCCC      K = 1                                                         VAX.4781
-CCCC      SING(K) = ALOG1Z ( W / TWOPI )                                VAX.4782
+CCCC      SING(K) = DLOG10 ( W / TWOPI )                                VAX.4782
       DO 140   I=1, NX                                                  M31.7408
       DO 140   J=1, NX                                                  M31.7409
       D1 = REALZ(ZC(I,J) )                                              M19.3405

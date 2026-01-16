@@ -731,7 +731,7 @@ C     READ INPUT CARD USING CIMAGE.                                        10437
      1 16H     KNT  KCONST,  9X,  6HFMINFS,  9X,  6HDELFFS,             M20.2311
      2 9X,  6HFMAXFS  ,/,   35X,  2I8,  3E15.6  )                       M20.2312
       D4 = FMINFS                                                       M20.2313
-      IF ( DELFFS  .LT.  0 )   D4 = ALOG1Z(D4)                          M20.2314
+      IF ( DELFFS  .LT.  0 )   D4 = DLOG10(D4)                          M20.2314
       IF ( KNT  .GT.  1 .OR. KEXACT .EQ. 88333 )   GO TO 7473       
       WRITE (LUNIT6, 7467)                                              M20.2316
  7467 FORMAT ( /, 106H THE   'FREQUENCY SCAN'   OUTPUT VECTOR HAS THE FOM20.2317

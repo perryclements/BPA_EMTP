@@ -542,7 +542,7 @@ C     DEFINE CONSTANTS************************************************* M37.8047
       MAXEXP = 100                                                              
       NBRAN = 60                                                                
       DERLIM = .05                                                              
-      AINF = ALOG1Z( FLTINF )                                                   
+      AINF = DLOG10( FLTINF )                                                   
       JCASE = 0                                                         M27.3465
  1200 ICAR = 0                                                          M37.8051
       NDAT = 0                                                          M37.8052
@@ -656,11 +656,11 @@ C     READ INPUT CARD USING CIMAGE.                                     M27.3514
      3  18HVOLTAGE MULTIPLIER,  4X,                                     M27.3555
      4  18HCURRENT MULTIPLIER,  6X,                                     M27.3556
      5  24HADDITIONAL BLOCKS FACTOR   ,/,  4E22.8,  E30.8  )            M27.3557
- 1451 AMIN = ALOG1Z ( AMIN * A4 )                                       M28.7168
+ 1451 AMIN = DLOG10 ( AMIN * A4 )                                       M28.7168
       JD = 0                                                            M37.8103
-      ALVREF = ALOG1Z( VREF )                                                   
+      ALVREF = DLOG10( VREF )                                                   
       ALA5 = 0.0                                                        M38.5488
-      IF( A5 .GT. 0.0 )   ALA5 = ALOG1Z( A5 )                           M38.5489
+      IF( A5 .GT. 0.0 )   ALA5 = DLOG10( A5 )                           M38.5489
  1455 IF( IFIT .GT. 0 )  GO TO 1460                                             
       WRITE( LUNIT6, 1456 )   D66                                       M38.5491
  1456 FORMAT( 2X, 20H TOLERANCE "ERRLIM"., 5X, E15.6 )                  M38.5492
@@ -706,8 +706,8 @@ C     READ INPUT CARD USING CIMAGE.                                     M27.3571
       A = A * A4                                                        M27.3593
       CC(NK) = A                                                        M27.3594
       VC(NK) = B *  DQ                                                  M27.3595
-      A = ALOG1Z( A )                                                   M27.3596
-      B = ALOG1Z( VC(NK) ) - ALVREF                                     M37.8132
+      A = DLOG10( A )                                                   M27.3596
+      B = DLOG10( VC(NK) ) - ALVREF                                     M37.8132
       V(NK) = B                                                         M27.3598
       C(NK)= A                                                          M27.3599
       IF ( IPRZNO  .GE.  8 )                                            M28.7169
