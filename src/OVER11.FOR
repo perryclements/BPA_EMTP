@@ -2011,7 +2011,7 @@ C     BEGIN 80-COLUMN CODE FOR GENERATOR INJECTION PRINTOUT:            M32.3913
       GO TO 4500                                                        M32.3918
 C     BEGIN 132-COLUMN CODE FOR GENERATOR INJECTION PRINTOUT:           M32.3919
  3214 WRITE (LUNIT6, 2034)  BUS5, ERK, VK, CURRK, CMK, PK, PLOSS        M32.3920
- 2034 FORMAT ( 15X, A6,  3(5X, 2F15.7)  )                               M28.4291
+ 2034 FORMAT ( 15X, A6,  3(5X, 2EN15.5)  )                              M28.4291
       GO TO 2051                                                        M28.4292
 C     BEGIN CODE FOR BRANCH FLOWS (80 OR 132 COLUMNS):                  M32.3921
  2040 IF ( KOL132  .EQ.  132 )   GO TO 2045                             M36.1411
@@ -2023,13 +2023,13 @@ C     BEGIN SPECIAL CODE DEDICATED TO 80-COL. BRANCH FLOW:              M32.3924
       GO TO 4500                                                        M32.3929
 C     BEGIN 132-COL. CODE FOR FORWARD BRANCH FLOW PRINTOUT:             M32.3930
  2045 WRITE(LUNIT6,2050)  BUS1, ERK, VK, CURRK, CMK, PK, PLOSS          M17. 593
- 2050 FORMAT ( /, 1X, A6, 14X,  3(5X, 2F15.7)  )                        M32.3931
+ 2050 FORMAT ( /, 1X, A6, 14X,  3(5X, 2EN15.6)  )                       M32.3931
  2051 WRITE(LUNIT6, 2052)  EIK, THK, CURIK, CAK, QK, QLOSS              M28.4293
- 2052 FORMAT ( 21X,   2(5X, F15.7, F15.4),  5X, 2F15.7 )                   10615
+ 2052 FORMAT ( 21X,   2(5X, EN15.6, F15.4),  5X, 2EN15.6 )              10615
       IF ( L  .LT.  0 )   GO TO 4500                                    M32.3932
 C     BEGIN CODE FOR REVERSE BRANCH FLOW, 132-COLUMN DISPLAY:           M32.3933
       WRITE(LUNIT6, 2054)  BUS2, ERM, VM, CURRM, CMM, PM                M32.3934
- 2054 FORMAT ( /, 15X, A6,   3(5X, 2F15.7)  )                              10618
+ 2054 FORMAT ( /, 15X, A6,   3(5X, 2EN15.6)  )                          10618
       WRITE(LUNIT6, 2052)  EIM, THM, CURIM, CAM, QM                     M17. 596
  3278 WRITE(LUNIT6, 2052)                                               M32.3935
  4500 RETURN                                                            M36.1412
