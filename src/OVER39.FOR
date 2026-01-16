@@ -601,7 +601,7 @@ C   == PARAMETERS FOR LEAST SQUARES ERROR CHECKING ==                   M32.8080
       YCUT = D1 + DLOG10( UNITY+D3*(D5-UNITY) )                         M43.3040
       YCUTPU = (YCUT-D1)/(REFB-D1)                                      M43.3041
       REFA = YFUN39(XBEGR)                                              M43.3042
-      CALL SPLIT(XBEGR,XENDR,YCUTPU,XBEGTL)                             M32.8092
+      CALL SPLT1(XBEGR,XENDR,YCUTPU,XBEGTL)                             M32.8092
       XBEGR = XDAT(NDATA)                                               M32.8093
       XENDR = XKNEE(IKNEE-1)                                            M32.8094
       D1 = YDAT(NDATA)                                                  M32.8095
@@ -612,7 +612,7 @@ C   == PARAMETERS FOR LEAST SQUARES ERROR CHECKING ==                   M32.8080
       YCUT = D1 + DLOG10( UNITY+D3*(D5-UNITY) )                         M43.3046
       YCUTPU = (YCUT-D1)/(REFB-D1)                                      M43.3047
       REFA = YFUN39(XBEGR)                                              M43.3048
-      CALL SPLIT(XBEGR,XENDR,YCUTPU,XENDTL)                             M32.8102
+      CALL SPLT1(XBEGR,XENDR,YCUTPU,XENDTL)                             M32.8102
       I1 = APTDEC*(XBEGTL-XDAT(1))+1.D0                                 M32.8103
       I2 = APTDEC*(XENDTL-XDAT(1))+2.D0                                 M32.8104
       NECHK2 = (I2-I1+1)/(APTDEC*DXCOMP)+ONEHAV                         M32.8105
@@ -662,11 +662,11 @@ C                                                                       M32.8140
       XLIM1 = XBEGR                                                     M32.8146
       XLIM2 = XENDR                                                     M32.8147
       IF (XBEGR.EQ.XBEGZ)                                               M43.3051
-     1 CALL SPLIT (XBEGR,XENDR,CLEAR,XCLA)                              M43.3052
+     1 CALL SPLT1 (XBEGR,XENDR,CLEAR,XCLA)                              M43.3052
       IF (XENDR.NE.XENDZ) GO TO 310                                     M43.3053
       REFA = YFUN39(XENDR)                                              M43.3054
       REFB = YFUN39(XBEGR)                                              M43.3055
-      CALL SPLIT (XENDR,XBEGR,CLEAR,XCLB)                               M32.8151
+      CALL SPLT1 (XENDR,XBEGR,CLEAR,XCLB)                               M32.8151
       D1 = REFA                                                         M43.3056
       REFA = REFB                                                       M43.3057
       REFB = D1                                                         M43.3058
