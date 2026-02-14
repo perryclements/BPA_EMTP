@@ -1221,64 +1221,33 @@ C)    SEE SUBR.  MULT  FOR SYMMETRIC-MATRIC STORAGE SCHEME ASSUMED.     M15. 325
  3010 CONTINUE                                                          M42. 648
       RETURN                                                            M42. 649
       END                                                               M42. 650
-      SUBROUTINE MULTMX(A, B, C, TEMP, N)
-        USE, INTRINSIC :: ISO_FORTRAN_ENV, ONLY: REAL64
-        IMPLICIT NONE
-C)    SUBROUTINE MULTMX  FORMS THE MATRIX PRODUCT   (C) = (A)(B)   WHERE
-C)    MATRICES  (A), (B), AND (C)  ARE ALL  N BY N  SQUARE ARRAYS.      
-C)    ARRAY  'TEMP'  IS A SCRATCH WORKING AREA OF NOT LESS THAN  2N     
-C)    CELLS.   ARRAYS  (B)  AND  (C)  MAY BE IDENTICAL, THEREBY PLACING 
-C)    THE PRODUCT   (A)(B)   BACK INTO  (B) .    SEE SUBROUTINE  'MULT' 
-C)    WHICH IS CALLED HEREIN, FOR DETAILS ABOUT THE STORAGE SCHEME USED 
-C)    FOR THESE REAL, SYMMETRIC MATRICES.                                 
-        ! Arguments
-        INTEGER, INTENT(IN) :: N
-        REAL(REAL64), INTENT(IN)    :: A(*)    ! Symmetric Packed
-        REAL(REAL64), INTENT(IN)    :: B(*)    ! Symmetric Packed
-        REAL(REAL64), INTENT(OUT)   :: C(*)    ! Symmetric Packed result
-        REAL(REAL64), INTENT(INOUT) :: TEMP(2*N)
-    
-        ! Local Variables
-        INTEGER :: J, II, ColStart
-        REAL(REAL64) :: ALPHA, BETA
-    
-        ALPHA = 1.0_REAL64
-        BETA  = 0.0_REAL64
-        II = 1
-    
-        ! We treat B as a collection of vectors. 
-        ! For each column J of B, compute: Col_J_of_C = A * Col_J_of_B
-        DO J = 1, N
-            ! 1. Extract J-th column of symmetric packed matrix B into TEMP(1:N)
-            ! This is necessary because packed storage isn't a simple contiguous vector
-            CALL EXTRACT_COL_PACKED(B, TEMP(1), J, N)
-        
-            ! 2. Use Intel MKL's DSPMV for Symmetric Packed Matrix-Vector Multiply
-            ! Computes: TEMP(N+1:2N) = ALPHA * A * TEMP(1:N) + BETA * TEMP(N+1:2N)
-            CALL DSPMV('L', N, ALPHA, A, TEMP(1), 1, BETA, TEMP(N+1), 1)
-        
-            ! 3. Move result into C (assuming C is also packed)
-            ! The original code uses II = II + J, indicating lower triangular storage
-            C(II : II+J-1) = TEMP(N+1 : N+J)
-            II = II + J
-        END DO
-
-      CONTAINS
-        SUBROUTINE EXTRACT_COL_PACKED(PACKED, VEC, J, N)
-            REAL(REAL64), INTENT(IN) :: PACKED(*)
-            REAL(REAL64), INTENT(OUT) :: VEC(N)
-            INTEGER, INTENT(IN) :: J, N
-            INTEGER :: K
-            DO K = 1, N
-                ! Symmetric indexing for packed storage (Lower Triangular)
-                IF (K <= J) THEN
-                    VEC(K) = PACKED(J*(J-1)/2 + K)
-                ELSE
-                    VEC(K) = PACKED(K*(K-1)/2 + J)
-                END IF
-            END DO
-        END SUBROUTINE
-      END SUBROUTINE MULTMX
+      SUBROUTINE MULTMX( A, B, C, TEMP, N )                             M42. 651
+      IMPLICIT REAL*8 (A-H, O-Z) ,
+     1      INTEGER*4 (I-N)
+C)    SUBROUTINE MULTMX  FORMS THE MATRIX PRODUCT   (C) = (A)(B)   WHEREM15. 326
+C)    MATRICES  (A), (B), AND (C)  ARE ALL  N BY N  SQUARE ARRAYS.      M15. 327
+C)    ARRAY  'TEMP'  IS A SCRATCH WORKING AREA OF NOT LESS THAN  2N     M15. 328
+C)    CELLS.   ARRAYS  (B)  AND  (C)  MAY BE IDENTICAL, THEREBY PLACING M15. 329
+C)    THE PRODUCT   (A)(B)   BACK INTO  (B) .    SEE SUBROUTINE  'MULT' M15. 330
+C)    WHICH IS CALLED HEREIN, FOR DETAILS ABOUT THE STORAGE SCHEME USED M15. 331
+C)    FOR THESE REAL, SYMMETRIC MATRICES.                               M15. 332
+      DIMENSION A(1), B(1), C(1), TEMP(1)                               M42. 652
+      LL0 = 0                                                           M22. 673
+      II = 0                                                            M42. 653
+      DO 3450  J=1, N                                                   M42. 654
+      DO 3430  I=1, N                                                   M42. 655
+      IF( I .LE. J )  GO TO 3420                                        M42. 656
+      L = L + (I-1)                                                     M42. 657
+      GO TO 3430                                                        M42. 658
+ 3420 L = II + I                                                        M42. 659
+ 3430 TEMP(I) = B(L)                                                    M42. 660
+      M = N + 1                                                         M42. 661
+      CALL MULT ( A(1), TEMP(1), TEMP(M), N, LL0 )                      M22. 674
+      CALL MOVER( TEMP(M), C(II+1), J )                                 M42. 662
+      II = II + J                                                       M42. 663
+ 3450 CONTINUE                                                          M42. 664
+      RETURN                                                            M42. 665
+      END 
       SUBROUTINE FREFLD ( ARRAY )                                       M20. 235
       IMPLICIT REAL*8 (A-H, O-Z) ,
      1      INTEGER*4 (I-N)
